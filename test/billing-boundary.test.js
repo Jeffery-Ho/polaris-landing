@@ -1,11 +1,9 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
-import { createWebCheckout, PRODUCTION_BILLING_ORIGIN, PROMO_PRICE_CENTS, REGULAR_PRICE_CENTS } from "../assets/checkout.js";
+import { getRegionalQuote, createWebCheckout, PRODUCTION_BILLING_ORIGIN } from "../assets/checkout.js";
 
 const read = (path) => readFile(new URL(`../${path}`, import.meta.url), "utf8");
-const proAnswer = "Yes. Polaris is free to use on two platforms at a time. Pro is a one-time purchase that unlocks every supported platform and Long conversation mode, which keeps earlier messages of very long chats in the table of contents. It costs $12.90 during the first 7 days of the free trial, and $19.99 after that.";
-
 function mockFetch(handler) {
   const calls = [];
   const fetchImpl = async (url, options = {}) => {
@@ -16,62 +14,45 @@ function mockFetch(handler) {
   return { fetchImpl, calls };
 }
 
-test("website checkout requests the trial welcome price", async () => {
-  const { fetchImpl, calls } = mockFetch((call) => {
-    if (call.url.endsWith("/api/catalog")) {
-      return Response.json({ plans: [{ id: "pro", currency: "usd", amount: 1290, originalAmount: 1999 }] });
-    }
-    return Response.json({
-      checkoutUrl: "https://checkout.stripe.com/c/pay/cs_live_fixture",
-      purchaseId: "purchase-1",
-      claimToken: "claim-token",
-      amount: 1290,
-      currency: "usd",
-      originalAmount: 1999
-    });
+for (const [currency, amount] of [["cny", 4200], ["usd", 799]]) {
+  test(`website checkout confirms ${currency} one-time pricing`, async () => {
+    const { fetchImpl, calls } = mockFetch(({ method }) => Response.json(method === "GET"
+      ? { plans: [{ id: "pro", currency, amount, billing: "one_time" }] }
+      : { amount, currency, purchaseId: "purchase", claimToken: "token",
+          checkoutUrl: "https://checkout.stripe.com/c/pay/cs_live_fixture" }));
+    const quote = await getRegionalQuote(PRODUCTION_BILLING_ORIGIN, fetchImpl);
+    const session = await createWebCheckout(PRODUCTION_BILLING_ORIGIN, quote, fetchImpl);
+    assert.equal(session.purchaseId, "purchase");
+    assert.equal(calls[0].url, `${PRODUCTION_BILLING_ORIGIN}/api/catalog`);
+    assert.deepEqual(calls[1].body, { planId: "pro", expectedCurrency: currency, expectedAmount: amount });
   });
-  const session = await createWebCheckout(PRODUCTION_BILLING_ORIGIN, fetchImpl);
-  assert.equal(session.purchaseId, "purchase-1");
-  assert.equal(calls[1].body.planId, "pro");
-  assert.equal(calls[1].body.expectedAmount, PROMO_PRICE_CENTS);
-  assert.equal("installationId" in calls[1].body, false);
-  assert.equal(calls.some((call) => call.url.includes("/api/trial/start")), false);
+}
+
+test("checkout needs a valid displayed price and rejects a changed network quote", async () => {
+  const { calls, fetchImpl } = mockFetch(() => Response.json({ currency: "usd", amount: 799 }));
+  await assert.rejects(createWebCheckout(PRODUCTION_BILLING_ORIGIN, null, fetchImpl), /price_changed/);
+  assert.equal(calls.length, 0);
+  await assert.rejects(createWebCheckout(PRODUCTION_BILLING_ORIGIN, { currency: "cny", amount: 4200 }, fetchImpl), /price_changed/);
+  assert.equal(calls.length, 1);
 });
 
 test("a missing catalog does not open checkout", async () => {
   const { fetchImpl, calls } = mockFetch(() => Response.json({ error: "not_found" }, { status: 404 }));
-  await assert.rejects(createWebCheckout(PRODUCTION_BILLING_ORIGIN, fetchImpl), /not_found/);
+  await assert.rejects(getRegionalQuote(PRODUCTION_BILLING_ORIGIN, fetchImpl), /not_found/);
   assert.equal(calls.length, 1);
-  assert.equal(calls[0].url.endsWith("/api/catalog"), true);
 });
 
-test("the website requests the trial price from production and does not use the test worker", async () => {
-  const home = await read("index.html");
-  const checkout = await read("assets/checkout.js");
-  assert.equal(PRODUCTION_BILLING_ORIGIN, "https://polaris-license-production.hexianji.workers.dev");
-  assert.equal(PROMO_PRICE_CENTS, 1290);
-  assert.equal(REGULAR_PRICE_CENTS, 1999);
-  assert.match(home, /startCheckout\(PRODUCTION_BILLING_ORIGIN\)/);
-  assert.doesNotMatch(home, /supportConfig\.billingApiUrl/);
-  assert.match(checkout, /expectedAmount: PROMO_PRICE_CENTS/);
-  assert.doesNotMatch(checkout, /trial\/start|polaris-license-test/);
-  assert.match(home, /data-web-checkout/);
-  assert.match(home, /data-i18n="pricing\.pro\.cta">Get Pro</);
-  assert.match(home, /"pricing\.pro\.cta": "购买 Pro"/);
-  assert.match(home, /data-i18n="pricing\.pro\.price">\$12\.90</);
-  assert.match(home, /data-i18n="pricing\.pro\.was">\$19\.99</);
-  assert.match(home, /"pricing\.pro\.price": "\$12\.90"/);
-  assert.match(home, /"pricing\.pro\.price": "US\$12\.90"/);
-  assert.match(home, /"pricing\.pro\.was": "\$19\.99"/);
-  assert.match(home, /"pricing\.pro\.was": "US\$19\.99"/);
-  assert.match(home, /data-i18n="pricing\.pro\.offer">\$12\.90 during the first 7 days of the free trial, then \$19\.99\.</);
-  assert.match(home, /"pricing\.pro\.offer": "免费试用前 7 天内为 US\$12\.90，之后为 US\$19\.99/);
-  const graph = JSON.parse(home.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])["@graph"];
-  const offer = graph.find((node) => [].concat(node["@type"]).includes("SoftwareApplication")).offers.find((item) => item.name === "Pro");
-  assert.equal(offer.price, "12.90");
-  const faq = graph.find((node) => [].concat(node["@type"]).includes("FAQPage")).mainEntity.find((item) => item.name === "Is Polaris free?");
-  assert.equal(faq.acceptedAnswer.text, proAnswer);
-  assert.ok(home.includes(`>${proAnswer}</p>`));
+test("homepage checkout and structured prices agree in both languages", async () => {
+  for (const path of ["index.html", "zh/index.html"]) {
+    const home = await read(path);
+    assert.match(home, /startCheckout\(PRODUCTION_BILLING_ORIGIN,/);
+    assert.match(home, /data-web-checkout/);
+    assert.doesNotMatch(home, /12\.90|19\.99|7\.09/);
+    const graph = JSON.parse(home.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])["@graph"];
+    const offers = graph.find((node) => [].concat(node["@type"]).includes("SoftwareApplication")).offers;
+    assert.ok(offers.some((offer) => offer.priceCurrency === "USD" && Number(offer.price) === 7.99));
+    assert.ok(offers.some((offer) => offer.priceCurrency === "CNY" && Number(offer.price) === 42));
+  }
 });
 
 test("the return page does not treat the query as a paid license", async () => {

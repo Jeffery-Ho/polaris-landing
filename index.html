@@ -28,7 +28,7 @@
     <meta name="twitter:image:alt" content="Polaris AI homepage: Navigate long AI conversations, with the Table of Contents beside a ChatGPT answer">
     <title>Polaris AI — Chrome Extension to Navigate Long AI Chats</title>
     <link rel="stylesheet" href="assets/theme.css?v=15e667bb">
-    <link rel="stylesheet" href="assets/pricing.css?v=12a90">
+    <link rel="stylesheet" href="assets/pricing.css?v=geo2">
     <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -105,9 +105,20 @@
         {
           "@type": "Offer",
           "name": "Pro",
-          "price": "12.90",
+          "price": "7.99",
+          "ineligibleRegion": "CN",
           "priceCurrency": "USD",
-          "description": "One-time purchase with lifetime access, no subscription. Unlocks every supported platform and Long conversation mode, which keeps earlier messages of very long chats in the table of contents. $12.90 during the first 7 days of the free trial; the regular price after that is $19.99. One license activates up to 3 browsers at a time.",
+          "description": "One-time purchase with lifetime access, no subscription. Unlocks every supported platform and Long conversation mode, which keeps earlier messages of very long chats in the table of contents. Includes unlimited exports. One license activates up to 3 browsers at a time.",
+          "availability": "https://schema.org/InStock",
+          "url": "https://polaris-ai.work/#pricing"
+        },
+        {
+          "@type": "Offer",
+          "name": "Pro",
+          "eligibleRegion": "CN",
+          "price": "42.00",
+          "priceCurrency": "CNY",
+          "description": "One-time purchase with lifetime access and unlimited exports in mainland China.",
           "availability": "https://schema.org/InStock",
           "url": "https://polaris-ai.work/#pricing"
         }
@@ -179,7 +190,7 @@
           "name": "Is Polaris free?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. Polaris is free to use on two platforms at a time. Pro is a one-time purchase that unlocks every supported platform and Long conversation mode, which keeps earlier messages of very long chats in the table of contents. It costs $12.90 during the first 7 days of the free trial, and $19.99 after that."
+            "text": "Yes. Polaris is free to use on two platforms at a time. Pro is a one-time purchase that unlocks every supported platform and Long conversation mode, which keeps earlier messages of very long chats in the table of contents. Pro costs US$7.99, or CN¥42 in mainland China. Exports are unlimited."
           }
         },
         {
@@ -5867,20 +5878,20 @@
                 <h3 class="pricing-plan-name" id="pricing-pro-title">Pro</h3>
               </div>
               <p class="pricing-plan-description" data-i18n="pricing.pro.description">For very long chats, on every platform.</p>
-              <div class="pricing-price-row"><strong class="pricing-price" data-i18n="pricing.pro.price">$12.90</strong><span class="pricing-was"><span class="pricing-saving" data-i18n="pricing.pro.saving">Save $7.09</span><s class="pricing-original-price" data-i18n="pricing.pro.was">$19.99</s></span></div>
-              <p class="pricing-term" data-i18n="pricing.pro.term">USD · One-time payment · Lifetime access</p>
-              <p class="pricing-assurance" data-i18n="pricing.pro.offer">$12.90 during the first 7 days of the free trial, then $19.99.</p>
+              <div class="pricing-price-row"><strong class="pricing-price" data-i18n="pricing.pro.price">US$7.99</strong></div>
+              <p class="pricing-term" data-i18n="pricing.pro.term">One-time payment · Lifetime access</p>
+              <p class="pricing-assurance" data-i18n="pricing.pro.offer">Mainland China: CN¥42.</p>
               <h4 class="pricing-includes" data-i18n="pricing.pro.includes">Included</h4>
               <ul class="pricing-features">
                 <li class="pricing-feature-pro" data-i18n="pricing.pro.platforms">Every supported platform</li>
                 <li class="pricing-feature-pro" data-i18n="pricing.pro.toc">Long conversation mode: keep earlier messages in the TOC, built for very long chats</li>
                 <li class="pricing-feature-pro" data-i18n="pricing.pro.browsers">Up to 3 browsers. Each browser profile counts separately</li>
-                <li data-i18n="pricing.plan.outline">Outline: export Markdown / HTML to keep going with another assistant</li>
+                <li data-i18n="pricing.pro.outline">Unlimited Markdown / HTML exports</li>
                 <li data-i18n="pricing.plan.local">Conversations stay on your device, never uploaded</li>
                 <li data-i18n="pricing.plan.theme">Light and dark mode</li>
                 <li data-i18n="pricing.plan.settings">Adjustable settings</li>
               </ul>
-              <a class="pricing-button pricing-button-primary" href="#pricing" data-web-checkout><span data-i18n="pricing.pro.cta">Get Pro</span></a>
+              <button type="button" class="pricing-button pricing-button-primary" data-web-checkout><span data-i18n="pricing.pro.cta">Get Pro</span></button>
             </article>
           </div>
           <div class="pricing-spotlight">
@@ -5961,7 +5972,7 @@
             <details class="faq-item"><summary data-i18n="faq.upload.q">Does Polaris upload my chat content?</summary><p data-i18n="faq.upload.a">No. Polaris reads the answers on the page you have open and builds its navigation locally in your browser. Conversation content is not sent to the developer or to third-party servers. Pro license checks use a random installation identifier, not your chats. See the privacy policy for full details.</p></details>
             <details class="faq-item"><summary data-i18n="faq.zip.q">Can I install Polaris without a browser store?</summary><p data-i18n="faq.zip.a">Yes. Download the ZIP package from this page and unzip it. Open chrome://extensions, turn on Developer mode, click Load unpacked, and select the unzipped Polaris folder. Then refresh your AI chat page.</p></details>
             <details class="faq-item"><summary data-i18n="faq.chapter.q">What are Table of Contents and Outline?</summary><p data-i18n="faq.chapter.a">Table of Contents lists every heading in the answer so you can jump to any section. Outline shows the same answer as a nested structure you can read section by section, search, copy, or export as Markdown or HTML.</p></details>
-            <details class="faq-item"><summary data-i18n="faq.free.q">Is Polaris free?</summary><p data-i18n="faq.free.a">Yes. Polaris is free to use on two platforms at a time. Pro is a one-time purchase that unlocks every supported platform and Long conversation mode, which keeps earlier messages of very long chats in the table of contents. It costs $12.90 during the first 7 days of the free trial, and $19.99 after that.</p></details>
+            <details class="faq-item"><summary data-i18n="faq.free.q">Is Polaris free?</summary><p data-i18n="faq.free.a">Yes. Polaris is free to use on two platforms at a time. Pro is a one-time purchase that unlocks every supported platform and Long conversation mode, which keeps earlier messages of very long chats in the table of contents. Pro costs US$7.99, or CN¥42 in mainland China. Exports are unlimited.</p></details>
             <details class="faq-item"><summary data-i18n="faq.browsers.q">Does it work on Edge or Firefox?</summary><p data-i18n="faq.browsers.a">Yes. Polaris is available for Chrome, Microsoft Edge, and Firefox. Use the install links on this page to open each official store listing.</p></details>
             <details class="faq-item"><summary data-i18n="faq.devices.q">How many browsers can I use Pro on?</summary><p data-i18n="faq.devices.a">Up to 3 at a time, and you can share your license with friends. Each browser profile counts separately, so Dia’s Work and Default count as 2. When all 3 are in use, Polaris lists them so you can deactivate one. You can redeem or recover your license from Polaris settings.</p></details>
             <details class="faq-item"><summary data-i18n="faq.renewal.q">Does Pro need renewing?</summary><p data-i18n="faq.renewal.a">No. Pro is a one-time purchase, with no subscription or automatic renewal.</p></details>
@@ -6063,30 +6074,58 @@
     <script type="module">
       import { supportConfig } from "./support-config.js";
       import { RELEASE_NOTES } from "./assets/release-notes.js?v=2452249a";
-      import { PRODUCTION_BILLING_ORIGIN, startCheckout } from "./assets/checkout.js?v=12a90";
+      import { PRODUCTION_BILLING_ORIGIN, getRegionalQuote, startCheckout } from "./assets/checkout.js?v=geo2";
       import { initFeatureDemos, initHowAutoplay } from "./assets/feature-demos.js";
 
-      document.querySelectorAll("[data-web-checkout]").forEach((link) => {
-        const errorLine = document.querySelector("[data-checkout-error]");
-        link.addEventListener("click", async (event) => {
-          event.preventDefault();
-          if (link.getAttribute("aria-busy") === "true") return;
-          const locale = document.documentElement.lang === "zh-CN" ? "zh-CN" : "en";
-          const strings = translations[locale] || {};
-          const label = link.querySelector("[data-i18n]");
-          const original = label.innerHTML;
-          link.setAttribute("aria-busy", "true");
-          label.textContent = strings["pricing.checkout.loading"] || "Opening checkout…";
-          errorLine.hidden = true;
-          try {
-            await startCheckout(PRODUCTION_BILLING_ORIGIN);
-          } catch {
-            link.removeAttribute("aria-busy");
-            label.innerHTML = original;
-            errorLine.textContent = strings["pricing.checkout.error"] || "Checkout is unavailable right now.";
-            errorLine.hidden = false;
+      const purchaseButton = document.querySelector("[data-web-checkout]");
+      const purchaseLabel = purchaseButton.querySelector("span");
+      const checkoutError = document.querySelector("[data-checkout-error]");
+      let regionalQuote = null;
+
+      function setPricingText(element, key) {
+        element.dataset.i18n = key;
+        element.textContent = translations[currentLocale][key];
+      }
+
+      async function refreshRegionalQuote() {
+        regionalQuote = null;
+        purchaseButton.disabled = true;
+        checkoutError.hidden = true;
+        setPricingText(purchaseLabel, "pricing.checkout.checking");
+        try {
+          regionalQuote = await getRegionalQuote(PRODUCTION_BILLING_ORIGIN);
+        } catch {
+          setPricingText(checkoutError, "pricing.checkout.quoteError");
+          checkoutError.hidden = false;
+        } finally {
+          const china = regionalQuote?.currency === "cny";
+          setPricingText(document.querySelector(".pricing-plan-pro .pricing-price"), china ? "pricing.pro.cnPrice" : "pricing.pro.price");
+          setPricingText(document.querySelector(".pricing-plan-pro .pricing-assurance"), china ? "pricing.pro.otherPrice" : "pricing.pro.offer");
+          setPricingText(purchaseLabel, regionalQuote ? "pricing.pro.cta" : "pricing.checkout.retry");
+          purchaseButton.disabled = false;
+        }
+      }
+
+      purchaseButton.addEventListener("click", async () => {
+        if (!regionalQuote) {
+          await refreshRegionalQuote();
+          return;
+        }
+        purchaseButton.disabled = true;
+        checkoutError.hidden = true;
+        setPricingText(purchaseLabel, "pricing.checkout.loading");
+        try {
+          await startCheckout(PRODUCTION_BILLING_ORIGIN, regionalQuote);
+        } catch (error) {
+          if (error.message === "price_changed") {
+            await refreshRegionalQuote();
+            return;
           }
-        });
+          setPricingText(checkoutError, "pricing.checkout.error");
+          checkoutError.hidden = false;
+          setPricingText(purchaseLabel, "pricing.pro.cta");
+          purchaseButton.disabled = false;
+        }
       });
 
       const video = document.querySelector("[data-support-video]");
@@ -6153,8 +6192,7 @@
           "install.store.firefox.step4": "Open or refresh an AI chat page to start.",
           "install.store.firefox.rate": "Enjoying Polaris? A rating or a short review on Firefox Add-ons helps an independent developer a lot.",
           "pricing.free.price": "$0",
-          "pricing.pro.price": "$12.90",
-          "pricing.pro.was": "$19.99",
+          "pricing.pro.price": "US$7.99",
           "nav.menu.open": "Open menu",
           "nav.menu.close": "Close menu",
           "nav.install": "Free trial",
@@ -6214,7 +6252,7 @@
           "faq.chapter.q": "What are Table of Contents and Outline?",
           "faq.chapter.a": "Table of Contents lists every heading in the answer so you can jump to any section. Outline shows the same answer as a nested structure you can read section by section, search, copy, or export as Markdown or HTML.",
           "faq.free.q": "Is Polaris free?",
-          "faq.free.a": "Yes. Polaris is free to use on two platforms at a time. Pro is a one-time purchase that unlocks every supported platform and Long conversation mode, which keeps earlier messages of very long chats in the table of contents. It costs $12.90 during the first 7 days of the free trial, and $19.99 after that.",
+          "faq.free.a": "Yes. Polaris is free to use on two platforms at a time. Pro is a one-time purchase that unlocks every supported platform and Long conversation mode, which keeps earlier messages of very long chats in the table of contents. Pro costs US$7.99, or CN¥42 in mainland China. Exports are unlimited.",
           "faq.browsers.q": "Does it work on Edge or Firefox?",
           "faq.browsers.a": "Yes. Polaris is available for Chrome, Microsoft Edge, and Firefox. Use the install links on this page to open each official store listing.",
           "faq.devices.q": "How many browsers can I use Pro on?",
@@ -6331,10 +6369,12 @@
           "pricing.free.term": "Free to use",
           "pricing.free.assurance": "No payment details needed.",
           "pricing.free.cta": "Continue for free",
-          "pricing.pro.saving": "Save $7.09",
-          "pricing.pro.term": "USD · One-time payment · Lifetime access",
-          "pricing.pro.offer": "$12.90 during the first 7 days of the free trial, then $19.99.",
+          "pricing.pro.term": "One-time payment · Lifetime access",
+          "pricing.pro.offer": "Mainland China: CN¥42.",
           "pricing.pro.cta": "Get Pro",
+          "pricing.pro.cnPrice": "CN¥42",
+          "pricing.pro.otherPrice": "Other regions: US$7.99.",
+          "pricing.pro.outline": "Unlimited Markdown / HTML exports",
           "pricing.free.includes": "Included",
           "pricing.pro.includes": "Included",
           "pricing.pro.description": "For very long chats, on every platform.",
@@ -6355,6 +6395,9 @@
           "pricing.long.freeCount": "Only the latest replies",
           "pricing.long.proCount": "Earlier replies too",
           "pricing.purchaseNote": "Secure checkout by Stripe. Your license key appears right after payment. Redeem it in Polaris → Settings on up to 3 browsers.",
+          "pricing.checkout.checking": "Checking price…",
+          "pricing.checkout.quoteError": "Your regional price could not be confirmed.",
+          "pricing.checkout.retry": "Retry price check",
           "pricing.checkout.loading": "Opening checkout…",
           "pricing.checkout.error": "Checkout is unavailable right now. Try again in a moment.",
           "pricing.checkout.storage": "This browser blocks site storage, so your key could not be shown after payment. Allow storage or use another browser.",
@@ -6441,8 +6484,7 @@
           "install.store.firefox.step3": "点击工具栏的拼图图标，把 Polaris 固定到工具栏。",
           "install.store.firefox.step4": "打开或刷新 AI 对话页面即可使用。",
           "install.store.firefox.rate": "用着顺手的话，欢迎在 Firefox 附加组件网站给 Polaris 打个分、写句评价，这对独立开发者帮助很大。",
-          "pricing.pro.was": "US$19.99",
-          "pricing.pro.price": "US$12.90",
+          "pricing.pro.price": "US$7.99",
           "pricing.free.price": "¥0",
           "nav.menu.open": "打开菜单",
           "nav.menu.close": "关闭菜单",
@@ -6503,7 +6545,7 @@
           "faq.chapter.q": "目录和大纲是什么？",
           "faq.chapter.a": "目录列出回答里的每个标题，点一下就跳到对应位置；大纲把同一条回答按层级展开，可以逐节阅读、搜索、复制，或导出为 Markdown 或 HTML。",
           "faq.free.q": "Polaris 免费吗？",
-          "faq.free.a": "可以免费使用。免费版可同时在 2 个平台上使用；Pro 一次买断，解锁全部已支持平台和长对话模式，在超长对话里保留更早的消息、用目录跳转。免费试用前 7 天内购买为 US$12.90（约 ¥93），之后为 US$19.99（约 ¥144）。",
+          "faq.free.a": "可以免费使用。免费版可同时在 2 个平台上使用；Pro 一次买断，解锁全部已支持平台和长对话模式，在超长对话里保留更早的消息、用目录跳转。Pro 一次买断，中国大陆地区为人民币 42 元，其他地区为 US$7.99，导出次数不限。",
           "faq.browsers.q": "支持 Edge 或 Firefox 吗？",
           "faq.browsers.a": "支持。Polaris 提供 Chrome、Microsoft Edge 和 Firefox 版本，可通过本页的安装链接打开各自的官方商店页面。",
           "faq.devices.q": "Pro 可以在几个浏览器上使用？",
@@ -6620,10 +6662,12 @@
           "pricing.free.term": "免费使用",
           "pricing.free.assurance": "无需填写支付信息。",
           "pricing.free.cta": "免费使用",
-          "pricing.pro.saving": "立省 US$7.09",
           "pricing.pro.term": "一次买断 · 永久使用",
-          "pricing.pro.offer": "免费试用前 7 天内为 US$12.90，之后为 US$19.99。人民币金额按 1 美元约 7.2 元估算，以实际扣款为准。",
+          "pricing.pro.offer": "中国大陆地区一次买断价为人民币 42 元。",
           "pricing.pro.cta": "购买 Pro",
+          "pricing.pro.cnPrice": "¥42",
+          "pricing.pro.otherPrice": "其他地区一次买断价为 US$7.99。",
+          "pricing.pro.outline": "不限次数导出 Markdown / HTML",
           "pricing.free.includes": "包含",
           "pricing.pro.includes": "包含",
           "pricing.pro.description": "为长对话设计，覆盖全部平台。",
@@ -6644,6 +6688,9 @@
           "pricing.long.freeCount": "仅显示最近的回复",
           "pricing.long.proCount": "更早的回复也能看到",
           "pricing.purchaseNote": "通过 Stripe 安全支付。付款后会立即显示许可证，在 Polaris「设置」中兑换，最多可激活 3 个浏览器。",
+          "pricing.checkout.checking": "正在确认价格…",
+          "pricing.checkout.quoteError": "暂时无法确认你所在地区的价格。",
+          "pricing.checkout.retry": "重新获取价格",
           "pricing.checkout.loading": "正在打开结账页…",
           "pricing.checkout.error": "暂时无法打开结账页。请稍后重试。",
           "pricing.checkout.storage": "当前浏览器禁止网站存储，付款后将无法显示许可证。请允许存储或换一个浏览器。",
@@ -7022,6 +7069,7 @@
       const savedTheme = window.localStorage.getItem(themeStorageKey);
       setTheme(savedTheme === "light" || savedTheme === "dark" ? savedTheme : currentTheme, false);
       setLanguage(savedLocale === "zh-CN" || savedLocale === "en" ? savedLocale : browserLocale, false);
+      void refreshRegionalQuote();
       syncPastHero();
       window.addEventListener("scroll", syncPastHero, { passive: true });
       window.addEventListener("resize", syncPastHero);

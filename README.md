@@ -6,20 +6,22 @@ Published at [polaris-ai.work](https://polaris-ai.work/), served from the Polari
 
 ## Payments
 
-Anonymous purchases on this website use the production Worker at `https://polaris-license-production.hexianji.workers.dev`. **Get Pro** reads `GET /api/catalog`, then calls `POST /api/checkout/web-session` with `{ planId: "pro", expectedAmount: 1290 }`. The catalog amount is USD 12.90 with originalAmount 19.99. It does not call `POST /api/trial/start`. Inside the extension, the server charges $12.90 only while that installation's first 7 days are still open, and $19.99 after that.
+Website checkout uses the production license Worker. The Worker determines the region from the country of the incoming network connection. The site reads `GET /api/catalog` and confirms the quoted currency and amount with `POST /api/checkout/web-session`. Mainland China uses CNY 42.00 and other regions use USD 7.99. Both are one-time purchases.
 
 - Stripe is expected to return to `https://polaris-ai.work/v2/checkout-return/?result=success&purchase=<id>` or the same path with `result=cancel`. The page shows a license only after `POST /api/web-purchases/claim` returns `status: "paid"` and a `licenseKey`. The query alone does not confirm payment.
 - The return page does not call `/api/licenses/recover`, so it does not queue a license email.
-- This client is written for the contract in extension PR 9. It must not be deployed while `GET /api/catalog` is still missing on the production Worker.
+- Publish the regional catalog and checkout endpoints together with the updated clients. Previous extension versions validate the old dollar amounts.
 - `server/` is an earlier, unused Stripe backend with a legacy USD 12 price. It is kept out of version control and is not deployed.
 
 ## Pricing
 
+[调价手册](Doc/pricing-release.md)涵盖 Stripe、生产 Worker、扩展和官网的修改入口、验证、发布与回退。
+
 - The homepage navigation includes **Pricing**, linking to `/#pricing` between How it works and installation. The same link is available in the mobile menu and both languages.
 - The section carries over the extension's approved rounded price cards, feature comparison, FAQ, and dotted terracotta closing card. Desktop shows Free on the left and Pro on the right; below 640px a Free/Pro selector switches the visible card. The homepage and policy pages share self-hosted Inter for interface text, Newsreader for headings, and Lora SemiBold Italic for Polaris wordmarks and the Pro title.
-- Both plans list the same seven rows so they can be compared line by line. Free: 2 platforms at a time, TOC within the loaded messages, any browser with no license needed, Outline export to Markdown / HTML, conversations kept on the device, light and dark mode, adjustable settings. Pro shows USD 12.90 during the first 7 days of the free trial beside the struck-through USD 19.99 regular price: every supported platform, Long conversation mode, which keeps earlier messages of very long chats in the TOC, and up to 3 browsers per license (each browser profile counts separately), plus the same remaining rows. The purchase note, the FAQ, the Pro offer in JSON-LD and the checkout return page state the same 3-browser limit. A short spotlight under the cards contrasts the two TOCs (only the latest replies vs. earlier replies too); Long conversation mode works on every supported platform. The pain point itself leads the Features section as a wide "Long conversations · Pro" card.
-- This public section explains the offer; it does not start a trial, create an installation identity, or infer a visitor's eligibility. The 7-day banner is informational, without a fabricated personal countdown. The extension confirms the authoritative price and offer deadline before Checkout.
-- **Install Polaris** leads to installation. **Continue for free** does the same. Inside the extension, the server charges $12.90 only while that installation's first 7 days are still open, and $19.99 after that.
+- Free supports two platforms at a time. Pro includes every supported platform, Long conversation mode, unlimited exports and up to three active browser profiles per license.
+- The seven-day extension trial remains available. The purchase price depends on network region throughout the trial and after expiry.
+- **Install Polaris** and **Continue for free** both lead to installation.
 - `assets/pricing.css`, the font files and their OFL licenses, and `icons/pro-entry-star.svg` are included by the existing public-assets deployment allowlist. Run `node --test test/*.test.js` for deployment and download regressions. The site is buildless static HTML/CSS/JavaScript.
 
 ## Blog

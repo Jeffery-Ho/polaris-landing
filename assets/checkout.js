@@ -1,10 +1,9 @@
-// Public website contract from the production license Worker:
-// GET /api/catalog returns the trial welcome price, USD 12.90, with originalAmount 19.99.
-// POST /api/checkout/web-session accepts { planId: "pro", expectedAmount: 1290 }.
-// The extension still charges USD 19.99 after that installation's first 7 days.
 export const PRODUCTION_BILLING_ORIGIN = "https://polaris-license-production.hexianji.workers.dev";
-export const PROMO_PRICE_CENTS = 1290;
-export const REGULAR_PRICE_CENTS = 1999;
+const regionalPrices = new Map([["cny", 4200], ["usd", 799]]);
+
+function validQuote(quote) {
+  return regionalPrices.has(quote?.currency) && regionalPrices.get(quote.currency) === quote.amount;
+}
 
 const storageKey = "polaris-web-checkout";
 const claimLifetime = 24 * 60 * 60 * 1000;
@@ -58,26 +57,31 @@ export function findClaim(purchaseId) {
   return readClaims().find((entry) => entry.purchaseId === purchaseId) || null;
 }
 
-export async function createWebCheckout(apiBase, fetchImpl = globalThis.fetch) {
+export async function getRegionalQuote(apiBase, fetchImpl = globalThis.fetch) {
   assertProduction(apiBase);
   const catalog = await request(fetchImpl, apiBase, "/api/catalog");
-  const plan = catalog.plans?.find((item) => item.id === "pro" && item.currency === "usd");
-  if (!plan || plan.amount !== PROMO_PRICE_CENTS || plan.originalAmount !== REGULAR_PRICE_CENTS) throw new Error("price_changed");
+  const plan = catalog.plans?.find((item) => item.id === "pro");
+  if (!validQuote(plan) || plan.billing !== "one_time") throw new Error("price_changed");
+  return { currency: plan.currency, amount: plan.amount };
+}
+
+export async function createWebCheckout(apiBase, price, fetchImpl = globalThis.fetch) {
+  assertProduction(apiBase);
+  if (!validQuote(price)) throw new Error("price_changed");
   const session = await request(fetchImpl, apiBase, "/api/checkout/web-session", {
     planId: "pro",
-    expectedAmount: PROMO_PRICE_CENTS
+    expectedCurrency: price.currency,
+    expectedAmount: price.amount
   });
-  if (session.amount !== PROMO_PRICE_CENTS || session.currency !== "usd" || session.originalAmount !== REGULAR_PRICE_CENTS) {
-    throw new Error("price_changed");
-  }
+  if (session.currency !== price.currency || session.amount !== price.amount) throw new Error("price_changed");
   const checkoutUrl = new URL(session.checkoutUrl);
   if (checkoutUrl.origin !== "https://checkout.stripe.com" || !checkoutUrl.pathname.includes("cs_live_")) throw new Error("invalid_checkout");
   if (!session.purchaseId || !session.claimToken) throw new Error("invalid_checkout");
   return session;
 }
 
-export async function startCheckout(apiBase, fetchImpl = globalThis.fetch) {
-  const session = await createWebCheckout(apiBase, fetchImpl);
+export async function startCheckout(apiBase, price, fetchImpl = globalThis.fetch) {
+  const session = await createWebCheckout(apiBase, price, fetchImpl);
   if (!writeClaims([...readClaims(), { purchaseId: session.purchaseId, claimToken: session.claimToken, createdAt: Date.now() }])) {
     throw new Error("storage_unavailable");
   }

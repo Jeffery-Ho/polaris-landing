@@ -124,7 +124,7 @@
       </p>
       <p>
         When you choose to purchase, Stripe-hosted Checkout processes payment and collects your
-        checkout email. Card information is not stored by the extension or license service.
+        checkout email. The license service uses the network country detected by Cloudflare to quote a regional price. Card information is not stored by the extension or license service.
         The Cloudflare Worker and D1 service store the order, license and activation records needed
         for fulfillment and validation. License and activation verifiers are hashed; email and
         license delivery material are encrypted separately for delivery and recovery. License
@@ -455,7 +455,7 @@
 <p>间距、显示数量、提示宽度、识别范围等偏好存于 Chrome Storage Sync。读取方式（标准模式或长对话模式）和自动补齐选择随其他偏好同步，偏好中不包含会话内容。同步由 Google 按其适用政策处理，开发者不能访问同步设置。</p>
 <h3>试用、购买与许可证</h3>
 <p>扩展可联系许可服务以初始化七天试用、获取方案和验证许可证。随机安装标识、独立凭据、设备激活凭据及待确认购买信息存于 Chrome Storage Local，不同步；免费平台选择留在本机。无需 Polaris 账号，不使用硬件指纹。</p>
-<p>用户选择购买后，由 Stripe 托管 Checkout 处理支付并收集结账邮箱，扩展与许可服务不保存银行卡信息。Cloudflare Worker 和 D1 保存履约、验证所需的订单、许可及激活记录；许可和激活验证值经过哈希处理，邮箱与许可交付材料分别加密。许可证交付由已披露的许可服务完成。这些流程不包含 AI 会话、提示词、浏览历史、完整浏览网址或硬件指纹。</p>
+<p>用户选择购买后，由 Stripe 托管 Checkout 处理支付并收集结账邮箱。许可服务使用 Cloudflare 识别的网络出口国家或地区提供报价。扩展与许可服务不保存银行卡信息。Cloudflare Worker 和 D1 保存履约、验证所需的订单、许可及激活记录；许可和激活验证值经过哈希处理，邮箱与许可交付材料分别加密。许可证交付由已披露的许可服务完成。这些流程不包含 AI 会话、提示词、浏览历史、完整浏览网址或硬件指纹。</p>
 <p>找回请求使用结账邮箱，无论是否存在匹配购买均返回相同确认；短期 IP 哈希计数与发送限速用于防滥用。测试集成与正式收款发布分开，本地界面预览不会扣款。</p>
 <h3>诊断日志</h3>
 <p>用户在设置中主动选择诊断操作后，扩展为当前标签页记录有条数和大小上限的会话日志，包括版本、粗粒度平台与浏览器信息、视口、指针拖动结果、路由和渲染次数、错误类型。诊断从不加载会话历史。白名单设计排除正文、目录标题、完整网址、账号、提示词、Cookie、令牌、错误消息和堆栈。</p>

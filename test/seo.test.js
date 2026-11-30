@@ -87,7 +87,7 @@ test("llms.txt, robots and structured data follow the SEO spec", async () => {
   assert.doesNotMatch(llms, /marker/i, "llms.txt does not name a Marker");
   assert.doesNotMatch(llms, /edge markers?/i, "llms.txt does not describe page-edge markers");
   assert.doesNotMatch(llms, /hover preview/i, "llms.txt does not describe a hover preview");
-  assert.match(llms, /\$12\.90/, "llms.txt states the welcome price");
+  assert.match(llms, /US\$7\.99.*CNY 42/, "llms.txt states both regional prices");
   assert.match(llms, /https:\/\/polaris-ai\.work\//, "llms.txt links the canonical site");
 
   const robots = await read("robots.txt");
