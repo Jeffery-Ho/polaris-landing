@@ -8,7 +8,7 @@ Published at [polaris-ai.work](https://polaris-ai.work/), served from the Polari
 
 Website checkout uses the production license Worker. The Worker determines the region from the country of the incoming network connection. The site reads `GET /api/catalog` and confirms the quoted currency and amount with `POST /api/checkout/web-session`. Mainland China uses CNY 42.00 and other regions use USD 7.99. Both are one-time purchases.
 
-- Stripe is expected to return to `https://polaris-ai.work/v2/checkout-return/?result=success&purchase=<id>` or the same path with `result=cancel`. The page shows a license only after `POST /api/web-purchases/claim` returns `status: "paid"` and a `licenseKey`. The query alone does not confirm payment.
+- Stripe is expected to return to `https://polaris-ai.work/checkout-return/?result=success&purchase=<id>` or the same path with `result=cancel`. The page shows a license only after `POST /api/web-purchases/claim` returns `status: "paid"` and a `licenseKey`. The query alone does not confirm payment.
 - The return page does not call `/api/licenses/recover`, so it does not queue a license email.
 - Publish the regional catalog and checkout endpoints together with the updated clients. Previous extension versions validate the old dollar amounts.
 - `server/` is an earlier, unused Stripe backend with a legacy USD 12 price. It is kept out of version control and is not deployed.
@@ -97,6 +97,4 @@ Run the installation in this order:
 
 The repository-scoped runner executes `.github/workflows/deploy-ecs.yml`; `deploy/release.sh` stages only public assets and atomically moves the `current` symlink to the verified release. ESA terminates public HTTPS, while Nginx Proxy Manager maintains the HTTPS origin connection to native Nginx.
 
-## Branch preview
-
-Pushing to `v2` runs `.github/workflows/preview-v2.yml` on the ECS runner: tests, then `deploy/preview.sh v2`, which publishes the branch to `/srv/polaris-landing/previews/v2` with `noindex,nofollow` on every page and links it into the current release, so it is served at https://polaris-ai.work/v2/ without nginx changes. `release.sh` re-links previews on every production release. Production still deploys only from `main`. Delete `previews/v2` on the server to retire the preview.
+Production deploys from `main`. After deployment, check the [live pricing section](https://polaris-ai.work/#pricing) and the [Checkout return page](https://polaris-ai.work/checkout-return/).
