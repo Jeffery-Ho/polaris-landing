@@ -38,7 +38,7 @@
 .pricing-plan {
   display: grid;
   grid-template-rows: subgrid;
-  grid-row: span 8;
+  grid-row: span 7;
   row-gap: 0;
   min-width: 0;
   padding: 32px;
@@ -56,13 +56,11 @@
 .pricing-price { font-size: clamp(44px, 6vw, 56px); font-weight: 600; line-height: 1.15; letter-spacing: -.035em; font-variant-numeric: tabular-nums; }
 .pricing-original-price { color: var(--pricing-muted); font-size: 21px; }
 .pricing-term { margin: 8px 0 0; color: var(--pricing-muted); font-size: 13px; }
-.pricing-assurance { margin: 16px 0 0; color: var(--pricing-muted); font-size: 13px; line-height: 1.65; }
-.pricing-includes { grid-row: 6; margin: 28px 0 16px; padding-top: 24px; border-top: 1px solid var(--pricing-line); color: var(--pricing-muted); font-size: 12px; font-weight: 500; }
-.pricing-features { grid-row: 7; display: grid; align-content: start; gap: 14px; margin: 0 0 32px; padding: 0; list-style: none; font-size: 14px; }
+.pricing-includes { margin: 28px 0 16px; padding-top: 24px; border-top: 1px solid var(--pricing-line); color: var(--pricing-muted); font-size: 12px; font-weight: 500; }
+.pricing-features { display: grid; align-content: start; gap: 14px; margin: 0 0 32px; padding: 0; list-style: none; font-size: 14px; }
 .pricing-features li { position: relative; padding-left: 26px; }
 .pricing-features li::before { content: ""; position: absolute; top: .48em; left: 2px; width: 10px; height: 6px; border-bottom: 1.5px solid var(--pricing-clay); border-left: 1.5px solid var(--pricing-clay); transform: rotate(-45deg); }
 .pricing-button {
-  grid-row: 8;
   align-self: end;
   display: flex;
   align-items: center;
