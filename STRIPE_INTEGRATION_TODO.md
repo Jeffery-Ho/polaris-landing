@@ -2,7 +2,7 @@
 
 ## 待填写的值
 
-生产 Checkout 使用两个地区的一次性价格。自动地区报价、发布顺序和验收见[调价手册](Doc/pricing-release.md)。
+生产 Checkout 使用两个地区的一次性价格。官网通过 `https://license.polaris-ai.work` 获取报价、创建结账会话并领取许可证。自动地区报价、发布顺序和验收见[调价手册](Doc/pricing-release.md)。
 
 - 官网入口见 [assets/checkout.js](assets/checkout.js)，回跳与领取见 [assets/checkout-return.js](assets/checkout-return.js)。
 - 正式 Checkout 创建于扩展仓库的 `workers/license-production/src/index.js`，对应 [生产支付 Worker PR](https://github.com/Jeffery-Ho/Polaris-AI-Chat-Navigator/pull/9)。本仓库的旧 `server/` 目录不参与官网购买。

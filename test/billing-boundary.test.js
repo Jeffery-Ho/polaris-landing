@@ -23,7 +23,7 @@ for (const [currency, amount] of [["cny", 4200], ["usd", 799]]) {
     const quote = await getRegionalQuote(PRODUCTION_BILLING_ORIGIN, fetchImpl);
     const session = await createWebCheckout(PRODUCTION_BILLING_ORIGIN, quote, fetchImpl);
     assert.equal(session.purchaseId, "purchase");
-    assert.equal(calls[0].url, `${PRODUCTION_BILLING_ORIGIN}/api/catalog`);
+    assert.equal(calls[0].url, "https://license.polaris-ai.work/api/catalog");
     assert.deepEqual(calls[1].body, { planId: "pro", expectedCurrency: currency, expectedAmount: amount });
   });
 }

@@ -1,4 +1,4 @@
-export const PRODUCTION_BILLING_ORIGIN = "https://polaris-license-production.hexianji.workers.dev";
+export const PRODUCTION_BILLING_ORIGIN = "https://license.polaris-ai.work";
 const regionalPrices = new Map([["cny", 4200], ["usd", 799]]);
 
 function validQuote(quote) {

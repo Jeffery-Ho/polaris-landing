@@ -40,7 +40,7 @@
 4. 官网合入 main 会触发 deploy-ecs.yml。从两种网络出口核对同一个生产目录，分别从官网和插件进入 Stripe 核对订单。已有订单应按创建时记录的金额与币种履约。
 
    ```sh
-   curl -fsS 'https://polaris-license-production.hexianji.workers.dev/api/catalog'
+   curl -fsS 'https://license.polaris-ai.work/api/catalog'
    ```
 
 5. 发生错价时，先暂停新建 Checkout。核对已有订单状态，确保回调仍能按订单创建时的金额及币种履约。保留新旧订单记录，再协调回退客户端与 Worker，恢复与目标版本对应的 Stripe 配置。逐笔核对切换期间已支付或待完成的订单。

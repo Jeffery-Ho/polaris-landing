@@ -6,7 +6,7 @@ Published at [polaris-ai.work](https://polaris-ai.work/), served from the Polari
 
 ## Payments
 
-Website checkout uses the production license Worker. The Worker determines the region from the country of the incoming network connection. The site reads `GET /api/catalog` and confirms the quoted currency and amount with `POST /api/checkout/web-session`. Mainland China uses CNY 42.00 and other regions use USD 7.99. Both are one-time purchases.
+Website checkout uses the production license Worker at `https://license.polaris-ai.work`. The Worker determines the region from the country of the incoming network connection. The site reads `GET /api/catalog` and confirms the quoted currency and amount with `POST /api/checkout/web-session`. Mainland China uses CNY 42.00 and other regions use USD 7.99. Both are one-time purchases.
 
 - Stripe is expected to return to `https://polaris-ai.work/checkout-return/?result=success&purchase=<id>` or the same path with `result=cancel`. The page shows a license only after `POST /api/web-purchases/claim` returns `status: "paid"` and a `licenseKey`. The query alone does not confirm payment.
 - The return page does not call `/api/licenses/recover`, so it does not queue a license email.
