@@ -31,9 +31,9 @@ Polaris also works on the other supported AI chat sites listed below, and is ava
 
 ## Pricing
 
-- Free: two supported platforms at a time, no payment details needed.
+- Free: two supported platforms at a time and up to 3 successful exports per day. No payment details needed.
 - Pro: all supported platforms and Long conversation mode, which keeps more earlier messages in the Table of Contents. One-time purchase, no subscription.
-- Current prices are listed on the [homepage](https://polaris-ai.work/): US$7.99 worldwide, or CNY 42 in mainland China. Pro is a one-time purchase with unlimited exports.
+- Current prices are listed on the [homepage](https://polaris-ai.work/): US$7.99 worldwide, or CNY 42 in mainland China. Pro is a one-time purchase. Pro and the 7-day Pro trial include unlimited exports.
 
 ## Use cases
 
