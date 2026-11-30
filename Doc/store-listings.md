@@ -47,8 +47,8 @@ SUPPORTED SITES
 ChatGPT, Claude, Gemini, Grok, Doubao, Kimi, Qwen, Yuanbao, Diandian AI, Manus and DeepSeek.
 
 FREE AND PRO
-Free: two supported sites at a time, with a Table of Contents for the messages already loaded. No payment details needed.
-Pro: a one-time purchase, no subscription. Unlocks every supported site and Long conversation mode, which keeps earlier messages of very long chats in the Table of Contents. Unlimited Pro exports. CNY 42 on mainland China networks and USD 7.99 elsewhere.
+Free: two supported sites at a time, with a Table of Contents for the messages already loaded and up to three successful exports per day. No payment details needed.
+Pro: a one-time purchase, no subscription. Unlocks every supported site and Long conversation mode, which keeps earlier messages of very long chats in the Table of Contents. Exports are unlimited with Pro and during the seven-day Pro trial. CNY 42 on mainland China networks and USD 7.99 elsewhere.
 
 PRIVACY
 Polaris reads the answer on the page you have open and builds its navigation locally in your browser. Conversation content is not sent to the developer or to any third party. Pro license checks use a random installation identifier, not your chats.
@@ -82,8 +82,8 @@ Polaris: AI Chat Navigator 为 AI 长回答加上目录、大纲和边缘标记�
 ChatGPT、Claude、Gemini、Grok、豆包、Kimi、通义千问、元宝、点点 AI、Manus 和 DeepSeek。
 
 免费版与 Pro
-免费版：同时在 2 个已支持网站上使用，目录覆盖页面已加载的消息，无需支付信息。
-Pro：一次买断，不订阅。解锁全部网站和长对话模式，在超长对话里保留更早的消息、用目录跳转。Pro 导出不限次数。中国大陆网络 ¥42，其他地区 US$7.99。
+免费版：同时在 2 个已支持网站上使用，目录覆盖页面已加载的消息，每天最多成功导出 3 次，无需支付信息。
+Pro：一次买断，不订阅。解锁全部网站和长对话模式，在超长对话里保留更早的消息、用目录跳转。Pro 和 7 天 Pro 试用均不限导出次数。中国大陆网络 ¥42，其他地区 US$7.99。
 
 隐私
 Polaris 只读取你当前打开页面上的回答，并在浏览器本地生成导航；对话内容不会发送给开发者或任何第三方。Pro 许可证校验只使用随机安装标识，不涉及对话内容。

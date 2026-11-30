@@ -19,7 +19,7 @@ Website checkout uses the production license Worker at `https://license.polaris-
 
 - The homepage navigation includes **Pricing**, linking to `/#pricing` between How it works and installation. The same link is available in the mobile menu and both languages.
 - The section carries over the extension's approved rounded price cards, feature comparison, FAQ, and dotted terracotta closing card. Desktop shows Free on the left and Pro on the right; below 640px a Free/Pro selector switches the visible card. The homepage and policy pages share self-hosted Inter for interface text, Newsreader for headings, and Lora SemiBold Italic for Polaris wordmarks and the Pro title.
-- Free supports two platforms at a time. Pro includes every supported platform, Long conversation mode, unlimited exports and up to three active browser profiles per license.
+- Free supports two platforms at a time and up to three successful exports per day. The seven-day Pro trial includes unlimited exports. Pro includes every supported platform, Long conversation mode, unlimited exports and up to three active browser profiles per license.
 - The seven-day extension trial remains available. The purchase price depends on network region throughout the trial and after expiry.
 - **Install Polaris** and **Continue for free** both lead to installation.
 - `assets/pricing.css`, the font files and their OFL licenses, and `icons/pro-entry-star.svg` are included by the existing public-assets deployment allowlist. Run `node --test test/*.test.js` for deployment and download regressions. The site is buildless static HTML/CSS/JavaScript.
