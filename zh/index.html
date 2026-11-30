@@ -5829,7 +5829,6 @@
               <p class="pricing-plan-description" data-i18n="pricing.pro.description">为长对话设计，覆盖全部平台。</p>
               <div class="pricing-price-row"><strong class="pricing-price" data-i18n="pricing.pro.price">US$7.99</strong></div>
               <p class="pricing-term" data-i18n="pricing.pro.term">一次买断 · 永久使用</p>
-              <p class="pricing-assurance" data-i18n="pricing.pro.offer">中国大陆地区一次买断价为人民币 42 元。</p>
               <h4 class="pricing-includes" data-i18n="pricing.pro.includes">包含</h4>
               <ul class="pricing-features">
                 <li class="pricing-feature-pro" data-i18n="pricing.pro.platforms">全部已支持平台</li>
@@ -6049,7 +6048,6 @@
         } finally {
           const china = regionalQuote?.currency === "cny";
           setPricingText(document.querySelector(".pricing-plan-pro .pricing-price"), china ? "pricing.pro.cnPrice" : "pricing.pro.price");
-          setPricingText(document.querySelector(".pricing-plan-pro .pricing-assurance"), china ? "pricing.pro.otherPrice" : "pricing.pro.offer");
           setPricingText(purchaseLabel, regionalQuote ? "pricing.pro.cta" : "pricing.checkout.retry");
           purchaseButton.disabled = false;
         }
@@ -6319,10 +6317,8 @@
           "pricing.free.assurance": "No payment details needed.",
           "pricing.free.cta": "Continue for free",
           "pricing.pro.term": "One-time payment · Lifetime access",
-          "pricing.pro.offer": "Mainland China: CN¥42.",
           "pricing.pro.cta": "Get Pro",
           "pricing.pro.cnPrice": "CN¥42",
-          "pricing.pro.otherPrice": "Other regions: US$7.99.",
           "pricing.pro.outline": "Unlimited Markdown / HTML exports",
           "pricing.free.includes": "Included",
           "pricing.pro.includes": "Included",
@@ -6612,10 +6608,8 @@
           "pricing.free.assurance": "无需填写支付信息。",
           "pricing.free.cta": "免费使用",
           "pricing.pro.term": "一次买断 · 永久使用",
-          "pricing.pro.offer": "中国大陆地区一次买断价为人民币 42 元。",
           "pricing.pro.cta": "购买 Pro",
           "pricing.pro.cnPrice": "¥42",
-          "pricing.pro.otherPrice": "其他地区一次买断价为 US$7.99。",
           "pricing.pro.outline": "不限次数导出 Markdown / HTML",
           "pricing.free.includes": "包含",
           "pricing.pro.includes": "包含",
