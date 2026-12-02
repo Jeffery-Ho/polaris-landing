@@ -39,7 +39,7 @@
     const heading = document.querySelector(`[data-legal-locale="${locale}"] h1`);
     const pageTitle = blocks.find((block) => block.dataset.legalLocale === locale)?.dataset.title;
     if (pageTitle) document.title = pageTitle;
-    else if (heading) document.title = `${heading.textContent} · Polaris AI`;
+    else if (heading) document.title = `${heading.textContent} · Polaris`;
     if (persist) write(localeKey, locale);
   }
 

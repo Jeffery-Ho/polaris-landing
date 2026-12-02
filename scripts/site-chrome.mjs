@@ -13,7 +13,7 @@ export function siteHeader(p = "") {
 <header class="site-header">
   <div class="nav-pill">
     <a class="brand" href="${home(p)}" aria-label="Polaris home">
-      <img class="brand-icon" src="${p}icons/polaris-icon-96.png?v=e79cc968" alt="Polaris AI logo">
+      <img class="brand-icon" src="${p}icons/polaris-icon-96.png?v=e79cc968" alt="Polaris logo">
       <span class="brand-name">Polaris</span>
     </a>
     <nav id="primary-navigation" class="header-links" data-menu-panel aria-label="Polaris links">
@@ -21,7 +21,7 @@ export function siteHeader(p = "") {
       <a class="header-link" href="${home(p)}#pricing">${t("Pricing", "价格")}</a>
       <a class="header-link" href="${p}blog/">${t("Blog", "博客")}</a>
       <a class="header-link" href="${p}contact/">${t("Contact", "联系我们")}</a>
-      <a class="header-link header-link--drawer" href="${home(p)}#install">${t("Free trial", "免费试用")}</a>
+      <a class="header-link header-link--drawer" href="${home(p)}#install">${t("Install free", "免费安装")}</a>
     </nav>
   </div>
   <div class="header-utilities">
@@ -35,7 +35,7 @@ export function siteHeader(p = "") {
         </button>
       </div>
     </div>
-    <a class="header-cta" href="${home(p)}#install">${t("Free trial", "免费试用")}</a>
+    <a class="header-cta" href="${home(p)}#install">${t("Install free", "免费安装")}</a>
     <button class="header-menu-toggle" data-menu-toggle type="button" aria-controls="primary-navigation" aria-expanded="false" aria-label="Open menu" data-zh-label="打开菜单">
       <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
         <path class="menu-line menu-line--top" d="M4 6.5h16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.75"></path>
@@ -56,7 +56,7 @@ export function siteFooter(p = "") {
   <div class="footer-inner">
     <div class="footer-grid">
       <div class="footer-brand">
-        <a class="footer-brand-link" href="${h}" aria-label="Polaris home"><img src="${p}icons/polaris-icon-96.png?v=e79cc968" width="36" height="36" alt="Polaris AI logo"><span>Polaris</span></a>
+        <a class="footer-brand-link" href="${h}" aria-label="Polaris home"><img src="${p}icons/polaris-icon-96.png?v=e79cc968" width="36" height="36" alt="Polaris logo"><span>Polaris</span></a>
         <p class="footer-description">${t("Navigate long AI conversations.", "长篇 AI 对话，一键跳转。")}</p>
         <a class="footer-email" href="mailto:support@polaris-ai.work">support@polaris-ai.work</a>
       </div>

@@ -50,7 +50,7 @@ test('legal language follows query, saved preference and browser while preservin
   assert.deepEqual(s.articles.map(article => article.hidden), [false, true]);
   assert.equal(s.values.get('polaris-landing-locale'), 'en');
   assert.equal(s.buttons[0].attributes['aria-selected'], 'true');
-  assert.equal(s.document.title, 'Privacy Policy · Polaris AI');
+  assert.equal(s.document.title, 'Privacy Policy · Polaris');
   assert.equal(runLanguage({ browser: 'zh-SG' }).document.documentElement.lang, 'zh-CN');
   assert.equal(runLanguage({ query: '?lang=invalid', saved: { 'polaris-landing-locale': 'zh-CN' } }).document.documentElement.lang, 'zh-CN');
 });

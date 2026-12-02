@@ -134,13 +134,13 @@ const html = `<!doctype html>
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Every Polaris AI release, grouped by month: new platforms, Table of Contents and Outline improvements, long-conversation reading and fixes.">
+  <meta name="description" content="Every Polaris release, grouped by month: new platforms, Table of Contents and Outline improvements, long-conversation reading and fixes.">
   <link rel="canonical" href="https://polaris-ai.work/release-notes/">
   <link rel="icon" type="image/png" sizes="32x32" href="../icons/polaris-icon-32.png?v=73794ca8">
   <link rel="stylesheet" href="../assets/theme.css?v=15e667bb">
   <link rel="stylesheet" href="../assets/legal.css?v=71f42098">
   <link rel="stylesheet" href="../assets/release-notes.css">
-  <title>Release notes · Polaris AI</title>
+  <title>Release notes · Polaris</title>
 </head>
 <body>
 <main>

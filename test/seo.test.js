@@ -10,11 +10,11 @@ const decode = (value) => value.replace(/&amp;/g, "&").replace(/&lt;/g, "<").rep
 
 test("homepage meta follows the SEO spec", async () => {
   const home = await read("index.html");
-  assert.match(home, /<title>Polaris AI — Chrome Extension to Navigate Long AI Chats<\/title>/);
+  assert.match(home, /<title>Polaris: AI Chat Navigator — Chrome Extension to Navigate Long AI Chats<\/title>/);
   assert.match(home, /<meta name="description" content="Polaris adds heading markers and one-click jumps to long answers on ChatGPT, Claude, Gemini, Grok, DeepSeek, and more\. Local processing\. Install from Chrome Web Store or ZIP\.">/);
   assert.match(home, /<link rel="canonical" href="https:\/\/polaris-ai\.work\/">/);
   for (const tag of ["og:locale", "og:image:width", "og:image:height", "og:image:alt"]) assert.match(home, new RegExp(`property="${tag}"`));
-  assert.match(home, /name="twitter:image:alt" content="Polaris AI homepage: Navigate long AI conversations, with the Table of Contents beside a ChatGPT answer"/);
+  assert.match(home, /name="twitter:image:alt" content="Polaris homepage: Navigate long AI conversations, with the Table of Contents beside a ChatGPT answer"/);
   assert.match(home, /<meta property="og:image" content="https:\/\/polaris-ai\.work\/assets\/polaris-og-home\.jpg">/);
   assert.match(home, /<meta name="twitter:image" content="https:\/\/polaris-ai\.work\/assets\/polaris-og-home\.jpg">/);
   assert.match(home, /<meta property="og:image:width" content="1200">/);
@@ -51,8 +51,8 @@ test("JSON-LD describes the app, FAQ and both install paths, matching visible te
   const graph = JSON.parse(home.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])["@graph"];
   const byType = (type) => graph.find((node) => [].concat(node["@type"]).includes(type));
   const app = byType("SoftwareApplication");
-  assert.equal(app.name, "Polaris AI");
-  assert.equal(app.alternateName, "Polaris: AI Chat Navigator");
+  assert.equal(app.name, "Polaris: AI Chat Navigator");
+  assert.equal(app.alternateName, "Polaris");
   assert.equal(app.description, definition);
   for (const field of ["url", "applicationCategory", "operatingSystem", "browserRequirements", "softwareVersion", "featureList", "screenshot", "offers"]) assert.ok(app[field], field);
   assert.equal(app.isAccessibleForFree, true);
