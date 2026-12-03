@@ -4,14 +4,14 @@ import { readFile } from "node:fs/promises";
 import { buildZh } from "../scripts/build-zh.mjs";
 
 const read = (path) => readFile(new URL(`../${path}`, import.meta.url), "utf8");
-const definition = "Polaris is a Chrome extension with a free plan that detects headings in AI chat answers and lets you jump to each section with edge markers, a Table of Contents and an Outline.";
+const definition = "Polaris is a Chrome extension with a free plan that automatically generates a table of contents showing questions, headings, and sections in the sidebar. Click an item to jump directly to the corresponding content.";
 const platforms = ["ChatGPT", "Claude", "Gemini", "Grok", "Doubao", "Kimi", "Qwen", "Yuanbao", "Diandian AI", "Manus", "DeepSeek"];
 const decode = (value) => value.replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">");
 
 test("homepage meta follows the SEO spec", async () => {
   const home = await read("index.html");
   assert.match(home, /<title>Polaris: AI Chat Navigator — Chrome Extension to Navigate Long AI Chats<\/title>/);
-  assert.match(home, /<meta name="description" content="Polaris adds heading markers and one-click jumps to long answers on ChatGPT, Claude, Gemini, Grok, DeepSeek, and more\. Local processing\. Install from Chrome Web Store or ZIP\.">/);
+  assert.match(home, /<meta name="description" content="Polaris adds a Table of Contents and one-click jumps to long answers on ChatGPT, Claude, Gemini, Grok, DeepSeek, and more\. Local processing\. Install from Chrome Web Store or ZIP\.">/);
   assert.match(home, /<link rel="canonical" href="https:\/\/polaris-ai\.work\/">/);
   for (const tag of ["og:locale", "og:image:width", "og:image:height", "og:image:alt"]) assert.match(home, new RegExp(`property="${tag}"`));
   assert.match(home, /name="twitter:image:alt" content="Polaris homepage: Navigate long AI conversations, with the Table of Contents beside a ChatGPT answer"/);
@@ -44,6 +44,10 @@ test("homepage exposes the definition, platforms, FAQ and alt text as crawlable 
   // Chrome Web Store rejected a full platform list as keyword spam; hidden text must not repeat it either.
   assert.ok(platforms.filter((platform) => heroDescription[1].includes(platform)).length <= 4, "hidden hero description names only a few platforms");
   assert.match(home, /<h1 id="hero-title"[^>]*aria-describedby="hero-description"/);
+  assert.doesNotMatch(home, /edge markers/i, "homepage does not describe page-edge markers");
+  assert.doesNotMatch(home, /heading markers/i, "homepage does not name heading markers");
+  assert.doesNotMatch(home, /hover to preview/i, "homepage does not describe a hover preview");
+  assert.doesNotMatch(home, /标题标记/, "homepage does not name 标题标记");
 });
 
 test("JSON-LD describes the app, FAQ and both install paths, matching visible text", async () => {
@@ -119,6 +123,9 @@ test("zh/index.html is the up-to-date Chinese rendering of the homepage", async 
   const faq = data["@graph"].find((entry) => entry["@type"] === "FAQPage");
   assert.equal(faq.inLanguage, "zh-CN");
   assert.match(faq.mainEntity[0].name, /[\u4e00-\u9fff]/);
+  assert.doesNotMatch(zh, /标题标记/, "zh homepage does not name 标题标记");
+  assert.doesNotMatch(zh, /悬停标记/, "zh homepage does not describe a hover preview");
+  assert.doesNotMatch(zh, /页面边缘的标记/, "zh homepage does not describe page-edge markers");
 });
 
 test("use-case landing pages are indexable, bilingual and linked", async () => {
@@ -142,6 +149,9 @@ test("use-case landing pages are indexable, bilingual and linked", async () => {
     }
     assert.ok(sitemap.includes(`<loc>https://polaris-ai.work/${slug}/</loc>`), `${slug} in sitemap`);
     assert.ok(home.includes(`href="${slug}/"`), `${slug} linked from the homepage`);
+    assert.doesNotMatch(page, /edge markers/i, `${slug} does not describe page-edge markers`);
+    assert.doesNotMatch(page, /hover to preview/i, `${slug} does not describe a hover preview`);
+    assert.doesNotMatch(page, /标题标记/, `${slug} does not name 标题标记`);
   }
   assert.ok(sitemap.includes("<loc>https://polaris-ai.work/zh/</loc>"));
 });
