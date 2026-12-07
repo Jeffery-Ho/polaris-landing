@@ -36,6 +36,7 @@ test("ECS deployment keeps the public origin and runtime configuration aligned",
   assert.match(workflow, /runs-on: \[self-hosted, linux, x64, polaris-landing\]/);
   assert.doesNotMatch(workflow, /deploy-pages/);
   assert.match(workflow, /actions\/checkout@11bd71901bbe5b1630ceea73d27597364c9af683/);
+  assert.match(workflow, /fetch-depth: 0/);
   assert.match(nginx, /server_name polaris-ai\.work;/);
   assert.match(nginx, /server_name www\.polaris-ai\.work;/);
   assert.match(nginx, /return 301 https:\/\/polaris-ai\.work\$request_uri;/);

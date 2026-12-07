@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { buildZh } from "../scripts/build-zh.mjs";
+import { buildSitemap, hreflangHtml } from "../scripts/sitemap.mjs";
 
 const read = (path) => readFile(new URL(`../${path}`, import.meta.url), "utf8");
 const definition = "Polaris is a Chrome extension with a free plan that automatically generates a table of contents showing questions, headings, and sections in the sidebar. Click an item to jump directly to the corresponding content.";
@@ -24,6 +25,7 @@ test("homepage meta follows the SEO spec", async () => {
   assert.match(home, /<link rel="alternate" hreflang="en" href="https:\/\/polaris-ai\.work\/">/);
   assert.match(home, /<link rel="alternate" hreflang="zh-CN" href="https:\/\/polaris-ai\.work\/zh\/">/);
   assert.match(home, /<link rel="alternate" hreflang="x-default" href="https:\/\/polaris-ai\.work\/">/);
+  assert.match(home, /<link rel="alternate" type="text\/plain" href="https:\/\/polaris-ai\.work\/llms\.txt" title="llms\.txt">/);
 });
 
 test("homepage exposes the definition, platforms, FAQ and alt text as crawlable HTML", async () => {
@@ -59,6 +61,9 @@ test("JSON-LD describes the app, FAQ and both install paths, matching visible te
   assert.equal(app.alternateName, "Polaris");
   assert.equal(app.description, definition);
   for (const field of ["url", "applicationCategory", "operatingSystem", "browserRequirements", "softwareVersion", "featureList", "screenshot", "offers"]) assert.ok(app[field], field);
+  const version = JSON.parse(await read("site-version.json")).softwareVersion;
+  assert.equal(app.softwareVersion, version);
+  assert.match(version, /^\d+\.\d+\.\d+$/);
   assert.equal(app.isAccessibleForFree, true);
   assert.ok(app.offers.some((offer) => offer.price === "0"));
   assert.equal(byType("Organization").contactPoint.email, "support@polaris-ai.work");
@@ -76,10 +81,12 @@ test("JSON-LD describes the app, FAQ and both install paths, matching visible te
 
 test("sitemap lists every public page with lastmod and never the /v2/ preview", async () => {
   const sitemap = await read("sitemap.xml");
+  assert.equal(sitemap, buildSitemap(), "run node scripts/sync-sitemap.mjs after content edits");
   const urls = [...sitemap.matchAll(/<url>([\s\S]*?)<\/url>/g)].map((match) => match[1]);
   assert.ok(urls.length >= 8);
   for (const url of urls) assert.match(url, /<lastmod>\d{4}-\d{2}-\d{2}<\/lastmod>/, url);
   assert.doesNotMatch(sitemap, /\/v2\//);
+  assert.match(sitemap, /<loc>https:\/\/polaris-ai\.work\/llms\.txt<\/loc>/);
   const home = await read("index.html");
   assert.match(home, /<figure class="hero-browser" data-nosnippet>/, "demo figures stay out of snippets");
 });
@@ -99,11 +106,15 @@ test("llms.txt, robots and structured data follow the SEO spec", async () => {
 
   const home = await read("index.html");
   const graph = JSON.parse(home.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])["@graph"];
-  assert.ok(
-    !graph.some((node) => [].concat(node["@type"]).includes("VideoObject")),
-    "no VideoObject while the homepage has no <video>"
-  );
-  assert.doesNotMatch(home, /<video/, "add a VideoObject back if a <video> returns");
+  const video = graph.find((node) => [].concat(node["@type"]).includes("VideoObject"));
+  assert.ok(video, "VideoObject describes the introduction video");
+  assert.equal(video.name, "Polaris: AI Chat Navigator introduction");
+  assert.doesNotMatch(video.name, /Polaris AI/);
+  assert.ok(video.description);
+  assert.equal(video.thumbnailUrl, "https://polaris-ai.work/assets/polaris-introduction-thumbnail.jpg");
+  assert.equal(video.contentUrl, "https://polaris-ai.work/assets/polaris-introduction.mp4");
+  assert.equal(video.uploadDate, "2026-08-27");
+  assert.match(home, /<video[\s\S]*src="assets\/polaris-introduction\.mp4"/);
 });
 
 test("zh/index.html is the up-to-date Chinese rendering of the homepage", async () => {
@@ -121,7 +132,11 @@ test("zh/index.html is the up-to-date Chinese rendering of the homepage", async 
   assert.doesNotMatch(zh, /(?:src|href)="(?!https?:|\/|#|mailto:)[^"]+"/, "site URLs are root-absolute one level down");
   const data = JSON.parse(zh.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
   const faq = data["@graph"].find((entry) => entry["@type"] === "FAQPage");
+  const video = data["@graph"].find((entry) => entry["@type"] === "VideoObject");
   assert.equal(faq.inLanguage, "zh-CN");
+  assert.equal(video.name, "Polaris: AI Chat Navigator 介绍");
+  assert.equal(video.uploadDate, "2026-08-27");
+  assert.doesNotMatch(video.name, /Polaris AI/);
   assert.match(faq.mainEntity[0].name, /[\u4e00-\u9fff]/);
   assert.doesNotMatch(zh, /标题标记/, "zh homepage does not name 标题标记");
   assert.doesNotMatch(zh, /悬停标记/, "zh homepage does not describe a hover preview");
@@ -154,4 +169,30 @@ test("use-case landing pages are indexable, bilingual and linked", async () => {
     assert.doesNotMatch(page, /标题标记/, `${slug} does not name 标题标记`);
   }
   assert.ok(sitemap.includes("<loc>https://polaris-ai.work/zh/</loc>"));
+});
+
+test("topic, legal, blog and contact pages expose hreflang for their language variants", async () => {
+  const bilingual = [
+    ["chatgpt-table-of-contents/index.html", "https://polaris-ai.work/chatgpt-table-of-contents/"],
+    ["claude-conversation-navigator/index.html", "https://polaris-ai.work/claude-conversation-navigator/"],
+    ["privacy.html", "https://polaris-ai.work/privacy.html"],
+    ["terms.html", "https://polaris-ai.work/terms.html"],
+    ["safety.html", "https://polaris-ai.work/safety.html"],
+    ["refund.html", "https://polaris-ai.work/refund.html"],
+    ["contact/index.html", "https://polaris-ai.work/contact/"],
+    ["release-notes/index.html", "https://polaris-ai.work/release-notes/"]
+  ];
+  for (const [path, canonical] of bilingual) {
+    const page = await read(path);
+    assert.ok(page.includes(hreflangHtml(canonical)), path);
+    assert.match(page, new RegExp(`hreflang="zh-CN" href="${canonical.replace(/[./]/g, "\\$&")}\\?lang=zh-CN"`));
+  }
+  for (const [path, canonical] of [
+    ["blog/index.html", "https://polaris-ai.work/blog/"],
+    ["blog/why-i-built-polaris/index.html", "https://polaris-ai.work/blog/why-i-built-polaris/"]
+  ]) {
+    const page = await read(path);
+    assert.ok(page.includes(hreflangHtml(canonical, "zh-only")), path);
+    assert.doesNotMatch(page, /\?lang=en"/);
+  }
 });
