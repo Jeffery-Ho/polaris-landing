@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { buildZh } from "../scripts/build-zh.mjs";
-import { buildSitemap, hreflangHtml } from "../scripts/sitemap.mjs";
+import { buildSitemap, canReadGitLastmod, hreflangHtml, SITEMAP_PAGES } from "../scripts/sitemap.mjs";
 
 const read = (path) => readFile(new URL(`../${path}`, import.meta.url), "utf8");
 const definition = "Polaris is a Chrome extension with a free plan that automatically generates a table of contents showing questions, headings, and sections in the sidebar. Click an item to jump directly to the corresponding content.";
@@ -81,7 +81,15 @@ test("JSON-LD describes the app, FAQ and both install paths, matching visible te
 
 test("sitemap lists every public page with lastmod and never the /v2/ preview", async () => {
   const sitemap = await read("sitemap.xml");
-  assert.equal(sitemap, buildSitemap(), "run node scripts/sync-sitemap.mjs after content edits");
+  for (const page of SITEMAP_PAGES) {
+    assert.ok(sitemap.includes(`<loc>${page.loc}</loc>`), page.loc);
+  }
+  // ECS runner has no git, so checkout is a REST archive. Squash-merges also rewrite
+  // git dates. Check the committed sitemap; when git exists, compare URLs/hreflang only.
+  if (canReadGitLastmod()) {
+    const stripLastmod = (xml) => xml.replace(/<lastmod>[^<]*<\/lastmod>/g, "<lastmod></lastmod>");
+    assert.equal(stripLastmod(sitemap), stripLastmod(buildSitemap()), "run node scripts/sync-sitemap.mjs after content edits");
+  }
   const urls = [...sitemap.matchAll(/<url>([\s\S]*?)<\/url>/g)].map((match) => match[1]);
   assert.ok(urls.length >= 8);
   for (const url of urls) assert.match(url, /<lastmod>\d{4}-\d{2}-\d{2}<\/lastmod>/, url);

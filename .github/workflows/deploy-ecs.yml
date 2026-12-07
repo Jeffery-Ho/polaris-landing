@@ -22,7 +22,8 @@ jobs:
         # v4.2.2
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
-          # Full history so sitemap lastmod tests can read git dates.
+          # Full history when git exists. polaris-landing-ecs has no git on PATH,
+          # so checkout uses the GitHub REST archive and fetch-depth is ignored.
           fetch-depth: 0
 
       - name: Verify landing behavior
