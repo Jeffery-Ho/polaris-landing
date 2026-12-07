@@ -109,9 +109,6 @@ export function buildZh(html) {
     data["@graph"] = data["@graph"].filter((entry) => entry["@type"] !== "HowTo").map((entry) => {
       if (entry["@type"] === "WebSite") return { ...entry, inLanguage: ["en", "zh-CN"] };
       if (entry["@type"] === "SoftwareApplication") return { ...entry, description: text(zh["faq.what.a"]).split("。")[0] + "。", inLanguage: "zh-CN" };
-      if (entry["@type"] === "VideoObject") {
-        return { ...entry, name: zh["video.schemaName"], description: zh["video.schemaDescription"], inLanguage: "zh-CN" };
-      }
       if (entry["@type"] === "FAQPage") {
         return {
           "@type": "FAQPage",

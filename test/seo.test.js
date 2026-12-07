@@ -106,15 +106,15 @@ test("llms.txt, robots and structured data follow the SEO spec", async () => {
 
   const home = await read("index.html");
   const graph = JSON.parse(home.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])["@graph"];
-  const video = graph.find((node) => [].concat(node["@type"]).includes("VideoObject"));
-  assert.ok(video, "VideoObject describes the introduction video");
-  assert.equal(video.name, "Polaris: AI Chat Navigator introduction");
-  assert.doesNotMatch(video.name, /Polaris AI/);
-  assert.ok(video.description);
-  assert.equal(video.thumbnailUrl, "https://polaris-ai.work/assets/polaris-introduction-thumbnail.jpg");
-  assert.equal(video.contentUrl, "https://polaris-ai.work/assets/polaris-introduction.mp4");
-  assert.equal(video.uploadDate, "2026-08-27");
-  assert.match(home, /<video[\s\S]*src="assets\/polaris-introduction\.mp4"/);
+  assert.ok(
+    !graph.some((node) => [].concat(node["@type"]).includes("VideoObject")),
+    "no VideoObject while the homepage has no video"
+  );
+  assert.doesNotMatch(home, /<video/, "homepage has no video element");
+  assert.doesNotMatch(home, /polaris-introduction\.mp4/, "homepage does not link the unused introduction MP4");
+  assert.doesNotMatch(home, /Polaris AI introduction/);
+  const config = await read("support-config.js");
+  assert.doesNotMatch(config, /videoSource|\.mp4/, "support-config does not point at a video file");
 });
 
 test("zh/index.html is the up-to-date Chinese rendering of the homepage", async () => {
@@ -132,11 +132,10 @@ test("zh/index.html is the up-to-date Chinese rendering of the homepage", async 
   assert.doesNotMatch(zh, /(?:src|href)="(?!https?:|\/|#|mailto:)[^"]+"/, "site URLs are root-absolute one level down");
   const data = JSON.parse(zh.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
   const faq = data["@graph"].find((entry) => entry["@type"] === "FAQPage");
-  const video = data["@graph"].find((entry) => entry["@type"] === "VideoObject");
   assert.equal(faq.inLanguage, "zh-CN");
-  assert.equal(video.name, "Polaris: AI Chat Navigator 介绍");
-  assert.equal(video.uploadDate, "2026-08-27");
-  assert.doesNotMatch(video.name, /Polaris AI/);
+  assert.ok(!data["@graph"].some((entry) => [].concat(entry["@type"]).includes("VideoObject")));
+  assert.doesNotMatch(zh, /<video/);
+  assert.doesNotMatch(zh, /polaris-introduction\.mp4/);
   assert.match(faq.mainEntity[0].name, /[\u4e00-\u9fff]/);
   assert.doesNotMatch(zh, /标题标记/, "zh homepage does not name 标题标记");
   assert.doesNotMatch(zh, /悬停标记/, "zh homepage does not describe a hover preview");
