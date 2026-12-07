@@ -136,6 +136,9 @@ const html = `<!doctype html>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Every Polaris release, grouped by month: new platforms, Table of Contents and Outline improvements, long-conversation reading and fixes.">
   <link rel="canonical" href="https://polaris-ai.work/release-notes/">
+  <link rel="alternate" hreflang="en" href="https://polaris-ai.work/release-notes/">
+  <link rel="alternate" hreflang="zh-CN" href="https://polaris-ai.work/release-notes/?lang=zh-CN">
+  <link rel="alternate" hreflang="x-default" href="https://polaris-ai.work/release-notes/">
   <link rel="icon" type="image/png" sizes="32x32" href="../icons/polaris-icon-32.png?v=73794ca8">
   <link rel="stylesheet" href="../assets/theme.css?v=15e667bb">
   <link rel="stylesheet" href="../assets/legal.css?v=71f42098">

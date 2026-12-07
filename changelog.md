@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-07
+
+- SEO：sitemap 的 lastmod 改为按 git 历史生成（`scripts/sync-sitemap.mjs`），并列入 `llms.txt`。首页 JSON-LD `softwareVersion` 改为与 Chrome 网上应用店一致的 `1.9.1`，来源为 `site-version.json`。站点没有介绍视频：删除 VideoObject、首页与 `/zh/` 的 `<video>`、死代码播放逻辑、`support-config.js` 的 `videoSource`，以及未使用的 `assets/polaris-introduction.mp4`，避免 Search Console 再报视频富结果。专题页、法律页、联系页、版本说明增加 hreflang（中文为 `?lang=zh-CN`）；博客为中文页，使用 zh-CN / x-default。HTTP 到 HTTPS 由 Cloudflare 边缘负责，仓库无法改：需在 Cloudflare 控制台将该 zone 的 Always Use HTTPS 打开。
+- 验证：`node --test test/*.test.js`。
+
 ## 2026-11-30
 
 - 同步 GitHub 安装包 1.8.0(470) 和双语更新说明。官网套餐对比现列出免费版每天最多成功导出 3 次，Pro 和 7 天 Pro 试用均不限次数。

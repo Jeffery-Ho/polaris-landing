@@ -40,7 +40,17 @@
     const pageTitle = blocks.find((block) => block.dataset.legalLocale === locale)?.dataset.title;
     if (pageTitle) document.title = pageTitle;
     else if (heading) document.title = `${heading.textContent} · Polaris`;
-    if (persist) write(localeKey, locale);
+    if (persist) {
+      write(localeKey, locale);
+      try {
+        const url = new URL(location.href);
+        if (locale === "zh-CN") url.searchParams.set("lang", "zh-CN");
+        else url.searchParams.delete("lang");
+        history.replaceState(null, "", `${url.pathname}${url.search}${url.hash}`);
+      } catch {
+        /* Language still switches when Location is not a full URL. */
+      }
+    }
   }
 
   const savedTheme = read(themeKey);

@@ -10,6 +10,7 @@
     <link rel="alternate" hreflang="en" href="https://polaris-ai.work/">
     <link rel="alternate" hreflang="zh-CN" href="https://polaris-ai.work/zh/">
     <link rel="alternate" hreflang="x-default" href="https://polaris-ai.work/">
+    <link rel="alternate" type="text/plain" href="https://polaris-ai.work/llms.txt" title="llms.txt">
     <link rel="icon" type="image/png" sizes="32x32" href="icons/polaris-icon-32.png?v=73794ca8">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Polaris: AI Chat Navigator">
@@ -76,7 +77,7 @@
       "operatingSystem": "Windows, macOS, Linux, ChromeOS",
       "browserRequirements": "Requires Google Chrome, Microsoft Edge or Firefox",
       "isAccessibleForFree": true,
-      "softwareVersion": "1.8.0",
+      "softwareVersion": "1.9.1",
       "downloadUrl": "https://chromewebstore.google.com/detail/polaris-ai-chat-navigator/lkdbbnpcfkjdfnopecpbdaeegncdmajb",
       "installUrl": "https://chromewebstore.google.com/detail/polaris-ai-chat-navigator/lkdbbnpcfkjdfnopecpbdaeegncdmajb",
       "screenshot": "https://polaris-ai.work/assets/polaris-introduction-thumbnail.jpg",
@@ -6125,10 +6126,6 @@
         }
       });
 
-      const video = document.querySelector("[data-support-video]");
-      const videoThumbnail = document.querySelector("[data-video-thumbnail]");
-      const placeholder = document.querySelector("[data-video-placeholder]");
-      const videoPlayButton = document.querySelector("[data-video-play-button]");
       const analyticsConsent = document.querySelector("[data-analytics-consent]");
       const analyticsAccept = document.querySelector("[data-analytics-accept]");
       const analyticsDecline = document.querySelector("[data-analytics-decline]");
@@ -6332,8 +6329,6 @@
           "hero.title": "Navigate long AI conversations.",
           "hero.install": "Install free",
           "platforms.title": "Platforms supported by the ZIP version",
-          "video.label": "Polaris introduction video",
-          "video.playAria": "Play Polaris introduction video",
           "capabilities.title": "Polaris reads between the headings",
           "capabilities.intro": "Pick a feature to see the demo.",
           "how.toc.title": "It’s all in there. You just can’t find it.",
@@ -6622,8 +6617,6 @@
           "hero.title": "长篇 AI 对话，一键跳转。",
           "hero.install": "免费安装",
           "platforms.title": "ZIP 版支持的平台",
-          "video.label": "Polaris 介绍视频",
-          "video.playAria": "播放 Polaris 介绍视频",
           "capabilities.title": "Polaris 读懂回答的层次",
           "capabilities.intro": "选一个功能，看看演示。",
           "how.toc.title": "明明都在里面，就是找不着。",
@@ -7037,8 +7030,6 @@
           link.setAttribute("aria-label", dictionary["aria.home"]);
         });
         document.querySelector(".header-links").setAttribute("aria-label", currentLocale === "zh-CN" ? "Polaris 链接" : "Polaris links");
-        document.querySelector("[data-video-play-button]")?.setAttribute("aria-label", dictionary["video.playAria"]);
-        document.querySelector(".video-frame")?.setAttribute("aria-label", dictionary["video.label"]);
         renderReleaseNotes();
         initHeadlinePlatforms();
         updateLanguageToggle(dictionary);
@@ -7519,66 +7510,6 @@
         trackZipDownload();
         resetZipDownloadPriming();
       });
-
-      function startVideoPlayback() {
-        const playback = video.play();
-
-        if (playback) {
-          playback.catch(() => {
-            showVideoPlayButton();
-          });
-        }
-      }
-
-      function showVideoPlayButton() {
-        video.hidden = false;
-        videoThumbnail.hidden = true;
-        videoPlayButton.hidden = false;
-      }
-
-      function revealPlayableVideo() {
-        if (video.hidden) {
-          video.hidden = false;
-          videoThumbnail.hidden = true;
-        }
-
-        startVideoPlayback();
-      }
-
-      videoPlayButton?.addEventListener("click", () => {
-        trackEvent("video_play_button_clicked", { surface: "video_loading_overlay" });
-
-        if (video.error) {
-          video.load();
-          return;
-        }
-
-        startVideoPlayback();
-      });
-
-      if (supportConfig.videoSource && video) {
-        video.muted = true;
-        video.defaultMuted = true;
-        video.playsInline = true;
-        video.src = supportConfig.videoSource;
-        video.addEventListener("canplay", revealPlayableVideo);
-        video.addEventListener("playing", () => {
-          placeholder.hidden = true;
-          videoPlayButton.hidden = true;
-        });
-        video.addEventListener("waiting", () => {
-          if (!video.hidden) {
-            showVideoPlayButton();
-          }
-        });
-        video.addEventListener("stalled", () => {
-          showVideoPlayButton();
-        });
-        video.addEventListener("error", () => {
-          showVideoPlayButton();
-        });
-        video.load();
-      }
 
       function initHowDemo(stage) {
         const section = stage.closest(".how-section");
