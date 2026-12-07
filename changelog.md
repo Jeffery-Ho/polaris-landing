@@ -2,6 +2,7 @@
 
 ## 2026-12-07
 
+- ECS：self-hosted runner 没有 git，`actions/checkout` 只能下 REST 归档，`fetch-depth: 0` 无效。Verify landing 里 sitemap lastmod 比对因此 `spawnSync git ENOENT`。现改为：提交的 `sitemap.xml` 始终校验 lastmod 与页面列表；仅在有 git 工作区时比对 URL/hreflang（squash merge 会改写 git 日期，不再强比 lastmod）。无视频相关断言未改。
 - SEO：sitemap 的 lastmod 改为按 git 历史生成（`scripts/sync-sitemap.mjs`），并列入 `llms.txt`。首页 JSON-LD `softwareVersion` 改为与 Chrome 网上应用店一致的 `1.9.1`，来源为 `site-version.json`。站点没有介绍视频：删除 VideoObject、首页与 `/zh/` 的 `<video>`、死代码播放逻辑、`support-config.js` 的 `videoSource`，以及未使用的 `assets/polaris-introduction.mp4`，避免 Search Console 再报视频富结果。专题页、法律页、联系页、版本说明增加 hreflang（中文为 `?lang=zh-CN`）；博客为中文页，使用 zh-CN / x-default。HTTP 到 HTTPS 由 Cloudflare 边缘负责，仓库无法改：需在 Cloudflare 控制台将该 zone 的 Always Use HTTPS 打开。
 - 验证：`node --test test/*.test.js`。
 

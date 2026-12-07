@@ -6,6 +6,18 @@ import { fileURLToPath } from "node:url";
 export const ORIGIN = "https://polaris-ai.work";
 const site = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 
+export function canReadGitLastmod() {
+  try {
+    const toplevel = execFileSync("git", ["-C", site, "rev-parse", "--show-toplevel"], {
+      encoding: "utf8",
+      stdio: ["ignore", "pipe", "ignore"]
+    }).trim();
+    return resolve(toplevel) === site;
+  } catch {
+    return false;
+  }
+}
+
 export function gitLastmod(...files) {
   const today = new Date().toISOString().slice(0, 10);
   const dates = files.map((file) => {

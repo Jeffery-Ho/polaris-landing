@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { mkdtemp, readFile, readlink, realpath, rm, writeFile, mkdir, stat } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+import { fileURLToPath } from "node:url";
 import { spawnSync } from "node:child_process";
 
 const readProjectFile = (path) => readFile(new URL(`../${path}`, import.meta.url), "utf8");
@@ -67,6 +68,15 @@ test("ECS deployment keeps the public origin and runtime configuration aligned",
   assert.match(renewService, /ExecStart=\/usr\/local\/sbin\/polaris-renew-npm-edge-origin/);
   assert.match(renewTimer, /OnCalendar=daily/);
   assert.match(home, /source: "polaris-landing-web"/);
+});
+
+test("SEO tests pass when git is missing from PATH", () => {
+  const result = spawnSync(process.execPath, ["--test", "test/seo.test.js"], {
+    cwd: fileURLToPath(new URL("..", import.meta.url)),
+    env: { ...process.env, PATH: "" },
+    encoding: "utf8"
+  });
+  assert.equal(result.status, 0, result.stdout + result.stderr);
 });
 
 test("release script switches atomically and retains only the current and previous releases", async () => {
