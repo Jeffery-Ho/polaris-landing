@@ -5107,6 +5107,38 @@
         color: var(--polaris-text-secondary);
       }
 
+      /* Store listing is the primary install path; ZIP is a secondary disclosure. */
+      .install-options {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .install-card-copy {
+        min-height: 0;
+      }
+
+      .install-local {
+        scroll-margin-top: 24px;
+        border-radius: 14px;
+      }
+
+      .install-local > summary {
+        cursor: pointer;
+        padding: 14px 6px;
+        color: var(--polaris-text-secondary);
+        font-size: 15px;
+        font-weight: 600;
+        line-height: 1.4;
+        letter-spacing: -0.01em;
+      }
+
+      .install-local[open] > summary {
+        color: var(--polaris-text);
+      }
+
+      .install-local .install-card--local {
+        margin-top: 4px;
+      }
+
       /* Release notes: a compact list on the homepage; the full history lives at /release-notes/. */
       .updates-section .updates-heading.v2-heading { font-size: clamp(34px, 4.2vw, 56px); line-height: 1.08; text-align: center; }
 
@@ -5727,7 +5759,7 @@
           <p class="sr-only" id="hero-description" data-i18n="hero.description">Polaris 是一款提供免费版的 Chrome 扩展：它会在侧边栏自动生成目录，列出提问、标题和小节，点击一项即可跳到对应内容。支持 ChatGPT、Claude、Gemini、DeepSeek 等常用 AI 对话网站。</p>
           <p class="hero-subtitle" data-i18n="hero.subtitle">为长篇 AI 对话而做的浏览器扩展，支持 Chrome、Edge 和 Firefox</p>
           <div class="hero-actions">
-            <a class="hero-link hero-link--primary" href="#install"><span data-i18n="hero.install">免费安装</span></a>
+            <a class="hero-link hero-link--primary" href="https://chromewebstore.google.com/detail/polaris-ai-chat-navigator/lkdbbnpcfkjdfnopecpbdaeegncdmajb" target="_blank" rel="noopener"><span data-i18n="hero.install">免费安装</span></a>
           </div>
         </div>
         <figure class="hero-browser" data-nosnippet>
@@ -6093,25 +6125,7 @@
           <h2 class="install-heading" id="install-title" data-i18n="install.title">安装 Polaris</h2>
           <p class="install-intro" data-i18n="install.intro">选择适合你的安装方式。</p>
           <div class="install-options">
-            <article class="install-card install-card--local">
-              <h3 class="install-card-title">
-                <span data-i18n="install.local.title">本地安装（ZIP）</span>
-              </h3>
-              <p class="install-card-copy" data-i18n="install.local.copy">下载 ZIP，解压后在 Chrome 扩展程序中加载文件夹。</p>
-              <a class="install-card-button" href="https://github.com/Jeffery-Ho/Polaris-AI-Chat-Navigator/releases/latest/download/Polaris-AI.zip" data-analytics-event="zip_download">
-                <span class="install-card-button-label install-card-button-label--default" data-download-label data-i18n="install.local.download" aria-hidden="false">下载 ZIP 安装包</span>
-                <span class="install-card-button-label install-card-button-label--loading" data-download-loading-label data-i18n="install.local.download.loading" aria-hidden="true">下载中…</span>
-                <span class="install-card-button-spinner" aria-hidden="true"></span>
-              </a>
-              <ol class="install-steps">
-                <li data-i18n="install.local.step1">下载并解压离线 ZIP 安装包。</li>
-                <li data-i18n="install.local.step2">打开 <code>chrome://extensions</code>，开启“开发者模式”。</li>
-                <li data-i18n="install.local.step3">点击“加载已解压的扩展程序”，选择解压后的 Polaris 文件夹。</li>
-                <li data-i18n="install.local.step4">刷新 AI 对话页面即可使用 Polaris。</li>
-              </ol>
-            </article>
-
-            <article class="install-card install-card--store" data-store-card>
+            <article class="install-card install-card--store" data-store-card id="install-store">
               <div class="store-head">
                 <h3 class="install-card-title" data-i18n="install.store.title" data-store-text="title">Chrome 应用商店</h3>
                 <div class="store-switch" role="group" aria-label="Browser">
@@ -6128,9 +6142,28 @@
                 <li data-i18n="install.store.step3" data-store-text="step3">点击工具栏的拼图图标，把 Polaris 固定到工具栏。</li>
                 <li data-i18n="install.store.step4" data-store-text="step4">打开或刷新 AI 对话页面即可使用。</li>
               </ol>
-              <p class="install-note" data-i18n="install.store.versionNote">商店版和 ZIP 版版本不同，功能可能有差异。</p>
               <p class="install-note install-rate" data-i18n="install.store.rate" data-store-text="rate">用着顺手的话，欢迎在 Chrome 应用商店给 Polaris 打个分、写句评价，这对独立开发者帮助很大。</p>
             </article>
+            <details class="install-local" id="install-zip">
+              <summary>
+                <span data-i18n="install.local.title">本地安装（ZIP）</span>
+              </summary>
+              <article class="install-card install-card--local">
+                <p class="install-card-copy" data-i18n="install.local.copy">下载 ZIP，解压后在 Chrome 扩展程序中加载文件夹。</p>
+                <a class="install-card-button" href="https://github.com/Jeffery-Ho/Polaris-AI-Chat-Navigator/releases/latest/download/Polaris-AI.zip" data-analytics-event="zip_download">
+                  <span class="install-card-button-label install-card-button-label--default" data-download-label data-i18n="install.local.download" aria-hidden="false">下载 ZIP 安装包</span>
+                  <span class="install-card-button-label install-card-button-label--loading" data-download-loading-label data-i18n="install.local.download.loading" aria-hidden="true">下载中…</span>
+                  <span class="install-card-button-spinner" aria-hidden="true"></span>
+                </a>
+                <ol class="install-steps">
+                  <li data-i18n="install.local.step1">下载并解压离线 ZIP 安装包。</li>
+                  <li data-i18n="install.local.step2">打开 <code>chrome://extensions</code>，开启“开发者模式”。</li>
+                  <li data-i18n="install.local.step3">点击“加载已解压的扩展程序”，选择解压后的 Polaris 文件夹。</li>
+                  <li data-i18n="install.local.step4">刷新 AI 对话页面即可使用 Polaris。</li>
+                </ol>
+                <p class="install-note" data-i18n="install.store.versionNote">商店版和 ZIP 版版本不同，功能可能有差异。</p>
+              </article>
+            </details>
           </div>
         </section>
 
@@ -6163,7 +6196,7 @@
             <li><a class="closing-store" href="https://microsoftedge.microsoft.com/addons/detail/fiaclpfiiiphgijkinloimjidelcfhgi" target="_blank" rel="noreferrer"><img src="/icons/browsers/edge.svg" alt="Microsoft Edge logo" width="22" height="22"><span data-i18n="closing.edge">获取 Edge 版</span></a></li>
             <li><a class="closing-store" href="https://addons.mozilla.org/en-US/firefox/addon/polaris-ai-chat-navigator/" target="_blank" rel="noreferrer"><img src="/icons/browsers/firefox.svg" alt="Firefox logo" width="22" height="22"><span data-i18n="closing.firefox">获取 Firefox 版</span></a></li>
           </ul>
-          <p class="closing-note"><a href="#install" data-i18n="closing.other">本地安装</a></p>
+          <p class="closing-note"><a href="#install-zip" data-i18n="closing.other">本地安装</a></p>
         </div>
       </section>
     </main>
@@ -6188,7 +6221,7 @@
               <li><a href="https://chromewebstore.google.com/detail/polaris-ai-chat-navigator/lkdbbnpcfkjdfnopecpbdaeegncdmajb" target="_blank" rel="noreferrer" data-i18n="footer.chrome">安装 Chrome 版</a></li>
               <li><a href="https://microsoftedge.microsoft.com/addons/detail/fiaclpfiiiphgijkinloimjidelcfhgi" target="_blank" rel="noreferrer" data-i18n="footer.edge">安装 Edge 版</a></li>
               <li><a href="https://addons.mozilla.org/en-US/firefox/addon/polaris-ai-chat-navigator/" target="_blank" rel="noreferrer" data-i18n="footer.firefox">安装 Firefox 版</a></li>
-              <li><a href="#install" data-i18n="footer.local">本地安装</a></li>
+              <li><a href="#install-zip" data-i18n="footer.local">本地安装</a></li>
               <li><a href="https://github.com/Jeffery-Ho/Polaris-AI-Chat-Navigator/issues" target="_blank" rel="noreferrer">GitHub Issues</a></li>
               <li><a href="/contact/" data-i18n="footer.contact">联系我们</a></li>
             </ul>
