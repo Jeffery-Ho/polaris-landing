@@ -5,7 +5,7 @@ import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { breadcrumbListNode, breadcrumbRef } from "./breadcrumb-jsonld.mjs";
 import { applyChrome } from "./site-chrome.mjs";
-import { faqItems, faqPageEntities, faqPageMeta, faqSections } from "./faq-data.mjs";
+import { faqItems, faqPageEntities, faqPageMeta, faqPageNode, faqRef, faqRelatedHtml, faqSections } from "./faq-data.mjs";
 
 const ORIGIN = "https://polaris-ai.work";
 const URL = `${ORIGIN}/faq/`;
@@ -29,12 +29,13 @@ const article = (locale) => {
       <h2 id="${section.id}-${locale}">${escape(section[locale])}</h2>
 ${section.items.map((id) => details(id, locale)).join("\n")}
     </section>`).join("\n\n");
-  return `  <article class="faq-page" lang="${lang}" data-legal-locale="${lang}" data-title="${escape(meta.title)}">
+  return `  <article class="faq-page" lang="${lang}" data-legal-locale="${lang}" data-title="${escape(meta.title)}" data-description="${escape(meta.description)}">
     <header>
       <h1>${escape(meta.h1)}</h1>
       <p class="faq-lead">${escape(meta.lead)}</p>
     </header>
 ${sections}
+${faqRelatedHtml[locale]}
   </article>`;
 };
 
@@ -49,17 +50,17 @@ const jsonLd = {
       description: faqPageMeta.en.description,
       inLanguage: ["en", "zh-CN"],
       isPartOf: { "@id": `${ORIGIN}/#website` },
-      breadcrumb: breadcrumbRef(URL)
+      breadcrumb: breadcrumbRef(URL),
+      mainEntity: faqRef(URL)
     },
     breadcrumbListNode(URL, [
       { name: "Polaris", item: `${ORIGIN}/` },
       { name: "FAQ", item: URL }
     ]),
-    {
-      "@type": "FAQPage",
-      "@id": `${URL}#faq`,
-      mainEntity: faqPageEntities()
-    }
+    faqPageNode(URL, faqPageEntities(), {
+      name: faqPageMeta.en.title,
+      description: faqPageMeta.en.description
+    })
   ]
 };
 

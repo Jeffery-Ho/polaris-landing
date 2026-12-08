@@ -5,17 +5,19 @@ import { fileURLToPath } from "node:url";
 import { buildZh } from "../scripts/build-zh.mjs";
 import { buildSitemap, canReadGitLastmod, hreflangHtml, SITEMAP_PAGES } from "../scripts/sitemap.mjs";
 import { breadcrumbListNode, breadcrumbRef } from "../scripts/breadcrumb-jsonld.mjs";
-import { allFaqIds, faqItems, faqPageEntities, homeFaqIds } from "../scripts/faq-data.mjs";
+import { allFaqIds, faqItems, faqPageEntities, faqRef, homeFaqIds } from "../scripts/faq-data.mjs";
 
 const read = (path) => readFile(new URL(`../${path}`, import.meta.url), "utf8");
 const definition = "Polaris is a Chrome extension with a free plan that automatically generates a table of contents showing questions, headings, and sections in the sidebar. Click an item to jump directly to the corresponding content.";
 const platforms = ["ChatGPT", "Claude", "Gemini", "Grok", "Doubao", "Kimi", "Qwen", "Yuanbao", "Diandian AI", "Manus", "DeepSeek"];
 const decode = (value) => value.replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">");
+const byType = (graph, type) => graph.find((node) => [].concat(node["@type"]).includes(type));
+const graphOf = (html) => JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])["@graph"];
 
 test("homepage meta follows the SEO spec", async () => {
   const home = await read("index.html");
-  assert.match(home, /<title>Polaris: AI Chat Navigator — Chrome Extension to Navigate Long AI Chats<\/title>/);
-  assert.match(home, /<meta name="description" content="Polaris adds a Table of Contents and one-click jumps to long answers on ChatGPT, Claude, Gemini, Grok, DeepSeek, and more\. Local processing\. Install from Chrome Web Store or ZIP\.">/);
+  assert.match(home, /<title>Polaris: AI Chat Navigator — ChatGPT Table of Contents<\/title>/);
+  assert.match(home, /<meta name="description" content="Add a clickable table of contents beside long ChatGPT, Claude, and Gemini chats\. Jump to any question or heading\. Runs locally in your browser — free for Chrome, Edge, and Firefox\.">/);
   assert.match(home, /<link rel="canonical" href="https:\/\/polaris-ai\.work\/">/);
   for (const tag of ["og:locale", "og:image:width", "og:image:height", "og:image:alt"]) assert.match(home, new RegExp(`property="${tag}"`));
   assert.match(home, /name="twitter:image:alt" content="Polaris homepage: Navigate long AI conversations, with the Table of Contents beside a ChatGPT answer"/);
@@ -57,9 +59,8 @@ test("homepage exposes the definition, platforms, FAQ and alt text as crawlable 
 
 test("JSON-LD describes the app, FAQ and both install paths, matching visible text", async () => {
   const home = await read("index.html");
-  const graph = JSON.parse(home.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])["@graph"];
-  const byType = (type) => graph.find((node) => [].concat(node["@type"]).includes(type));
-  const app = byType("SoftwareApplication");
+  const graph = graphOf(home);
+  const app = byType(graph, "SoftwareApplication");
   assert.equal(app.name, "Polaris: AI Chat Navigator");
   assert.equal(app.alternateName, "Polaris");
   assert.equal(app.description, definition);
@@ -69,11 +70,14 @@ test("JSON-LD describes the app, FAQ and both install paths, matching visible te
   assert.match(version, /^\d+\.\d+\.\d+$/);
   assert.equal(app.isAccessibleForFree, true);
   assert.ok(app.offers.some((offer) => offer.price === "0"));
-  assert.equal(byType("Organization").contactPoint.email, "support@polaris-ai.work");
+  assert.equal(byType(graph, "Organization").contactPoint.email, "support@polaris-ai.work");
   for (const node of graph) for (const link of node.sameAs || []) assert.doesNotMatch(link, /Polaris-for-Web/);
   assert.doesNotMatch(home.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1], /Polaris-for-Web/, "structured data links the current repository");
   assert.ok(!graph.some((node) => node.aggregateRating), "no unearned aggregateRating");
-  const faq = byType("FAQPage");
+  const faq = byType(graph, "FAQPage");
+  const page = byType(graph, "WebPage");
+  assert.equal(faq.url, "https://polaris-ai.work/");
+  assert.deepEqual(page.mainEntity, faqRef("https://polaris-ai.work/"));
   assert.equal(faq.mainEntity.length, homeFaqIds.length, "homepage JSON-LD only lists FAQs shown on the homepage");
   assert.deepEqual(faq.mainEntity.map((item) => item.name), homeFaqIds.map((id) => faqItems[id].en.q));
   for (const question of faq.mainEntity) {
@@ -84,6 +88,9 @@ test("JSON-LD describes the app, FAQ and both install paths, matching visible te
   assert.match(home, /<a\b[^>]*href="faq\/"[^>]*>[\s\S]*?data-i18n="faq\.more"/);
   assert.match(home, /<a class="header-link" href="faq\/">[\s\S]*?data-i18n="nav\.faq"/);
   assert.equal(graph.filter((node) => node["@type"] === "HowTo").length, 2);
+  const beforeFooter = home.slice(home.indexOf("<body"), home.indexOf('id="footer"'));
+  assert.match(beforeFooter, /href="chatgpt-table-of-contents\/"[^>]*>[\s\S]*?ChatGPT table of contents/);
+  assert.match(beforeFooter, /href="claude-conversation-navigator\/"[^>]*>[\s\S]*?Claude conversation navigator/);
 });
 
 test("sitemap lists every public page with lastmod and never the /v2/ preview", async () => {
@@ -120,7 +127,7 @@ test("llms.txt, robots and structured data follow the SEO spec", async () => {
   assert.match(robots, /Disallow: \/v2\//, "robots.txt excludes the v2 preview");
 
   const home = await read("index.html");
-  const graph = JSON.parse(home.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])["@graph"];
+  const graph = graphOf(home);
   assert.ok(
     !graph.some((node) => [].concat(node["@type"]).includes("VideoObject")),
     "no VideoObject while the homepage has no video"
@@ -146,8 +153,11 @@ test("zh/index.html is the up-to-date Chinese rendering of the homepage", async 
   assert.match(zh, /<details class="faq-item" id="platforms"><summary[^>]*>[^<]*[\u4e00-\u9fff]/);
   assert.doesNotMatch(zh, /(?:src|href)="(?!https?:|\/|#|mailto:)[^"]+"/, "site URLs are root-absolute one level down");
   const data = JSON.parse(zh.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
-  const faq = data["@graph"].find((entry) => entry["@type"] === "FAQPage");
+  const faq = byType(data["@graph"], "FAQPage");
+  const page = byType(data["@graph"], "WebPage");
   assert.equal(faq.inLanguage, "zh-CN");
+  assert.equal(faq.url, "https://polaris-ai.work/zh/");
+  assert.deepEqual(page.mainEntity, faqRef("https://polaris-ai.work/zh/"));
   assert.ok(!data["@graph"].some((entry) => [].concat(entry["@type"]).includes("VideoObject")));
   assert.doesNotMatch(zh, /<video/);
   assert.doesNotMatch(zh, /polaris-introduction\.mp4/);
@@ -165,12 +175,22 @@ test("use-case landing pages are indexable, bilingual and linked", async () => {
     assert.match(page, new RegExp(`<link rel="canonical" href="https://polaris-ai\\.work/${slug}/">`));
     assert.doesNotMatch(page, /noindex/);
     assert.match(page, /Polaris: AI Chat Navigator/);
+    if (slug === "chatgpt-table-of-contents") {
+      assert.match(page, /<title>ChatGPT Table of Contents for Long Chats · Polaris<\/title>/);
+      assert.doesNotMatch(page, /ChatGPT Export and ChatGPT Table of Contents/);
+    }
+    if (slug === "claude-conversation-navigator") {
+      assert.match(page, /<title>Claude Conversation Navigator for Long Chats · Polaris<\/title>/);
+    }
     assert.match(page, /data-legal-locale="en"/);
     assert.match(page, /data-legal-locale="zh-CN"/);
     assert.match(page, /<!-- site-header:start -->/);
     assert.doesNotMatch(page, /<img[^>]*alt=""[^>]*src="\.\.\/assets/);
     const data = JSON.parse(page.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
-    const faq = data["@graph"].find((entry) => entry["@type"] === "FAQPage");
+    const faq = byType(data["@graph"], "FAQPage");
+    const webpage = byType(data["@graph"], "WebPage");
+    assert.equal(faq.url, `https://polaris-ai.work/${slug}/`);
+    assert.deepEqual(webpage.mainEntity, faqRef(`https://polaris-ai.work/${slug}/`));
     const visible = page.slice(page.indexOf('data-legal-locale="en"'), page.indexOf('data-legal-locale="zh-CN"'));
     for (const item of faq.mainEntity) {
       assert.ok(visible.includes(`<summary>${item.name}</summary>`), item.name);
@@ -178,6 +198,7 @@ test("use-case landing pages are indexable, bilingual and linked", async () => {
     }
     assert.ok(sitemap.includes(`<loc>https://polaris-ai.work/${slug}/</loc>`), `${slug} in sitemap`);
     assert.ok(home.includes(`href="${slug}/"`), `${slug} linked from the homepage`);
+    assert.ok(page.includes('href="../faq/"'), `${slug} links to the FAQ`);
     assert.doesNotMatch(page, /edge markers/i, `${slug} does not describe page-edge markers`);
     assert.doesNotMatch(page, /hover to preview/i, `${slug} does not describe a hover preview`);
     assert.doesNotMatch(page, /标题标记/, `${slug} does not name 标题标记`);
@@ -190,7 +211,10 @@ test("the FAQ page hosts the full Q&A set with matching FAQPage JSON-LD", async 
   assert.match(page, /<link rel="canonical" href="https:\/\/polaris-ai\.work\/faq\/">/);
   assert.ok(page.includes(hreflangHtml("https://polaris-ai.work/faq/")));
   const data = JSON.parse(page.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
-  const faq = data["@graph"].find((entry) => entry["@type"] === "FAQPage");
+  const faq = byType(data["@graph"], "FAQPage");
+  const webpage = byType(data["@graph"], "WebPage");
+  assert.equal(faq.url, "https://polaris-ai.work/faq/");
+  assert.deepEqual(webpage.mainEntity, faqRef("https://polaris-ai.work/faq/"));
   assert.deepEqual(faq.mainEntity, faqPageEntities());
   const visible = page.slice(page.indexOf('data-legal-locale="en"'), page.indexOf('data-legal-locale="zh-CN"'));
   const chinese = page.slice(page.indexOf('data-legal-locale="zh-CN"'));
@@ -202,6 +226,11 @@ test("the FAQ page hosts the full Q&A set with matching FAQPage JSON-LD", async 
   }
   assert.doesNotMatch(page, /Polaris AI(?!-Chat-Navigator)/);
   assert.doesNotMatch(page, /<video/);
+  assert.match(page, /<title>FAQ: ChatGPT Table of Contents · Polaris<\/title>/);
+  assert.match(page, /<h2 id="search-en">Heading search<\/h2>/);
+  assert.match(page, /href="\.\.\/chatgpt-table-of-contents\/">ChatGPT table of contents<\/a>/);
+  assert.match(page, /href="\.\.\/claude-conversation-navigator\/">Claude conversation navigator<\/a>/);
+  assert.doesNotMatch(page, /in-chat search/i);
 });
 
 test("topic, legal, blog and contact pages expose hreflang for their language variants", async () => {

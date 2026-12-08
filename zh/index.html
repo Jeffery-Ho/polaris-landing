@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#1a1918">
     <meta name="color-scheme" content="dark light">
-    <meta name="description" content="Polaris 为 ChatGPT、Claude、Gemini、Grok、DeepSeek 等平台的长回答加上目录和一键跳转，本地处理，可从 Chrome 应用商店或 ZIP 安装。">
+    <meta name="description" content="给 ChatGPT、Claude、Gemini 等长对话加上可点击目录。点提问或标题即可跳转，全程在浏览器本地处理。免费支持 Chrome、Edge 和 Firefox。">
     <link rel="canonical" href="https://polaris-ai.work/zh/">
     <link rel="alternate" hreflang="en" href="https://polaris-ai.work/">
     <link rel="alternate" hreflang="zh-CN" href="https://polaris-ai.work/zh/">
@@ -17,19 +17,19 @@
     <meta property="og:site_name" content="Polaris: AI Chat Navigator">
     <meta property="og:locale" content="zh_CN">
     <meta property="og:locale:alternate" content="en_US">
-    <meta property="og:title" content="Polaris: AI Chat Navigator — 浏览长篇 AI 对话的 Chrome 扩展">
-    <meta property="og:description" content="Polaris 为 ChatGPT、Claude、Gemini、Grok、DeepSeek 等平台的长回答加上目录和一键跳转，本地处理，可从 Chrome 应用商店或 ZIP 安装。">
+    <meta property="og:title" content="Polaris: AI Chat Navigator — ChatGPT 长对话目录">
+    <meta property="og:description" content="给 ChatGPT、Claude、Gemini 等长对话加上可点击目录。点提问或标题即可跳转，全程在浏览器本地处理。免费支持 Chrome、Edge 和 Firefox。">
     <meta property="og:url" content="https://polaris-ai.work/zh/">
     <meta property="og:image" content="https://polaris-ai.work/assets/polaris-og-home-zh.jpg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta property="og:image:alt" content="Polaris 中文首页：长篇对话一键跳转，ChatGPT 回答旁显示目录">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Polaris: AI Chat Navigator — 浏览长篇 AI 对话的 Chrome 扩展">
-    <meta name="twitter:description" content="Polaris 为 ChatGPT、Claude、Gemini、Grok、DeepSeek 等平台的长回答加上目录和一键跳转，本地处理，可从 Chrome 应用商店或 ZIP 安装。">
+    <meta name="twitter:title" content="Polaris: AI Chat Navigator — ChatGPT 长对话目录">
+    <meta name="twitter:description" content="给 ChatGPT、Claude、Gemini 等长对话加上可点击目录。点提问或标题即可跳转，全程在浏览器本地处理。免费支持 Chrome、Edge 和 Firefox。">
     <meta name="twitter:image" content="https://polaris-ai.work/assets/polaris-og-home-zh.jpg">
     <meta name="twitter:image:alt" content="Polaris 中文首页：长篇对话一键跳转，ChatGPT 回答旁显示目录">
-    <title>Polaris: AI Chat Navigator — 浏览长篇 AI 对话的 Chrome 扩展</title>
+    <title>Polaris: AI Chat Navigator — ChatGPT 长对话目录</title>
     <link rel="stylesheet" href="/assets/theme.css?v=ba69e01a">
     <link rel="stylesheet" href="/assets/pricing.css?v=9760e185">
     <script type="application/ld+json">
@@ -141,9 +141,29 @@
       "inLanguage": "zh-CN"
     },
     {
+      "@type": "WebPage",
+      "@id": "https://polaris-ai.work/zh/#page",
+      "url": "https://polaris-ai.work/zh/",
+      "name": "Polaris: AI Chat Navigator — ChatGPT 长对话目录",
+      "description": "给 ChatGPT、Claude、Gemini 等长对话加上可点击目录。点提问或标题即可跳转，全程在浏览器本地处理。免费支持 Chrome、Edge 和 Firefox。",
+      "inLanguage": "zh-CN",
+      "isPartOf": {
+        "@id": "https://polaris-ai.work/#website"
+      },
+      "about": {
+        "@id": "https://polaris-ai.work/#application"
+      },
+      "primaryImageOfPage": "https://polaris-ai.work/assets/polaris-og-home.jpg",
+      "mainEntity": {
+        "@id": "https://polaris-ai.work/zh/#faq"
+      }
+    },
+    {
       "@type": "FAQPage",
       "@id": "https://polaris-ai.work/zh/#faq",
+      "url": "https://polaris-ai.work/zh/",
       "inLanguage": "zh-CN",
+      "name": "Polaris: AI Chat Navigator — ChatGPT 长对话目录",
       "mainEntity": [
         {
           "@type": "Question",
@@ -3669,6 +3689,54 @@
         letter-spacing: -0.025em;
       }
 
+      .use-cases-section {
+        width: min(720px, 100%);
+        margin: 0 auto clamp(96px, 12vw, 160px);
+      }
+
+      .use-cases-lead {
+        margin: 16px auto 0;
+        color: var(--polaris-text-secondary);
+        font-size: 17px;
+        line-height: 1.55;
+        text-align: center;
+      }
+
+      .use-cases-list {
+        display: grid;
+        gap: 12px;
+        margin: 28px 0 0;
+        padding: 0;
+        list-style: none;
+      }
+
+      .use-cases-list a {
+        display: block;
+        padding: 18px 20px;
+        border: 1px solid var(--polaris-border);
+        border-radius: 16px;
+        color: inherit;
+        text-decoration: none;
+      }
+
+      .use-cases-list a:hover,
+      .use-cases-list a:focus-visible {
+        background: var(--polaris-bg-subtle);
+      }
+
+      .use-cases-list strong {
+        display: block;
+        margin-bottom: 6px;
+        font-size: 16px;
+        font-weight: 600;
+      }
+
+      .use-cases-list span {
+        color: var(--polaris-text-secondary);
+        font-size: 15px;
+        line-height: 1.5;
+      }
+
       .bento-section,
       .privacy-section {
         width: min(1120px, 100%);
@@ -5681,7 +5749,7 @@
                 <p class="how-note-kicker" data-i18n="how.toc.kicker">目录</p>
                 <div class="how-note-title"><a class="how-note-button" href="#feature-toc" data-how-mode="toc" id="toc-feature-button"><span class="how-note-name" data-i18n="how.toc.title">明明都在里面，就是找不着。</span></a></div>
                 <div class="how-detail" id="toc-feature-details"><div class="how-detail-inner"><div class="how-detail-content">
-                  <p class="how-note-body" data-i18n="how.toc.body">用 ChatGPT 做行业调研，每次回答几千字，市场数据改了一版又一版。想回去核对一个数，只能一直往上滑；Ctrl+F 搜出十几处，跳来跳去都不是要的那个。</p><p class="how-note-fix" data-i18n="how.toc.fix">目录把每个标题列在对话旁边，点一下就落到那一节。</p>
+                  <p class="how-note-body" data-i18n="how.toc.body">用 ChatGPT 做行业调研，每次回答几千字，市场数据改了一版又一版。想回去核对一个数，只能一直往上滑；Ctrl+F 搜出十几处，跳来跳去都不是要的那个。</p><p class="how-note-fix" data-i18n="how.toc.fix">目录把每个标题列在对话旁边，点一下就落到那一节。详见 <a href="/chatgpt-table-of-contents/">ChatGPT 长对话目录</a>。</p>
 <ul class="how-note-points"><li><span class="how-check" aria-hidden="true">✓</span><span data-i18n="how.toc.b1">快速找到要读的部分</span></li><li><span class="how-check" aria-hidden="true">✓</span><span data-i18n="how.toc.b2">一键跳到原文</span></li><li><span class="how-check" aria-hidden="true">✓</span><span data-i18n="how.toc.b3">看清选中的标题</span></li></ul>
                 </div></div></div>
               </div>
@@ -5704,7 +5772,7 @@
                   <div class="story-art story-art--find"><img src="/assets/story/table-of-contents-search.jpg" alt="A person at a desk holds their head in frustration while a long AI answer on the monitor shows a search box at 3 of 14 matches" width="1200" height="600" loading="lazy" decoding="async"></div>
                   <p class="how-note-kicker" data-i18n="how.toc.kicker">目录</p>
                   <h3 class="how-scene-title" id="toc-title" data-i18n="how.toc.title">明明都在里面，就是找不着。</h3>
-                  <div class="how-mobile-details"><p class="how-note-body" data-i18n="how.toc.body">用 ChatGPT 做行业调研，每次回答几千字，市场数据改了一版又一版。想回去核对一个数，只能一直往上滑；Ctrl+F 搜出十几处，跳来跳去都不是要的那个。</p><p class="how-note-fix" data-i18n="how.toc.fix">目录把每个标题列在对话旁边，点一下就落到那一节。</p>
+                  <div class="how-mobile-details"><p class="how-note-body" data-i18n="how.toc.body">用 ChatGPT 做行业调研，每次回答几千字，市场数据改了一版又一版。想回去核对一个数，只能一直往上滑；Ctrl+F 搜出十几处，跳来跳去都不是要的那个。</p><p class="how-note-fix" data-i18n="how.toc.fix">目录把每个标题列在对话旁边，点一下就落到那一节。详见 <a href="/chatgpt-table-of-contents/">ChatGPT 长对话目录</a>。</p>
 <ul class="how-note-points"><li><span class="how-check" aria-hidden="true">✓</span><span data-i18n="how.toc.b1">快速找到要读的部分</span></li><li><span class="how-check" aria-hidden="true">✓</span><span data-i18n="how.toc.b2">一键跳到原文</span></li><li><span class="how-check" aria-hidden="true">✓</span><span data-i18n="how.toc.b3">看清选中的标题</span></li></ul></div>
                 </div>
                 <div class="browser" data-nosnippet>
@@ -5787,6 +5855,25 @@
               </article>
             </div>
           </div>
+        </section>
+
+        <section class="use-cases-section" id="use-cases" aria-labelledby="use-cases-title">
+          <h2 class="v2-heading" id="use-cases-title" data-i18n="usecases.title">从你已经在用的对话开始</h2>
+          <p class="use-cases-lead" data-i18n="usecases.lead">同一套 Polaris 目录可用于 ChatGPT、Claude 和其他已支持网站。下面两页分别说明最常见的用法。</p>
+          <ul class="use-cases-list">
+            <li>
+              <a href="/chatgpt-table-of-contents/">
+                <strong data-i18n="usecases.chatgpt.title">ChatGPT 长对话目录</strong>
+                <span data-i18n="usecases.chatgpt.copy">在 chatgpt.com 的长对话里点标题即跳转，即使官方右侧导航不见了或不完整。</span>
+              </a>
+            </li>
+            <li>
+              <a href="/claude-conversation-navigator/">
+                <strong data-i18n="usecases.claude.title">Claude 对话导航</strong>
+                <span data-i18n="usecases.claude.copy">在 claude.ai 上逐节阅读 Claude 长回答，再复制或导出其中一段。对话留在你的浏览器里。</span>
+              </a>
+            </li>
+          </ul>
         </section>
 
         <section class="bento-section" id="features" aria-labelledby="features-title">
@@ -6240,7 +6327,7 @@
           "install.store.versionNote": "The store and ZIP versions differ; features may vary.",
           "hero.titleAria": "Navigate long AI conversations.",
           "how.toc.kicker": "Table of Contents",
-          "how.toc.fix": "The Table of Contents lists every heading beside the chat. One click lands on the right section.",
+          "how.toc.fix": "The Table of Contents lists every heading beside the chat. One click lands on the right section. See the <a href=\"/chatgpt-table-of-contents/\">ChatGPT table of contents</a> walkthrough.",
           "how.outline.kicker": "Outline",
           "how.outline.fix": "The Outline lays the answer out section by section, so you read, search and copy only the part you need.",
           "nav.skip": "Skip to content",
@@ -6511,8 +6598,8 @@
           "footer.description": "Navigate long AI conversations.",
           "footer.product": "Product",
           "footer.features": "Features",
-          "footer.chatgpt": "Polaris for ChatGPT",
-          "footer.claude": "Polaris for Claude",
+          "footer.chatgpt": "ChatGPT table of contents",
+          "footer.claude": "Claude conversation navigator",
           "footer.updates": "What's new",
           "footer.help": "Install & help",
           "footer.chrome": "Install for Chrome",
@@ -6533,14 +6620,20 @@
           "analytics.copy": "Allow Google Analytics and Aliyun SLS to measure support-page interactions and anonymous source, device, and download totals. You can change this anytime.",
           "analytics.allow": "Allow analytics",
           "analytics.decline": "Not now",
-          "meta.title": "Polaris: AI Chat Navigator — Chrome Extension to Navigate Long AI Chats",
-          "meta.description": "Polaris adds a Table of Contents and one-click jumps to long answers on ChatGPT, Claude, Gemini, Grok, DeepSeek, and more. Local processing. Install from Chrome Web Store or ZIP."
+          "usecases.title": "Start with the chat you already use",
+          "usecases.lead": "The same Polaris table of contents works on ChatGPT, Claude, and the other supported sites. These pages walk through the two most common setups.",
+          "usecases.chatgpt.title": "ChatGPT table of contents",
+          "usecases.chatgpt.copy": "Jump to any heading in a long chatgpt.com chat, even when ChatGPT’s own right-hand navigator is missing or incomplete.",
+          "usecases.claude.title": "Claude conversation navigator",
+          "usecases.claude.copy": "Read long Claude answers section by section on claude.ai, then copy or export one part. Chats stay in your browser.",
+          "meta.title": "Polaris: AI Chat Navigator — ChatGPT Table of Contents",
+          "meta.description": "Add a clickable table of contents beside long ChatGPT, Claude, and Gemini chats. Jump to any question or heading. Runs locally in your browser — free for Chrome, Edge, and Firefox."
         }),
         "zh-CN": Object.freeze({
           "install.store.versionNote": "商店版和 ZIP 版版本不同，功能可能有差异。",
           "hero.titleAria": "长篇 AI 对话，一键跳转。",
           "how.toc.kicker": "目录",
-          "how.toc.fix": "目录把每个标题列在对话旁边，点一下就落到那一节。",
+          "how.toc.fix": "目录把每个标题列在对话旁边，点一下就落到那一节。详见 <a href=\"/chatgpt-table-of-contents/\">ChatGPT 长对话目录</a>。",
           "how.outline.kicker": "大纲",
           "how.outline.fix": "大纲把回答按小节摊开，想读哪节读哪节，搜索和复制都只针对那一段。",
           "nav.skip": "跳到正文",
@@ -6832,8 +6925,14 @@
           "analytics.copy": "允许使用 Google Analytics 和阿里云 SLS 统计本站的页面互动，以及匿名的来源、设备和下载汇总数据。你可以随时更改此选择。",
           "analytics.allow": "允许分析",
           "analytics.decline": "暂不",
-          "meta.title": "Polaris: AI Chat Navigator — 浏览长篇 AI 对话的 Chrome 扩展",
-          "meta.description": "Polaris 为 ChatGPT、Claude、Gemini、Grok、DeepSeek 等平台的长回答加上目录和一键跳转，本地处理，可从 Chrome 应用商店或 ZIP 安装。"
+          "usecases.title": "从你已经在用的对话开始",
+          "usecases.lead": "同一套 Polaris 目录可用于 ChatGPT、Claude 和其他已支持网站。下面两页分别说明最常见的用法。",
+          "usecases.chatgpt.title": "ChatGPT 长对话目录",
+          "usecases.chatgpt.copy": "在 chatgpt.com 的长对话里点标题即跳转，即使官方右侧导航不见了或不完整。",
+          "usecases.claude.title": "Claude 对话导航",
+          "usecases.claude.copy": "在 claude.ai 上逐节阅读 Claude 长回答，再复制或导出其中一段。对话留在你的浏览器里。",
+          "meta.title": "Polaris: AI Chat Navigator — ChatGPT 长对话目录",
+          "meta.description": "给 ChatGPT、Claude、Gemini 等长对话加上可点击目录。点提问或标题即可跳转，全程在浏览器本地处理。免费支持 Chrome、Edge 和 Firefox。"
         })
       });
       let howDemo = null;
@@ -7115,11 +7214,19 @@
         document.querySelector('meta[name="twitter:description"]').content = dictionary["meta.description"];
         if (structuredData) {
           const data = JSON.parse(structuredData.textContent);
-          const application = data["@graph"]?.find((entry) => entry["@id"]?.endsWith("/#application"));
+          const graph = data["@graph"] || [];
+          const byType = (type) => graph.find((entry) => [].concat(entry["@type"]).includes(type));
+          const application = graph.find((entry) => entry["@id"]?.endsWith("/#application"));
           if (application) {
             application.description = dictionary["meta.description"];
             application.inLanguage = currentLocale;
-            const faq = data["@graph"]?.find((entry) => entry["@type"] === "FAQPage");
+            const page = graph.find((entry) => entry["@id"]?.endsWith("/#page"));
+            if (page) {
+              page.name = dictionary["meta.title"];
+              page.description = dictionary["meta.description"];
+              page.inLanguage = currentLocale;
+            }
+            const faq = byType("FAQPage");
             const visibleFAQs = [...document.querySelectorAll(".faq-item")];
             if (faq) {
               faq.inLanguage = currentLocale;

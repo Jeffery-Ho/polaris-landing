@@ -103,8 +103,8 @@ function article(locale) {
   const lang = locale === "zh" ? "zh-CN" : "en";
   const heading = locale === "zh" ? "版本说明" : "Release notes";
   const intro = locale === "zh"
-    ? `Polaris 的全部更新，按月份整理，最新的在最前。共 ${data.length} 个版本。`
-    : `Every Polaris update, grouped by month, newest first. ${data.length} versions so far.`;
+    ? `Polaris 的全部更新，按月份整理，最新的在最前。共 ${data.length} 个版本。ChatGPT 用法见<a href="../chatgpt-table-of-contents/">长对话目录</a>，Claude 见<a href="../claude-conversation-navigator/">对话导航</a>，问答见<a href="../faq/">常见问题</a>。`
+    : `Every Polaris update, grouped by month, newest first. ${data.length} versions so far. For ChatGPT, see the <a href="../chatgpt-table-of-contents/">table of contents</a> page; for Claude, the <a href="../claude-conversation-navigator/">conversation navigator</a>; answers are in the <a href="../faq/">FAQ</a>.`;
   const jump = months.map((month) => `<a href="#${locale}-${month}">${escape(monthName(`${month}-01`, locale))}</a>`).join("");
   const sections = months.map((month) => {
     const entries = data.filter((note) => note.date.startsWith(month)).map((note) => {
@@ -123,7 +123,7 @@ ${entries}
   }).join("\n");
   return `  <article lang="${lang}" data-legal-locale="${lang}">
     <h1>${heading}</h1>
-    <p class="rn-intro">${escape(intro)}</p>
+    <p class="rn-intro">${intro}</p>
     <nav class="rn-months" aria-label="${locale === "zh" ? "按月份跳转" : "Jump to month"}">${jump}</nav>
 ${sections}
   </article>`;

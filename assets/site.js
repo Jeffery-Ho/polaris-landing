@@ -37,9 +37,19 @@
     all("[data-language-current]").forEach((node) => { node.textContent = zh ? "简体中文" : "English"; });
     all("[data-language-option]").forEach((option) => option.setAttribute("aria-selected", String(option.dataset.languageOption === locale)));
     const heading = document.querySelector(`[data-legal-locale="${locale}"] h1`);
-    const pageTitle = blocks.find((block) => block.dataset.legalLocale === locale)?.dataset.title;
+    const active = blocks.find((block) => block.dataset.legalLocale === locale);
+    const pageTitle = active?.dataset.title;
+    const pageDescription = active?.dataset.description;
     if (pageTitle) document.title = pageTitle;
     else if (heading) document.title = `${heading.textContent} · Polaris`;
+    if (pageDescription) {
+      const description = document.querySelector('meta[name="description"]');
+      if (description) description.content = pageDescription;
+      const ogTitle = document.querySelector('meta[property="og:title"]');
+      if (ogTitle && pageTitle) ogTitle.content = pageTitle;
+      const ogDescription = document.querySelector('meta[property="og:description"]');
+      if (ogDescription) ogDescription.content = pageDescription;
+    }
     if (persist) {
       write(localeKey, locale);
       try {

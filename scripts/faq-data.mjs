@@ -6,7 +6,7 @@ export const homeFaqIds = ["n1", "n2", "s1", "l1", "e1", "l2"];
 export const faqSections = [
   { id: "navigator", en: "Navigator", zh: "导航", items: ["n1", "n2", "n3"] },
   { id: "privacy", en: "Privacy", zh: "隐私", items: ["l2"] },
-  { id: "search", en: "Search", zh: "搜索", items: ["s1", "s2"] },
+  { id: "search", en: "Heading search", zh: "标题筛选", items: ["s1", "s2"] },
   { id: "outline", en: "Outline", zh: "大纲", items: ["o1", "o2"] },
   { id: "long-chat", en: "Long chats", zh: "长对话", items: ["l1", "l3"] },
   { id: "export", en: "Export", zh: "导出", items: ["e1", "e2", "e3"] },
@@ -218,17 +218,22 @@ export const faqItems = {
 
 export const faqPageMeta = {
   en: {
-    title: "Frequently asked questions · Polaris: AI Chat Navigator",
-    description: "Answers about Polaris: AI Chat Navigator: ChatGPT table of contents, in-chat search, Outline, long conversation mode, Markdown/HTML export, privacy, and Pro.",
+    title: "FAQ: ChatGPT Table of Contents · Polaris",
+    description: "How Polaris adds a ChatGPT table of contents, filters headings in the current chat, outlines long answers, and keeps chats local. Install, Pro, and privacy answers.",
     h1: "Frequently asked questions",
-    lead: "How Polaris navigates, searches, outlines and exports long AI chats — and what stays in your browser."
+    lead: "How Polaris navigates long AI chats, filters headings in the current conversation, outlines answers, and exports — and what stays in your browser."
   },
   zh: {
-    title: "常见问题 · Polaris: AI Chat Navigator",
-    description: "Polaris: AI Chat Navigator 常见问题：ChatGPT 目录、对话内搜索、大纲、长对话模式、Markdown/HTML 导出、隐私与 Pro。",
+    title: "常见问题：ChatGPT 长对话目录 · Polaris",
+    description: "Polaris 如何为 ChatGPT 加上目录、在当前对话里按标题筛选、用大纲阅读长回答，以及对话如何留在本地。含安装、Pro 与隐私说明。",
     h1: "常见问题",
-    lead: "Polaris 如何为长对话做导航、搜索、大纲和导出，以及哪些内容只留在你的浏览器里。"
+    lead: "Polaris 如何为长对话做导航、按标题筛选、大纲和导出，以及哪些内容只留在你的浏览器里。"
   }
+};
+
+export const faqRelatedHtml = {
+  en: `    <p class="faq-related">Using ChatGPT? See the <a href="../chatgpt-table-of-contents/">ChatGPT table of contents</a> page. Using Claude? See the <a href="../claude-conversation-navigator/">Claude conversation navigator</a>. Product overview and install are on the <a href="../">homepage</a>.</p>`,
+  zh: `    <p class="faq-related">在用 ChatGPT？查看 <a href="../chatgpt-table-of-contents/">ChatGPT 长对话目录</a>。在用 Claude？查看 <a href="../claude-conversation-navigator/">Claude 对话导航</a>。产品介绍和安装见<a href="../zh/">首页</a>。</p>`
 };
 
 export function allFaqIds() {
@@ -249,4 +254,24 @@ export function homeFaqEntities() {
     name: faqItems[id].en.q,
     acceptedAnswer: { "@type": "Answer", text: faqItems[id].en.a }
   }));
+}
+
+export function faqId(pageUrl) {
+  return `${pageUrl}#faq`;
+}
+
+export function faqRef(pageUrl) {
+  return { "@id": faqId(pageUrl) };
+}
+
+export function faqPageNode(pageUrl, entities, extras = {}) {
+  return {
+    "@type": "FAQPage",
+    "@id": faqId(pageUrl),
+    url: pageUrl,
+    inLanguage: extras.inLanguage || "en",
+    ...(extras.name ? { name: extras.name } : {}),
+    ...(extras.description ? { description: extras.description } : {}),
+    mainEntity: entities
+  };
 }
