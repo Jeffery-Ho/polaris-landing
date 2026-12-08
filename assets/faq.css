@@ -1,0 +1,20 @@
+/* Dedicated FAQ page: one reading column, grouped disclosures. */
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--polaris-bg); color: var(--polaris-text); }
+[hidden] { display: none !important; }
+
+.faq-main { width: min(760px, calc(100% - 32px)); margin: 0 auto; padding: 136px 0 64px; }
+.faq-page { font-size: 17px; line-height: 1.65; }
+.faq-page h1 { margin: 0; font-family: var(--polaris-font-serif); font-size: clamp(36px, 6vw, 56px); font-weight: 400; letter-spacing: -.025em; line-height: 1.1; text-wrap: balance; }
+.faq-lead { margin: 20px 0 0; color: var(--polaris-text-secondary); font-size: 18px; }
+.faq-group { margin-top: 48px; }
+.faq-page h2 { margin: 0 0 8px; font-family: var(--polaris-font-serif); font-size: clamp(22px, 3vw, 28px); font-weight: 400; letter-spacing: -.02em; }
+.faq-page details { padding: 14px 0; border-bottom: 1px solid var(--polaris-border); }
+.faq-page summary { cursor: pointer; font-weight: 600; }
+.faq-page details p { margin: 10px 0 0; color: var(--polaris-text-secondary); font-size: 15px; }
+.faq-page a { color: inherit; text-underline-offset: 3px; }
+
+@media (max-width: 640px) {
+  .faq-main { padding-top: 112px; }
+  .faq-page { font-size: 16px; }
+}

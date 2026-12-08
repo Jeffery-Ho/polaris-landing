@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { buildZh } from "../scripts/build-zh.mjs";
 import { buildSitemap, canReadGitLastmod, hreflangHtml, SITEMAP_PAGES } from "../scripts/sitemap.mjs";
+import { allFaqIds, faqItems, faqPageEntities, homeFaqIds } from "../scripts/faq-data.mjs";
 
 const read = (path) => readFile(new URL(`../${path}`, import.meta.url), "utf8");
 const definition = "Polaris is a Chrome extension with a free plan that automatically generates a table of contents showing questions, headings, and sections in the sidebar. Click an item to jump directly to the corresponding content.";
@@ -71,11 +72,14 @@ test("JSON-LD describes the app, FAQ and both install paths, matching visible te
   assert.doesNotMatch(home.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1], /Polaris-for-Web/, "structured data links the current repository");
   assert.ok(!graph.some((node) => node.aggregateRating), "no unearned aggregateRating");
   const faq = byType("FAQPage");
-  assert.ok(faq.mainEntity.length >= 6 && faq.mainEntity.length <= 10);
+  assert.equal(faq.mainEntity.length, homeFaqIds.length, "homepage JSON-LD only lists FAQs shown on the homepage");
+  assert.deepEqual(faq.mainEntity.map((item) => item.name), homeFaqIds.map((id) => faqItems[id].en.q));
   for (const question of faq.mainEntity) {
     assert.ok(home.includes(`>${question.name}</summary>`), question.name);
     assert.ok(decode(home).includes(`>${question.acceptedAnswer.text}</p>`), `answer: ${question.name}`);
   }
+  assert.doesNotMatch(JSON.stringify(faq), /Does Pro need renewing/);
+  assert.match(home, /href="faq\/"[^>]*data-i18n="faq.more"/);
   assert.equal(graph.filter((node) => node["@type"] === "HowTo").length, 2);
 });
 
@@ -178,6 +182,25 @@ test("use-case landing pages are indexable, bilingual and linked", async () => {
   assert.ok(sitemap.includes("<loc>https://polaris-ai.work/zh/</loc>"));
 });
 
+test("the FAQ page hosts the full Q&A set with matching FAQPage JSON-LD", async () => {
+  const page = await read("faq/index.html");
+  assert.match(page, /<link rel="canonical" href="https:\/\/polaris-ai\.work\/faq\/">/);
+  assert.ok(page.includes(hreflangHtml("https://polaris-ai.work/faq/")));
+  const data = JSON.parse(page.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
+  const faq = data["@graph"].find((entry) => entry["@type"] === "FAQPage");
+  assert.deepEqual(faq.mainEntity, faqPageEntities());
+  const visible = page.slice(page.indexOf('data-legal-locale="en"'), page.indexOf('data-legal-locale="zh-CN"'));
+  const chinese = page.slice(page.indexOf('data-legal-locale="zh-CN"'));
+  for (const id of allFaqIds()) {
+    assert.ok(visible.includes(`<summary>${faqItems[id].en.q}</summary>`), faqItems[id].en.q);
+    assert.ok(visible.includes(faqItems[id].en.a), faqItems[id].en.q);
+    assert.ok(chinese.includes(`<summary>${faqItems[id].zh.q}</summary>`), faqItems[id].zh.q);
+    assert.ok(chinese.includes(faqItems[id].zh.a), faqItems[id].zh.q);
+  }
+  assert.doesNotMatch(page, /Polaris AI(?!-Chat-Navigator)/);
+  assert.doesNotMatch(page, /<video/);
+});
+
 test("topic, legal, blog and contact pages expose hreflang for their language variants", async () => {
   const bilingual = [
     ["chatgpt-table-of-contents/index.html", "https://polaris-ai.work/chatgpt-table-of-contents/"],
@@ -187,6 +210,7 @@ test("topic, legal, blog and contact pages expose hreflang for their language va
     ["safety.html", "https://polaris-ai.work/safety.html"],
     ["refund.html", "https://polaris-ai.work/refund.html"],
     ["contact/index.html", "https://polaris-ai.work/contact/"],
+    ["faq/index.html", "https://polaris-ai.work/faq/"],
     ["release-notes/index.html", "https://polaris-ai.work/release-notes/"]
   ];
   for (const [path, canonical] of bilingual) {

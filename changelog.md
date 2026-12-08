@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-08
+
+- AEO：新增独立 FAQ 页 `/faq/`（中文 `?lang=zh-CN`），收录完整问答（导航、搜索、大纲、长对话、导出，以及安装/Pro/隐私）。首页 `#faq` 只保留高意图条目（N1、N2、S1、L1、E1、隐私），并链到全文。首页与 FAQ 页的 FAQPage JSON-LD 各自只包含页面上实际展示的问题。页脚、联系页、sitemap 指向 `/faq/`。ChatGPT / Claude 专题页各补 1–2 条对应问答。无视频。
+- 验证：`node --test test/*.test.js`。
+
 ## 2026-12-07
 
 - ECS：self-hosted runner 没有 git，`actions/checkout` 只能下 REST 归档，`fetch-depth: 0` 无效。Verify landing 里 sitemap lastmod 比对因此 `spawnSync git ENOENT`。现改为：提交的 `sitemap.xml` 始终校验 lastmod 与页面列表；仅在有 git 工作区时比对 URL/hreflang（squash merge 会改写 git 日期，不再强比 lastmod）。无视频相关断言未改。

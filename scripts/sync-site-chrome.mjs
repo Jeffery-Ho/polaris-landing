@@ -17,6 +17,7 @@ const pages = {
   "support/index.html": "../",
   "checkout-return/index.html": "../",
   "contact/index.html": "../",
+  "faq/index.html": "../",
   "blog/index.html": "../",
   "chatgpt-table-of-contents/index.html": "../",
   "claude-conversation-navigator/index.html": "../",

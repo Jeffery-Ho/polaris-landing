@@ -1,0 +1,252 @@
+// Canonical FAQ copy for AEO. The dedicated /faq/ page is generated from this file.
+// Homepage shows only `homeFaqIds`. Keep answers as plain text so FAQPage JSON-LD can match.
+
+export const homeFaqIds = ["n1", "n2", "s1", "l1", "e1", "l2"];
+
+export const faqSections = [
+  { id: "navigator", en: "Navigator", zh: "导航", items: ["n1", "n2", "n3"] },
+  { id: "privacy", en: "Privacy", zh: "隐私", items: ["l2"] },
+  { id: "search", en: "Search", zh: "搜索", items: ["s1", "s2"] },
+  { id: "outline", en: "Outline", zh: "大纲", items: ["o1", "o2"] },
+  { id: "long-chat", en: "Long chats", zh: "长对话", items: ["l1", "l3"] },
+  { id: "export", en: "Export", zh: "导出", items: ["e1", "e2", "e3"] },
+  { id: "install", en: "Install and Pro", zh: "安装与 Pro", items: ["what", "sites", "zip", "browsers", "free", "devices", "renewal"] }
+];
+
+export const faqItems = {
+  n1: {
+    en: {
+      q: "The conversation navigator / table of contents on the right of ChatGPT disappeared. What can I do?",
+      a: "On very long chats, the ChatGPT webpage loads messages on demand, so the official right-hand navigator sometimes does not appear or is incomplete. Polaris: AI Chat Navigator is a separate browser extension that builds its own table of contents in the sidebar (questions, headings, and sections). Click an item to jump to the original text. It does not depend on whether the official navigator is showing. It works in Chrome, Edge, and Firefox."
+    },
+    zh: {
+      q: "ChatGPT 右侧的对话导航 / 目录不见了，怎么办？",
+      a: "ChatGPT 网页在超长对话里会按需加载消息，官方右侧导航有时不出现或不完整。Polaris: AI Chat Navigator 是独立浏览器扩展，会在侧边栏自己生成目录（提问、标题、小节），点一下跳到原文；不依赖官方导航是否显示。支持 Chrome、Edge、Firefox。"
+    }
+  },
+  n2: {
+    en: {
+      q: "Is there an extension that adds a table of contents / TOC to ChatGPT?",
+      a: "Yes. Polaris automatically generates a table of contents beside the conversation on chatgpt.com; click an item to jump to it. The same extension also works on Claude, Gemini, Grok, Doubao, Kimi, Qwen, Yuanbao, Diandian AI, Manus, and DeepSeek — 11 platforms in total. The free plan can use 2 platforms at a time."
+    },
+    zh: {
+      q: "有没有给 ChatGPT 加目录 / TOC 的插件？",
+      a: "有。Polaris 会在 chatgpt.com 对话旁自动生成目录，点击即可跳转；同一扩展也支持 Claude、Gemini、Grok、豆包、Kimi、通义千问、元宝、点点 AI、Manus 和 DeepSeek，共 11 个平台。免费版可同时用 2 个平台。"
+    }
+  },
+  n3: {
+    en: {
+      q: "How do I jump back to an earlier question in a long chat?",
+      a: "After you install Polaris, open or refresh the conversation. The sidebar table of contents lists your questions and the headings in the answers. Click any item to jump there instead of scrolling up."
+    },
+    zh: {
+      q: "长对话里怎么快速回到之前某个提问？",
+      a: "装好后打开或刷新对话，侧边栏目录会列出你的提问和回答里的标题。点任意一项跳到对应位置，不用一直往上滑。"
+    }
+  },
+  s1: {
+    en: {
+      q: "Why doesn't Ctrl+F find anything in a long ChatGPT chat?",
+      a: "In very long chats the page often only mounts part of the messages, so the browser's find command searches only what is currently loaded. Scroll up to load earlier history, or use Polaris to filter headings and sections by keyword in the Table of Contents or Outline, then jump to a match."
+    },
+    zh: {
+      q: "为什么在长 ChatGPT 对话里 Ctrl+F 搜不到？",
+      a: "超长对话里页面往往只挂载一部分消息；浏览器查找只搜当前已加载内容。可先往上滑加载历史，或用 Polaris 在目录/大纲里按关键词筛选标题和小节再跳转。"
+    }
+  },
+  s2: {
+    en: {
+      q: "How do I search inside the current ChatGPT conversation?",
+      a: "ChatGPT's own search is mainly for finding chats across your history. Polaris can filter headings and sections in the current conversation's Table of Contents and Outline by keyword, then jump to a match. This filters titles and sections; it does not guarantee a match for every word in every message body."
+    },
+    zh: {
+      q: "ChatGPT 怎么在当前对话里搜索？",
+      a: "ChatGPT 自带搜索主要是跨聊天找会话。Polaris 可在当前对话的目录和大纲里按关键词筛选标题与小节并跳转。这是对标题/小节的筛选，不是保证搜到每条消息正文的每一个词。"
+    }
+  },
+  o1: {
+    en: {
+      q: "What is the difference between Table of Contents and Outline?",
+      a: "Table of Contents lists questions, headings, and sections in the sidebar so you can jump to them. Outline expands a long answer by heading level so you can read it section by section, search, copy a single section, or export as Markdown or HTML."
+    },
+    zh: {
+      q: "目录和大纲有什么区别？",
+      a: "目录列出提问、标题、小节并跳转；大纲按层级展开长回答，可逐节阅读、搜索、复制单节或导出 Markdown / HTML。"
+    }
+  },
+  o2: {
+    en: {
+      q: "How do I read or copy only one section of a long answer?",
+      a: "Open the Outline, expand the answer by section, and select that section to read or copy it."
+    },
+    zh: {
+      q: "长回答里怎么只读或只复制某一节？",
+      a: "打开大纲，按小节展开，选中那一节阅读或复制。"
+    }
+  },
+  l1: {
+    en: {
+      q: "Earlier messages in a very long chat do not appear in the table of contents. What can I do?",
+      a: "The free plan mainly covers messages already loaded on the page. Pro Long conversation mode keeps more earlier messages on the current page so you can jump to them. It does not enlarge the AI's context window. Retained messages live only in the current page's memory; they are cleared when you refresh or switch chats, and they are not written to disk, synced, or uploaded."
+    },
+    zh: {
+      q: "超长对话里更早的消息进不了目录怎么办？",
+      a: "免费版主要覆盖已加载消息；Pro 长对话模式在当前页保留更多早先消息便于跳转，不扩大 AI 上下文；仅当前页内存，刷新/切换即清除，不写磁盘、不同步、不上传。"
+    }
+  },
+  l2: {
+    en: {
+      q: "Does Polaris upload my chat content?",
+      a: "No. Polaris reads the answers on the page you have open and builds its navigation locally in your browser. Conversation content is not sent to the developer or to third-party servers. Messages kept by Long conversation mode live only in the current page's memory and are cleared when you refresh or switch chats; they are not written to disk, synced or uploaded. Pro license checks use a random installation identifier, not your chats. See the privacy policy for full details."
+    },
+    zh: {
+      q: "Polaris 会上传我的对话内容吗？",
+      a: "不会。Polaris 只读取你当前打开页面上的回答，并在浏览器本地生成导航；对话内容不会发送给开发者或任何第三方服务器。长对话模式保留的消息只在当前页内存中，刷新或切换会话即清除，不写磁盘、不同步、不上传。Pro 许可证校验只使用随机的安装标识，不涉及对话内容。详见隐私政策。"
+    }
+  },
+  l3: {
+    en: {
+      q: "What kind of long chats need Polaris most?",
+      a: "Research, coding, planning, and chats where you keep asking follow-up questions and need to go back to one passage. A few short turns usually do not need it."
+    },
+    zh: {
+      q: "什么样的长对话最需要 Polaris？",
+      a: "调研、写代码、写方案、多轮追问、需要反复回看某一段；短聊几句通常用不到。"
+    }
+  },
+  e1: {
+    en: {
+      q: "How do I export a ChatGPT conversation as Markdown or HTML?",
+      a: "In the Outline you can copy a single section or export the loaded content as Markdown or HTML. The free plan allows up to 3 successful exports per day; Pro is unlimited. Export runs locally in your browser and is not uploaded."
+    },
+    zh: {
+      q: "怎么把 ChatGPT 对话导出成 Markdown 或 HTML？",
+      a: "大纲里可复制单节或导出已加载内容为 Markdown 或 HTML；免费每天最多 3 次成功导出，Pro 不限；本地完成不上传。"
+    }
+  },
+  e2: {
+    en: {
+      q: "Why are earlier messages missing from the export?",
+      a: "Exports include only messages that are currently loaded and readable. Load more history first, or use Pro Long conversation mode, then export again."
+    },
+    zh: {
+      q: "为什么导出里没有更早的消息？",
+      a: "只含当前能读到的已加载消息；可先加载更多历史或用 Pro 长对话模式后再导出。"
+    }
+  },
+  e3: {
+    en: {
+      q: "How do I continue the conversation in another AI after exporting?",
+      a: "The export dialog includes a continuation prompt you can copy. Paste the Markdown into a new chat or a notes app."
+    },
+    zh: {
+      q: "导出后怎么在另一个 AI 里接着聊？",
+      a: "导出对话框有可复制续聊提示；Markdown 可贴进新对话或笔记工具。"
+    }
+  },
+  what: {
+    en: {
+      q: "What is Polaris?",
+      a: "Polaris is a Chrome extension with a free plan that automatically generates a table of contents showing questions, headings, and sections in the sidebar. Click an item to jump directly to the corresponding content. The Outline lets you read one long answer section by section."
+    },
+    zh: {
+      q: "什么是 Polaris？",
+      a: "Polaris 是一款提供免费版的 Chrome 扩展：它会在侧边栏自动生成目录，列出提问、标题和小节，点击一项即可跳到对应内容。在大纲里可以逐节阅读一条长回答。"
+    }
+  },
+  sites: {
+    en: {
+      q: "Which AI chat sites does it support?",
+      a: "Polaris works on ChatGPT, Claude, Gemini, Grok, Doubao, Kimi, Qwen, Yuanbao, Diandian AI, Manus, and DeepSeek."
+    },
+    zh: {
+      q: "支持哪些 AI 对话网站？",
+      a: "支持 ChatGPT、Claude、Gemini、Grok、豆包、Kimi、通义千问、元宝、点点 AI、Manus 和 DeepSeek。"
+    }
+  },
+  zip: {
+    en: {
+      q: "Can I install Polaris without a browser store?",
+      a: "Yes. Download the ZIP package from the homepage and unzip it. Open chrome://extensions, turn on Developer mode, click Load unpacked, and select the unzipped Polaris folder. Then refresh your AI chat page."
+    },
+    zh: {
+      q: "不通过应用商店，也能安装吗？",
+      a: "可以。在官网下载 ZIP 安装包并解压；打开 chrome://extensions，开启开发者模式，点击“加载已解压的扩展程序”，选择解压后的 Polaris 文件夹，然后刷新 AI 对话页面。"
+    }
+  },
+  browsers: {
+    en: {
+      q: "Does it work on Edge or Firefox?",
+      a: "Yes. Polaris is available for Chrome, Microsoft Edge, and Firefox. Use the install links on the homepage to open each official store listing."
+    },
+    zh: {
+      q: "支持 Edge 或 Firefox 吗？",
+      a: "支持。Polaris 提供 Chrome、Microsoft Edge 和 Firefox 版本，可通过官网的安装链接打开各自的官方商店页面。"
+    }
+  },
+  free: {
+    en: {
+      q: "Is Polaris free?",
+      a: "Yes. Polaris is free to use on two platforms at a time, with up to 3 successful exports per day. Pro is a one-time purchase that unlocks every supported platform, unlimited exports, and Long conversation mode, which keeps earlier messages of very long chats in the table of contents. Pro costs US$7.99, or CN¥42 in mainland China."
+    },
+    zh: {
+      q: "Polaris 免费吗？",
+      a: "可以免费使用。免费版可同时在 2 个平台上使用，每天最多成功导出 3 次。Pro 一次买断，解锁全部已支持平台、不限次数导出和长对话模式，在超长对话里保留更早的消息、用目录跳转。中国大陆地区为人民币 42 元，其他地区为 US$7.99。"
+    }
+  },
+  devices: {
+    en: {
+      q: "How many browsers can I use Pro on?",
+      a: "Up to 3 at a time, and you can share your license with friends. Each browser profile counts separately, so Dia’s Work and Default count as 2. When all 3 are in use, Polaris lists them so you can deactivate one. You can redeem or recover your license from Polaris settings."
+    },
+    zh: {
+      q: "Pro 可以在几个浏览器上使用？",
+      a: "最多同时激活 3 个，可与朋友分享。同一浏览器的每个 Profile 单独计算，例如 Dia 的 Work 和 Default 算 2 个。名额用完时，Polaris 会列出已激活的浏览器，选一个停用即可。兑换和找回许可证都在 Polaris 设置里。"
+    }
+  },
+  renewal: {
+    en: {
+      q: "Does Pro need renewing?",
+      a: "No. Pro is a one-time purchase, with no subscription or automatic renewal."
+    },
+    zh: {
+      q: "Pro 需要续费吗？",
+      a: "不需要。Pro 只需购买一次，没有订阅或自动续费。"
+    }
+  }
+};
+
+export const faqPageMeta = {
+  en: {
+    title: "Frequently asked questions · Polaris: AI Chat Navigator",
+    description: "Answers about Polaris: AI Chat Navigator: ChatGPT table of contents, in-chat search, Outline, long conversation mode, Markdown/HTML export, privacy, and Pro.",
+    h1: "Frequently asked questions",
+    lead: "How Polaris navigates, searches, outlines and exports long AI chats — and what stays in your browser."
+  },
+  zh: {
+    title: "常见问题 · Polaris: AI Chat Navigator",
+    description: "Polaris: AI Chat Navigator 常见问题：ChatGPT 目录、对话内搜索、大纲、长对话模式、Markdown/HTML 导出、隐私与 Pro。",
+    h1: "常见问题",
+    lead: "Polaris 如何为长对话做导航、搜索、大纲和导出，以及哪些内容只留在你的浏览器里。"
+  }
+};
+
+export function allFaqIds() {
+  return faqSections.flatMap((section) => section.items);
+}
+
+export function faqPageEntities() {
+  return allFaqIds().map((id) => ({
+    "@type": "Question",
+    name: faqItems[id].en.q,
+    acceptedAnswer: { "@type": "Answer", text: faqItems[id].en.a }
+  }));
+}
+
+export function homeFaqEntities() {
+  return homeFaqIds.map((id) => ({
+    "@type": "Question",
+    name: faqItems[id].en.q,
+    acceptedAnswer: { "@type": "Answer", text: faqItems[id].en.a }
+  }));
+}

@@ -68,6 +68,7 @@ export const SITEMAP_PAGES = [
   { loc: `${ORIGIN}/blog/`, files: ["blog/index.html"], alternates: chineseOnlyAlternates(`${ORIGIN}/blog/`) },
   { loc: `${ORIGIN}/blog/why-i-built-polaris/`, files: ["blog/why-i-built-polaris/index.html"], alternates: chineseOnlyAlternates(`${ORIGIN}/blog/why-i-built-polaris/`) },
   { loc: `${ORIGIN}/contact/`, files: ["contact/index.html"], alternates: bilingualAlternates(`${ORIGIN}/contact/`) },
+  { loc: `${ORIGIN}/faq/`, files: ["faq/index.html", "scripts/faq-data.mjs"], alternates: bilingualAlternates(`${ORIGIN}/faq/`) },
   { loc: `${ORIGIN}/llms.txt`, files: ["llms.txt"] }
 ];
 

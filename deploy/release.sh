@@ -64,6 +64,7 @@ public_entries=(
   chatgpt-table-of-contents
   claude-conversation-navigator
   contact
+  faq
   release-notes
   entry
   fonts
