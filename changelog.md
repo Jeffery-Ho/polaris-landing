@@ -2,6 +2,8 @@
 
 ## 2026-12-08
 
+- FAQ 文案与 AEO：优化 `/faq/` 与首页中英文 FAQ 文案，为各问答补齐明确的 `Polaris` / `Polaris Pro` 主语便于 AI 搜索摘取；按最新口径精简 `n3`、`s1`、`s2` 回答。
+- UI / 导航：优化首页 FAQ、`/faq/` 独立页列表折叠设计与首页版本说明列表（均移除分割线，改用舒展留白与圆角结构区分条目，`/faq/` 条目与分组标题左边缘对齐；FAQ 移除原生三角 marker，右侧采用极简 `+` / `−` 细线条切换图标、左侧多行整齐对齐、悬停高亮与展开态统一为 `var(--polaris-bg-subtle)`）；移除全站 `:focus-visible` 选中边框并将 `::selection` 文本选中色改为明暗自适应中性色并刷新 CSS 缓存版本号；首页 FAQ 底部「See all FAQs / 查看全部常见问题」改为居中圆角描边 Pill 按钮，与下方版本说明按钮样式统一；全站顶部导航新增 `FAQ / 常见问题` 入口，指向 `/faq/`，并同步中英文首页与所有子页面。
 - SEO：`BreadcrumbList` 补上 `@id`（canonical `#breadcrumb`）和 `name`（末项现有名称），`WebPage.breadcrumb` 指向该节点。覆盖 `/chatgpt-table-of-contents/`、`/claude-conversation-navigator/`、`/faq/`（FAQ 由 `scripts/sync-faq.mjs` 生成）。ListItem 名称与 URL 未改。站点无视频。
 - ECS：自托管 runner 是 Node 20，`test/seo.test.js` 扫 HTML 改用 `readdir({ recursive: true })`，不再用 Node 22 的 `fs.glob`，避免合入后 Verify landing 失败、站点发不出去。
 - AEO：新增独立 FAQ 页 `/faq/`（中文 `?lang=zh-CN`），收录完整问答（导航、搜索、大纲、长对话、导出，以及安装/Pro/隐私）。首页 `#faq` 只保留高意图条目（N1、N2、S1、L1、E1、隐私），并链到全文。首页与 FAQ 页的 FAQPage JSON-LD 各自只包含页面上实际展示的问题。页脚、联系页、sitemap 指向 `/faq/`。ChatGPT / Claude 专题页各补 1–2 条对应问答。无视频。

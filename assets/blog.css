@@ -2,7 +2,7 @@
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--polaris-bg); color: var(--polaris-text); font-family: var(--polaris-font); }
 main a { color: var(--polaris-accent-text); text-underline-offset: 3px; }
-main a:focus-visible { outline: 3px solid var(--polaris-accent); outline-offset: 3px; }
+main a:focus-visible { outline: none; }
 
 .blog-main { width: min(720px, calc(100% - 40px)); margin: 0 auto; padding: 120px 0 80px; }
 

@@ -81,7 +81,8 @@ test("JSON-LD describes the app, FAQ and both install paths, matching visible te
     assert.ok(decode(home).includes(`>${question.acceptedAnswer.text}</p>`), `answer: ${question.name}`);
   }
   assert.doesNotMatch(JSON.stringify(faq), /Does Pro need renewing/);
-  assert.match(home, /href="faq\/"[^>]*data-i18n="faq.more"/);
+  assert.match(home, /<a\b[^>]*href="faq\/"[^>]*>[\s\S]*?data-i18n="faq\.more"/);
+  assert.match(home, /<a class="header-link" href="faq\/">[\s\S]*?data-i18n="nav\.faq"/);
   assert.equal(graph.filter((node) => node["@type"] === "HowTo").length, 2);
 });
 

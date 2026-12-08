@@ -80,7 +80,7 @@ const html = `<!doctype html>
   <meta property="og:title" content="${escape(faqPageMeta.en.title)}">
   <meta property="og:description" content="${escape(faqPageMeta.en.description)}">
   <meta property="og:url" content="${URL}">
-  <link rel="stylesheet" href="../assets/theme.css?v=15e667bb">
+  <link rel="stylesheet" href="../assets/theme.css?v=ba69e01a">
   <link rel="stylesheet" href="../assets/faq.css">
   <script type="application/ld+json">
 ${JSON.stringify(jsonLd, null, 2)}

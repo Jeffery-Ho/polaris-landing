@@ -38,6 +38,7 @@
   --polaris-accent-foreground: #ffffff;
   --polaris-accent-subtle: #fbf4f0;
   --polaris-accent-text: #a04c2f;
+  --polaris-selection: rgba(42, 39, 36, 0.14);
   --polaris-font: "Polaris Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
   --polaris-font-serif: "Polaris Newsreader", Georgia, "Songti SC", "Noto Serif CJK SC", "SimSun", serif;
   --polaris-font-wordmark: "Polaris Lora", Georgia, serif;
@@ -67,6 +68,7 @@
   --polaris-accent-foreground: #271812;
   --polaris-accent-subtle: #35251f;
   --polaris-accent-text: #e69a78;
+  --polaris-selection: rgba(243, 241, 237, 0.22);
   color-scheme: dark;
 }
 
@@ -91,6 +93,11 @@
 }
 
 ::selection {
-  background: var(--polaris-accent);
-  color: var(--polaris-accent-foreground);
+  background: var(--polaris-selection);
+  color: var(--polaris-text);
+}
+
+:focus,
+:focus-visible {
+  outline: none;
 }

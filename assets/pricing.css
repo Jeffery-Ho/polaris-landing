@@ -18,8 +18,8 @@
 }
 
 
-.pricing-section ::selection { background: var(--pricing-clay); color: var(--polaris-accent-foreground); }
-.pricing-section :focus-visible { outline: 2px solid var(--pricing-clay); outline-offset: 4px; }
+.pricing-section ::selection { background: var(--polaris-selection); color: var(--polaris-text); }
+.pricing-section :focus-visible { outline: none; }
 .pricing-intro { max-width: 680px; margin: 0 auto 40px; text-align: center; }
 .pricing-intro h2 {
   margin: 0;

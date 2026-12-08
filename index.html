@@ -28,8 +28,8 @@
     <meta name="twitter:image" content="https://polaris-ai.work/assets/polaris-og-home.jpg">
     <meta name="twitter:image:alt" content="Polaris homepage: Navigate long AI conversations, with the Table of Contents beside a ChatGPT answer">
     <title>Polaris: AI Chat Navigator — Chrome Extension to Navigate Long AI Chats</title>
-    <link rel="stylesheet" href="assets/theme.css?v=15e667bb">
-    <link rel="stylesheet" href="assets/pricing.css?v=2bf64f95">
+    <link rel="stylesheet" href="assets/theme.css?v=ba69e01a">
+    <link rel="stylesheet" href="assets/pricing.css?v=9760e185">
     <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -159,7 +159,7 @@
           "name": "Why doesn't Ctrl+F find anything in a long ChatGPT chat?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "In very long chats the page often only mounts part of the messages, so the browser's find command searches only what is currently loaded. Scroll up to load earlier history, or use Polaris to filter headings and sections by keyword in the Table of Contents or Outline, then jump to a match."
+            "text": "In very long chats the page often only mounts part of the messages, so the browser's find command searches only what is currently loaded. Use Polaris to filter headings and sections by keyword in the Table of Contents or Outline, then jump to a match."
           }
         },
         {
@@ -167,7 +167,7 @@
           "name": "Earlier messages in a very long chat do not appear in the table of contents. What can I do?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "The free plan mainly covers messages already loaded on the page. Pro Long conversation mode keeps more earlier messages on the current page so you can jump to them. It does not enlarge the AI's context window. Retained messages live only in the current page's memory; they are cleared when you refresh or switch chats, and they are not written to disk, synced, or uploaded."
+            "text": "Polaris Free mainly covers messages already loaded on the page. Polaris Pro Long conversation mode keeps more earlier messages on the current page so you can jump to them. It does not enlarge the AI's context window. Retained messages live only in the current page's memory; they are cleared when you refresh or switch chats, and they are not written to disk, synced, or uploaded."
           }
         },
         {
@@ -175,7 +175,7 @@
           "name": "How do I export a ChatGPT conversation as Markdown or HTML?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "In the Outline you can copy a single section or export the loaded content as Markdown or HTML. The free plan allows up to 3 successful exports per day; Pro is unlimited. Export runs locally in your browser and is not uploaded."
+            "text": "In the Polaris Outline you can copy a single section or export the loaded conversation as Markdown or HTML. The free plan allows up to 3 successful exports per day; Pro is unlimited. Export runs locally in your browser and is not uploaded."
           }
         },
         {
@@ -797,8 +797,7 @@
       }
 
       :focus-visible {
-        outline: 3px solid #e879d2;
-        outline-offset: 4px;
+        outline: none;
       }
 
       @media (max-width: 720px) {
@@ -2577,8 +2576,7 @@
       }
 
       :focus-visible {
-        outline: 2px solid var(--focus-color);
-        outline-offset: 3px;
+        outline: none;
       }
 
       @media (max-width: 800px) {
@@ -3578,7 +3576,7 @@
       .how-section button { font-family: inherit; }
       .how-section button, .how-section a { -webkit-tap-highlight-color: transparent; }
       .how-section button:not(:disabled) { cursor: pointer; }
-      .how-section :focus-visible { outline: 2px solid var(--how-accent); outline-offset: 3px; }
+      .how-section :focus-visible { outline: none; }
       .how-section [data-how-enter="pending"] .browser { opacity: 0; }
       .how-section [data-how-enter="entered"] .browser { opacity: 1; transition: opacity 700ms cubic-bezier(.87,0,.13,1); }
       @container (max-width: 639px) { .chat { padding: 20px; } .browser-address { display: none; } }
@@ -4596,42 +4594,168 @@
       }
 
       .faq-list {
-        margin-top: clamp(28px, 4vw, 44px);
-        border-top: 1px solid var(--polaris-border);
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        margin-top: clamp(32px, 4.5vw, 48px);
       }
 
       .faq-item {
-        border-bottom: 1px solid var(--polaris-border);
+        border-radius: 14px;
+        transition: background-color 160ms ease;
+      }
+
+      .faq-item[open] {
+        background: var(--polaris-bg-subtle);
       }
 
       .faq-item summary {
-        padding: 18px 28px 18px 0;
+        position: relative;
+        display: block;
+        list-style: none;
+        padding: 18px 52px 18px 18px;
+        border-radius: 14px;
         color: var(--polaris-text);
         font-size: 16px;
         font-weight: 600;
+        line-height: 1.5;
+        letter-spacing: -0.01em;
         cursor: pointer;
+        transition: background-color 160ms ease, color 160ms ease;
       }
 
-      .faq-item summary::marker {
-        color: var(--polaris-accent);
+      .faq-item summary::-webkit-details-marker {
+        display: none;
+      }
+
+      .faq-item summary::before,
+      .faq-item summary::after {
+        content: "";
+        position: absolute;
+        top: 50%;
+        right: 18px;
+        width: 14px;
+        height: 1.5px;
+        border-radius: 1px;
+        background: var(--polaris-text-tertiary);
+        transform: translateY(-50%);
+        transition: transform 200ms ease, opacity 200ms ease, background-color 160ms ease;
+      }
+
+      .faq-item summary::after {
+        transform: translateY(-50%) rotate(90deg);
+      }
+
+      .faq-item summary:hover {
+        background: var(--polaris-bg-subtle);
+      }
+
+      .faq-item[open] summary:hover {
+        background: transparent;
+      }
+
+      .faq-item summary:hover::before,
+      .faq-item summary:hover::after,
+      .faq-item summary:focus-visible::before,
+      .faq-item summary:focus-visible::after {
+        background: var(--polaris-accent-text);
+      }
+
+      .faq-item[open] summary::before {
+        background: var(--polaris-accent);
+      }
+
+      .faq-item[open] summary::after {
+        background: var(--polaris-accent);
+        transform: translateY(-50%) rotate(0deg);
+        opacity: 0;
       }
 
       .faq-item p {
-        margin: 0 0 20px;
+        margin: 0;
+        padding: 0 52px 24px 18px;
         color: var(--polaris-text-secondary);
         font-size: 15px;
-        line-height: 1.65;
+        line-height: 1.7;
+      }
+
+      .faq-item[open] p {
+        animation: faq-reveal 180ms ease;
+      }
+
+      @keyframes faq-reveal {
+        from { opacity: 0; }
+        to { opacity: 1; }
+      }
+
+      @media (max-width: 560px) {
+        .faq-item summary {
+          padding: 18px 44px 18px 8px;
+          font-size: 15.5px;
+        }
+
+        .faq-item summary::before,
+        .faq-item summary::after {
+          right: 12px;
+        }
+
+        .faq-item p {
+          padding: 0 12px 20px 8px;
+        }
       }
 
       .faq-more {
-        margin: 28px 0 0;
+        display: flex;
+        align-items: center;
+        width: fit-content;
+        gap: 6px;
+        margin: 28px auto 0;
+        padding: 10px 18px;
+        border: 1px solid var(--polaris-border);
+        border-radius: 999px;
+        background: var(--polaris-bg-elevated);
+        color: var(--polaris-text);
         font-size: 15px;
         font-weight: 600;
+        line-height: 1.3;
+        text-decoration: none;
+        transition: border-color 160ms ease, color 160ms ease, background-color 160ms ease;
       }
 
-      .faq-more a {
-        color: var(--polaris-accent);
-        text-underline-offset: 3px;
+      .faq-more [aria-hidden="true"] {
+        transition: transform 160ms ease;
+      }
+
+      .faq-more:hover,
+      .faq-more:focus-visible {
+        border-color: var(--polaris-accent);
+        background: var(--polaris-accent-subtle);
+        color: var(--polaris-accent-text);
+      }
+
+      .faq-more:hover [aria-hidden="true"],
+      .faq-more:focus-visible [aria-hidden="true"] {
+        transform: translateX(2px);
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .faq-item,
+        .faq-item summary,
+        .faq-item summary::before,
+        .faq-item summary::after,
+        .faq-more,
+        .faq-more [aria-hidden="true"] {
+          transition: none;
+        }
+
+        .faq-item[open] p {
+          animation: none;
+        }
+
+        .faq-more:hover [aria-hidden="true"],
+        .faq-more:focus-visible [aria-hidden="true"] {
+          transform: none;
+        }
       }
 
       /* Store card: switch between the three official listings. */
@@ -4970,26 +5094,26 @@
       .updates-section .updates-heading.v2-heading { font-size: clamp(34px, 4.2vw, 56px); line-height: 1.08; text-align: center; }
 
       .updates-section .updates-list {
-        display: block;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
         width: min(820px, 100%);
-        margin: 24px auto 0;
+        margin: clamp(32px, 4.5vw, 48px) auto 0;
         padding: 0;
-        border-top: 1px solid var(--polaris-border);
         list-style: none;
       }
-
-      .updates-list li { border-bottom: 1px solid var(--polaris-border); }
 
       .update-row {
         display: grid;
         grid-template-columns: 76px 64px minmax(0, 1fr);
         grid-template-areas: "version date title" ". . summary";
         column-gap: 16px;
-        row-gap: 2px;
-        padding: 14px 8px;
+        row-gap: 4px;
+        padding: 16px 18px;
+        border-radius: 14px;
         color: var(--polaris-text);
         text-decoration: none;
-        transition: background-color 150ms ease;
+        transition: background-color 160ms ease;
       }
 
       .update-row:hover,
@@ -5002,23 +5126,53 @@
 
       .updates-all {
         display: flex;
+        align-items: center;
         width: fit-content;
         gap: 6px;
-        margin: 20px auto 0;
+        margin: 28px auto 0;
         padding: 10px 18px;
         border: 1px solid var(--polaris-border);
         border-radius: 999px;
+        background: var(--polaris-bg-elevated);
         color: var(--polaris-text);
         font-size: 15px;
         font-weight: 600;
+        line-height: 1.3;
         text-decoration: none;
+        transition: border-color 160ms ease, color 160ms ease, background-color 160ms ease;
+      }
+
+      .updates-all [aria-hidden="true"] {
+        transition: transform 160ms ease;
       }
 
       .updates-all:hover,
-      .updates-all:focus-visible { border-color: var(--polaris-accent); color: var(--polaris-accent-text); }
+      .updates-all:focus-visible {
+        border-color: var(--polaris-accent);
+        background: var(--polaris-accent-subtle);
+        color: var(--polaris-accent-text);
+      }
+
+      .updates-all:hover [aria-hidden="true"],
+      .updates-all:focus-visible [aria-hidden="true"] {
+        transform: translateX(2px);
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .update-row,
+        .updates-all,
+        .updates-all [aria-hidden="true"] {
+          transition: none;
+        }
+
+        .updates-all:hover [aria-hidden="true"],
+        .updates-all:focus-visible [aria-hidden="true"] {
+          transform: none;
+        }
+      }
 
       @media (max-width: 560px) {
-        .update-row { grid-template-columns: auto auto minmax(0, 1fr); grid-template-areas: "version date ." "title title title" "summary summary summary"; column-gap: 10px; }
+        .update-row { grid-template-columns: auto auto minmax(0, 1fr); grid-template-areas: "version date ." "title title title" "summary summary summary"; column-gap: 10px; padding: 14px 10px; }
       }
 
       /* Privacy: centered heading and bordered cards, matching Features */
@@ -5363,7 +5517,7 @@
       }
       .feature-track::-webkit-scrollbar { display: none; }
       .feature-track:focus-visible { outline: none; }
-      .feature-track:focus-visible .feature-slide.is-active { outline: 2px solid var(--polaris-accent); outline-offset: 4px; }
+      .feature-track:focus-visible .feature-slide.is-active { outline: none; }
       .feature-slide {
         display: grid;
         flex: 0 0 var(--slide-w);
@@ -5422,7 +5576,7 @@
       .feature-dot.is-current.is-running .feature-dot-fill { width: 0; animation: feature-progress var(--feature-duration, 8s) linear forwards; }
       .feature-gallery:not([data-playing="true"]) .feature-dot.is-running .feature-dot-fill { animation-play-state: paused; }
       @keyframes feature-progress { to { width: 48px; } }
-      .feature-dot:focus-visible { outline: 2px solid var(--polaris-accent); outline-offset: 2px; border-radius: 999px; }
+      .feature-dot:focus-visible { outline: none; border-radius: 999px; }
 
       @media (max-width: 999px) {
         .feature-slide { grid-template-columns: minmax(0, 1fr); align-content: start; min-height: 0; }
@@ -5498,7 +5652,7 @@
         .how-mobile-copy .how-scene-title { font-size: 24px; line-height: 1.25; }
       }
     </style>
-    <link rel="stylesheet" href="assets/footer.css?v=ec9220aa">
+    <link rel="stylesheet" href="assets/footer.css?v=98751d6a">
   </head>
   <body>
     <a class="skip-link" href="#main-content" data-i18n="nav.skip">Skip to content</a>
@@ -5514,6 +5668,9 @@
           </a>
           <a class="header-link" href="#pricing">
             <span data-i18n="nav.pricing">Pricing</span>
+          </a>
+          <a class="header-link" href="faq/">
+            <span data-i18n="nav.faq">FAQ</span>
           </a>
           <a class="header-link" href="blog/">
             <span data-i18n="nav.blog">Blog</span>
@@ -5946,12 +6103,12 @@
           <div class="faq-list">
             <details class="faq-item"><summary data-i18n="faq.n1.q">The conversation navigator / table of contents on the right of ChatGPT disappeared. What can I do?</summary><p data-i18n="faq.n1.a">On very long chats, the ChatGPT webpage loads messages on demand, so the official right-hand navigator sometimes does not appear or is incomplete. Polaris: AI Chat Navigator is a separate browser extension that builds its own table of contents in the sidebar (questions, headings, and sections). Click an item to jump to the original text. It does not depend on whether the official navigator is showing. It works in Chrome, Edge, and Firefox.</p></details>
             <details class="faq-item" id="platforms"><summary data-i18n="faq.n2.q">Is there an extension that adds a table of contents / TOC to ChatGPT?</summary><p data-i18n="faq.n2.a">Yes. Polaris automatically generates a table of contents beside the conversation on chatgpt.com; click an item to jump to it. The same extension also works on Claude, Gemini, Grok, Doubao, Kimi, Qwen, Yuanbao, Diandian AI, Manus, and DeepSeek — 11 platforms in total. The free plan can use 2 platforms at a time.</p></details>
-            <details class="faq-item"><summary data-i18n="faq.s1.q">Why doesn't Ctrl+F find anything in a long ChatGPT chat?</summary><p data-i18n="faq.s1.a">In very long chats the page often only mounts part of the messages, so the browser's find command searches only what is currently loaded. Scroll up to load earlier history, or use Polaris to filter headings and sections by keyword in the Table of Contents or Outline, then jump to a match.</p></details>
-            <details class="faq-item"><summary data-i18n="faq.l1.q">Earlier messages in a very long chat do not appear in the table of contents. What can I do?</summary><p data-i18n="faq.l1.a">The free plan mainly covers messages already loaded on the page. Pro Long conversation mode keeps more earlier messages on the current page so you can jump to them. It does not enlarge the AI's context window. Retained messages live only in the current page's memory; they are cleared when you refresh or switch chats, and they are not written to disk, synced, or uploaded.</p></details>
-            <details class="faq-item"><summary data-i18n="faq.e1.q">How do I export a ChatGPT conversation as Markdown or HTML?</summary><p data-i18n="faq.e1.a">In the Outline you can copy a single section or export the loaded content as Markdown or HTML. The free plan allows up to 3 successful exports per day; Pro is unlimited. Export runs locally in your browser and is not uploaded.</p></details>
+            <details class="faq-item"><summary data-i18n="faq.s1.q">Why doesn't Ctrl+F find anything in a long ChatGPT chat?</summary><p data-i18n="faq.s1.a">In very long chats the page often only mounts part of the messages, so the browser's find command searches only what is currently loaded. Use Polaris to filter headings and sections by keyword in the Table of Contents or Outline, then jump to a match.</p></details>
+            <details class="faq-item"><summary data-i18n="faq.l1.q">Earlier messages in a very long chat do not appear in the table of contents. What can I do?</summary><p data-i18n="faq.l1.a">Polaris Free mainly covers messages already loaded on the page. Polaris Pro Long conversation mode keeps more earlier messages on the current page so you can jump to them. It does not enlarge the AI's context window. Retained messages live only in the current page's memory; they are cleared when you refresh or switch chats, and they are not written to disk, synced, or uploaded.</p></details>
+            <details class="faq-item"><summary data-i18n="faq.e1.q">How do I export a ChatGPT conversation as Markdown or HTML?</summary><p data-i18n="faq.e1.a">In the Polaris Outline you can copy a single section or export the loaded conversation as Markdown or HTML. The free plan allows up to 3 successful exports per day; Pro is unlimited. Export runs locally in your browser and is not uploaded.</p></details>
             <details class="faq-item"><summary data-i18n="faq.upload.q">Does Polaris upload my chat content?</summary><p data-i18n="faq.upload.a">No. Polaris reads the answers on the page you have open and builds its navigation locally in your browser. Conversation content is not sent to the developer or to third-party servers. Messages kept by Long conversation mode live only in the current page's memory and are cleared when you refresh or switch chats; they are not written to disk, synced or uploaded. Pro license checks use a random installation identifier, not your chats. See the privacy policy for full details.</p></details>
           </div>
-          <p class="faq-more"><a href="faq/" data-i18n="faq.more">See all FAQs</a></p>
+          <a class="faq-more" href="faq/"><span data-i18n="faq.more">See all FAQs</span> <span aria-hidden="true">→</span></a>
         </section>
 
         <section class="updates-section" id="updates" aria-labelledby="updates-title">
@@ -6173,6 +6330,7 @@
           "closing.chrome": "Add to Chrome",
           "closing.edge": "Get it for Edge",
           "closing.firefox": "Get it for Firefox",
+          "nav.faq": "FAQ",
           "nav.blog": "Blog",
           "nav.contact": "Contact",
           "footer.releaseNotes": "Release notes",
@@ -6215,11 +6373,11 @@
           "faq.n2.q": "Is there an extension that adds a table of contents / TOC to ChatGPT?",
           "faq.n2.a": "Yes. Polaris automatically generates a table of contents beside the conversation on chatgpt.com; click an item to jump to it. The same extension also works on Claude, Gemini, Grok, Doubao, Kimi, Qwen, Yuanbao, Diandian AI, Manus, and DeepSeek — 11 platforms in total. The free plan can use 2 platforms at a time.",
           "faq.s1.q": "Why doesn't Ctrl+F find anything in a long ChatGPT chat?",
-          "faq.s1.a": "In very long chats the page often only mounts part of the messages, so the browser's find command searches only what is currently loaded. Scroll up to load earlier history, or use Polaris to filter headings and sections by keyword in the Table of Contents or Outline, then jump to a match.",
+          "faq.s1.a": "In very long chats the page often only mounts part of the messages, so the browser's find command searches only what is currently loaded. Use Polaris to filter headings and sections by keyword in the Table of Contents or Outline, then jump to a match.",
           "faq.l1.q": "Earlier messages in a very long chat do not appear in the table of contents. What can I do?",
-          "faq.l1.a": "The free plan mainly covers messages already loaded on the page. Pro Long conversation mode keeps more earlier messages on the current page so you can jump to them. It does not enlarge the AI's context window. Retained messages live only in the current page's memory; they are cleared when you refresh or switch chats, and they are not written to disk, synced, or uploaded.",
+          "faq.l1.a": "Polaris Free mainly covers messages already loaded on the page. Polaris Pro Long conversation mode keeps more earlier messages on the current page so you can jump to them. It does not enlarge the AI's context window. Retained messages live only in the current page's memory; they are cleared when you refresh or switch chats, and they are not written to disk, synced, or uploaded.",
           "faq.e1.q": "How do I export a ChatGPT conversation as Markdown or HTML?",
-          "faq.e1.a": "In the Outline you can copy a single section or export the loaded content as Markdown or HTML. The free plan allows up to 3 successful exports per day; Pro is unlimited. Export runs locally in your browser and is not uploaded.",
+          "faq.e1.a": "In the Polaris Outline you can copy a single section or export the loaded conversation as Markdown or HTML. The free plan allows up to 3 successful exports per day; Pro is unlimited. Export runs locally in your browser and is not uploaded.",
           "faq.what.q": "What is Polaris?",
           "faq.what.a": "Polaris is a Chrome extension with a free plan that automatically generates a table of contents showing questions, headings, and sections in the sidebar. Click an item to jump directly to the corresponding content. The Outline lets you read one long answer section by section.",
           "faq.who.q": "Who is Polaris for?",
@@ -6472,6 +6630,7 @@
           "closing.chrome": "添加到 Chrome",
           "closing.edge": "获取 Edge 版",
           "closing.firefox": "获取 Firefox 版",
+          "nav.faq": "常见问题",
           "nav.blog": "博客",
           "nav.contact": "联系我们",
           "footer.releaseNotes": "版本说明",
@@ -6514,11 +6673,11 @@
           "faq.n2.q": "有没有给 ChatGPT 加目录 / TOC 的插件？",
           "faq.n2.a": "有。Polaris 会在 chatgpt.com 对话旁自动生成目录，点击即可跳转；同一扩展也支持 Claude、Gemini、Grok、豆包、Kimi、通义千问、元宝、点点 AI、Manus 和 DeepSeek，共 11 个平台。免费版可同时用 2 个平台。",
           "faq.s1.q": "为什么在长 ChatGPT 对话里 Ctrl+F 搜不到？",
-          "faq.s1.a": "超长对话里页面往往只挂载一部分消息；浏览器查找只搜当前已加载内容。可先往上滑加载历史，或用 Polaris 在目录/大纲里按关键词筛选标题和小节再跳转。",
+          "faq.s1.a": "超长对话里页面往往只挂载一部分消息；浏览器查找只搜当前已加载内容。用 Polaris 在目录/大纲里按关键词筛选标题和小节再跳转。",
           "faq.l1.q": "超长对话里更早的消息进不了目录怎么办？",
-          "faq.l1.a": "免费版主要覆盖已加载消息；Pro 长对话模式在当前页保留更多早先消息便于跳转，不扩大 AI 上下文；仅当前页内存，刷新/切换即清除，不写磁盘、不同步、不上传。",
+          "faq.l1.a": "Polaris 免费版主要覆盖页面已加载的消息；开启 Polaris Pro 长对话模式后，可在当前页保留更多早先消息便于目录跳转（不扩大 AI 上下文）。保留的消息仅存于当前页内存，刷新或切换会话即清除，不写磁盘、不同步、不上传。",
           "faq.e1.q": "怎么把 ChatGPT 对话导出成 Markdown 或 HTML？",
-          "faq.e1.a": "大纲里可复制单节或导出已加载内容为 Markdown 或 HTML；免费每天最多 3 次成功导出，Pro 不限；本地完成不上传。",
+          "faq.e1.a": "在 Polaris 的大纲中可复制单节，或将已加载的对话内容导出为 Markdown 或 HTML。Polaris 免费版每天最多成功导出 3 次，Pro 不限次数；导出全程在浏览器本地完成，不会上传。",
           "faq.what.q": "什么是 Polaris？",
           "faq.what.a": "Polaris 是一款提供免费版的 Chrome 扩展：它会在侧边栏自动生成目录，列出提问、标题和小节，点击一项即可跳到对应内容。在大纲里可以逐节阅读一条长回答。",
           "faq.who.q": "Polaris 适合谁？",

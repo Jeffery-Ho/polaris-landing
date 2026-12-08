@@ -19,6 +19,7 @@ export function siteHeader(p = "") {
     <nav id="primary-navigation" class="header-links" data-menu-panel aria-label="Polaris links">
       <a class="header-link" href="${home(p)}#features">${t("Features", "功能")}</a>
       <a class="header-link" href="${home(p)}#pricing">${t("Pricing", "价格")}</a>
+      <a class="header-link" href="${p}faq/">${t("FAQ", "常见问题")}</a>
       <a class="header-link" href="${p}blog/">${t("Blog", "博客")}</a>
       <a class="header-link" href="${p}contact/">${t("Contact", "联系我们")}</a>
       <a class="header-link header-link--drawer" href="${home(p)}#install">${t("Install free", "免费安装")}</a>

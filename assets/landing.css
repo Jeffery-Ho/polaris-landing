@@ -13,7 +13,7 @@ body { margin: 0; background: var(--polaris-bg); color: var(--polaris-text); }
 .lp-button img { width: 18px; height: 18px; }
 .lp-button--primary { border-color: var(--polaris-accent); background: var(--polaris-accent); color: #fff; }
 .lp-button:hover { border-color: var(--polaris-text); }
-.lp-button:focus-visible, .lp a:focus-visible { outline: 3px solid var(--polaris-accent); outline-offset: 2px; }
+.lp-button:focus-visible, .lp a:focus-visible { outline: none; }
 
 .lp section { margin-top: 64px; }
 .lp h2 { margin: 0 0 16px; font-family: var(--polaris-font-serif); font-size: clamp(26px, 4vw, 34px); font-weight: 400; letter-spacing: -.02em; line-height: 1.2; }

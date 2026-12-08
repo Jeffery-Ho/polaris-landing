@@ -140,7 +140,7 @@ const html = `<!doctype html>
   <link rel="alternate" hreflang="zh-CN" href="https://polaris-ai.work/release-notes/?lang=zh-CN">
   <link rel="alternate" hreflang="x-default" href="https://polaris-ai.work/release-notes/">
   <link rel="icon" type="image/png" sizes="32x32" href="../icons/polaris-icon-32.png?v=73794ca8">
-  <link rel="stylesheet" href="../assets/theme.css?v=15e667bb">
+  <link rel="stylesheet" href="../assets/theme.css?v=ba69e01a">
   <link rel="stylesheet" href="../assets/legal.css?v=71f42098">
   <link rel="stylesheet" href="../assets/release-notes.css">
   <title>Release notes · Polaris</title>

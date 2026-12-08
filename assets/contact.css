@@ -35,7 +35,7 @@ body { margin: 0; background: var(--polaris-bg); color: var(--polaris-text); }
 }
 /* Hover takes the Marker highlight from the side panel. */
 .contact-row:hover, .contact-row:focus-visible { border-color: var(--polaris-border-strong); background: var(--polaris-bg-muted); }
-.contact-row:focus-visible { outline: 3px solid var(--polaris-accent); outline-offset: 2px; }
+.contact-row:focus-visible { outline: none; }
 
 .contact-icon { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 10px; background: var(--polaris-bg-subtle); color: var(--polaris-text); }
 .contact-icon svg { width: 20px; height: 20px; }

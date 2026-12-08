@@ -87,8 +87,8 @@
 }
 .footer-nav a:hover,
 .footer-nav .analytics-settings-button:hover { color: var(--footer-ink); text-decoration: underline; }
-.site-footer :focus-visible { outline: 2px solid var(--polaris-accent); outline-offset: 5px; }
-.site-footer ::selection { background: var(--polaris-accent); color: var(--polaris-accent-foreground); }
+.site-footer :focus-visible { outline: none; }
+.site-footer ::selection { background: var(--polaris-selection); color: var(--polaris-text); }
 
 .footer-bottom {
   display: flex;
