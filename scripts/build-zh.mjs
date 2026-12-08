@@ -70,7 +70,7 @@ function setMeta(html, selector, value) {
 // /zh/index.html sits one level down, so every site-relative URL becomes root-absolute.
 function absolutizeUrls(html) {
   return html
-    .replace(/(["'`(])(?:\.\/)?((?:icons|assets|fonts|vendor|blog|contact|release-notes|support|entry|checkout-return|chatgpt-table-of-contents|claude-conversation-navigator)\/|(?:privacy|terms|safety|refund)\.html|support-config\.js)/g, "$1/$2")
+    .replace(/(["'`(])(?:\.\/)?((?:icons|assets|fonts|vendor|blog|contact|faq|release-notes|support|entry|checkout-return|chatgpt-table-of-contents|claude-conversation-navigator)\/|(?:privacy|terms|safety|refund)\.html|support-config\.js)/g, "$1/$2")
     .replace(/href="\.\/"/g, 'href="/"');
 }
 

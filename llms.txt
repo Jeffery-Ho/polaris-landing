@@ -42,6 +42,7 @@ Polaris also works on the other supported AI chat sites listed below, and is ava
 
 ## Docs
 
+- [FAQ](https://polaris-ai.work/faq/): Full questions and answers for navigating, searching, outlining and exporting long chats.
 - [Release notes](https://polaris-ai.work/release-notes/): Every version, grouped by month.
 - [Privacy policy](https://polaris-ai.work/privacy.html): Data handling for the extension and website.
 - [Terms of use](https://polaris-ai.work/terms.html): License and usage terms.
