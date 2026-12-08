@@ -3,6 +3,7 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { breadcrumbListNode, breadcrumbRef } from "./breadcrumb-jsonld.mjs";
 import { applyChrome } from "./site-chrome.mjs";
 import { faqItems, faqPageEntities, faqPageMeta, faqSections } from "./faq-data.mjs";
 
@@ -47,15 +48,13 @@ const jsonLd = {
       name: faqPageMeta.en.title,
       description: faqPageMeta.en.description,
       inLanguage: ["en", "zh-CN"],
-      isPartOf: { "@id": `${ORIGIN}/#website` }
+      isPartOf: { "@id": `${ORIGIN}/#website` },
+      breadcrumb: breadcrumbRef(URL)
     },
-    {
-      "@type": "BreadcrumbList",
-      itemListElement: [
-        { "@type": "ListItem", position: 1, name: "Polaris", item: `${ORIGIN}/` },
-        { "@type": "ListItem", position: 2, name: "FAQ", item: URL }
-      ]
-    },
+    breadcrumbListNode(URL, [
+      { name: "Polaris", item: `${ORIGIN}/` },
+      { name: "FAQ", item: URL }
+    ]),
     {
       "@type": "FAQPage",
       "@id": `${URL}#faq`,
