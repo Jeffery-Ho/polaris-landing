@@ -1,7 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { glob } from "node:fs/promises";
-import { readFile } from "node:fs/promises";
+import { readdir, readFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import { buildZh } from "../scripts/build-zh.mjs";
 import { buildSitemap, canReadGitLastmod, hreflangHtml, SITEMAP_PAGES } from "../scripts/sitemap.mjs";
@@ -258,8 +257,11 @@ const breadcrumbPages = {
 test("every BreadcrumbList is named and linked from WebPage so path rich results are not unnamed", async () => {
   const root = fileURLToPath(new URL("..", import.meta.url));
   const found = [];
-  for await (const path of glob("**/*.html", { cwd: root })) {
-    if (path.startsWith("vendor/") || path.startsWith("node_modules/")) continue;
+  // readdir({ recursive: true }) works on the ECS runner's Node 20; fs.glob does not.
+  const htmlPaths = (await readdir(root, { recursive: true })).filter((path) => (
+    path.endsWith(".html") && !path.startsWith("vendor/") && !path.startsWith("node_modules/")
+  ));
+  for (const path of htmlPaths) {
     const html = await read(path);
     const match = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
     if (!match) continue;
