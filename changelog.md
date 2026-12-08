@@ -2,6 +2,11 @@
 
 ## 2026-12-08
 
+- SEO / CTR：按现有关键词（ChatGPT table of contents / TOC、Claude navigator、首页）重写标题与 meta，不改目标词。首页英/中：`Polaris: AI Chat Navigator — ChatGPT Table of Contents` / `— ChatGPT 长对话目录`，描述改成可点击目录、一键跳转、本地处理、免费三浏览器；`/chatgpt-table-of-contents/` 去掉标题里的 Export 堆砌；`/claude-conversation-navigator/` 改为 Long Chats 利益点；`/faq/` 标题与描述去掉「in-chat search」，Search 分组改为 Heading search / 标题筛选。og / twitter / `data-title` / `data-description` 同步；语言切换会改 description。
+- 内链：首页正文新增 ChatGPT / Claude 用例入口，How it works 链到 TOC 页；页脚英文锚点改为 `ChatGPT table of contents` / `Claude conversation navigator`；专题页、FAQ、联系页、博客、版本说明互相链到 TOC、Claude、FAQ、首页。权威导向这两个落地页。
+- 内容：TOC 页补上官方右侧导航在超长对话里会消失/不完整、Polaris 不依赖它、本地处理；Claude 页补上 claude.ai 没有当前对话目录、侧边栏导航与大纲、本地处理。不新增全文搜索承诺，无视频。
+- Schema：调查确认 FAQPage 已在 HTML 里，但未从 WebPage.mainEntity 挂上（与此前 Breadcrumb 无名项同一类问题）。现为首页补 WebPage，FAQPage 增加 `@id` / `url` / `inLanguage`，`WebPage.mainEntity` 指向 `#faq`。覆盖 `/`、`/zh/`、`/faq/`、两个专题页。Q&A 仍与可见文案一致。站点无 VideoObject。
+- 验证：`node --test test/*.test.js`。
 - FAQ 文案与 AEO：优化 `/faq/` 与首页中英文 FAQ 文案，为各问答补齐明确的 `Polaris` / `Polaris Pro` 主语便于 AI 搜索摘取；按最新口径精简 `n3`、`s1`、`s2` 回答。
 - UI / 导航：优化首页 FAQ、`/faq/` 独立页列表折叠设计与首页版本说明列表（均移除分割线，改用舒展留白与圆角结构区分条目，`/faq/` 条目与分组标题左边缘对齐；FAQ 移除原生三角 marker，右侧采用极简 `+` / `−` 细线条切换图标、左侧多行整齐对齐、悬停高亮与展开态统一为 `var(--polaris-bg-subtle)`）；移除全站 `:focus-visible` 选中边框并将 `::selection` 文本选中色改为明暗自适应中性色并刷新 CSS 缓存版本号；首页 FAQ 底部「See all FAQs / 查看全部常见问题」改为居中圆角描边 Pill 按钮，与下方版本说明按钮样式统一；全站顶部导航新增 `FAQ / 常见问题` 入口，指向 `/faq/`，并同步中英文首页与所有子页面。
 - SEO：`BreadcrumbList` 补上 `@id`（canonical `#breadcrumb`）和 `name`（末项现有名称），`WebPage.breadcrumb` 指向该节点。覆盖 `/chatgpt-table-of-contents/`、`/claude-conversation-navigator/`、`/faq/`（FAQ 由 `scripts/sync-faq.mjs` 生成）。ListItem 名称与 URL 未改。站点无视频。

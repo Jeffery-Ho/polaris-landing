@@ -112,6 +112,12 @@ body { margin: 0; background: var(--polaris-bg); color: var(--polaris-text); }
 }
 
 .faq-page a { color: inherit; text-underline-offset: 3px; }
+.faq-related {
+  margin: 48px 0 0;
+  color: var(--polaris-text-secondary);
+  font-size: 16px;
+  line-height: 1.6;
+}
 
 @media (prefers-reduced-motion: reduce) {
   .faq-page details,

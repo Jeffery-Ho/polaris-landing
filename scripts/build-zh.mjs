@@ -109,11 +109,24 @@ export function buildZh(html) {
     data["@graph"] = data["@graph"].filter((entry) => entry["@type"] !== "HowTo").map((entry) => {
       if (entry["@type"] === "WebSite") return { ...entry, inLanguage: ["en", "zh-CN"] };
       if (entry["@type"] === "SoftwareApplication") return { ...entry, description: text(zh["faq.what.a"]).split("。")[0] + "。", inLanguage: "zh-CN" };
+      if (entry["@type"] === "WebPage") {
+        return {
+          ...entry,
+          "@id": `${ZH_URL}#page`,
+          url: ZH_URL,
+          name: zh["meta.title"],
+          description: zh["meta.description"],
+          inLanguage: "zh-CN",
+          mainEntity: { "@id": `${ZH_URL}#faq` }
+        };
+      }
       if (entry["@type"] === "FAQPage") {
         return {
           "@type": "FAQPage",
           "@id": `${ZH_URL}#faq`,
+          url: ZH_URL,
           inLanguage: "zh-CN",
+          name: zh["meta.title"],
           mainEntity: faqs.map(([, question, answer]) => ({ "@type": "Question", name: text(question), acceptedAnswer: { "@type": "Answer", text: text(answer) } }))
         };
       }
