@@ -2,6 +2,8 @@
 
 ## 2026-12-08
 
+- 转化：首页（`/` 与 `/zh/`）首屏主按钮改为直达 Chrome 网上应用店，文案仍用现有「Install free / 免费安装」；`#install` 把商店卡放在第一位，ZIP 本地安装收入 `<details>`（摘要复用「Local installation / 本地安装（ZIP）」），版本差异说明移入折叠区。Firefox / Edge 商店切换保留在商店卡上。页脚与收尾处的「本地安装」链到 `#install-zip`。未改定价、功能、结构化数据含义，无视频。
+- 验证：`node --test test/*.test.js`（Node 20）。
 - SEO / CTR：按现有关键词（ChatGPT table of contents / TOC、Claude navigator、首页）重写标题与 meta，不改目标词。首页英/中：`Polaris: AI Chat Navigator — ChatGPT Table of Contents` / `— ChatGPT 长对话目录`，描述改成可点击目录、一键跳转、本地处理、免费三浏览器；`/chatgpt-table-of-contents/` 去掉标题里的 Export 堆砌；`/claude-conversation-navigator/` 改为 Long Chats 利益点；`/faq/` 标题与描述去掉「in-chat search」，Search 分组改为 Heading search / 标题筛选。og / twitter / `data-title` / `data-description` 同步；语言切换会改 description。
 - 内链：首页正文新增 ChatGPT / Claude 用例入口，How it works 链到 TOC 页；页脚英文锚点改为 `ChatGPT table of contents` / `Claude conversation navigator`；专题页、FAQ、联系页、博客、版本说明互相链到 TOC、Claude、FAQ、首页。权威导向这两个落地页。
 - 内容：TOC 页补上官方右侧导航在超长对话里会消失/不完整、Polaris 不依赖它、本地处理；Claude 页补上 claude.ai 没有当前对话目录、侧边栏导航与大纲、本地处理。不新增全文搜索承诺，无视频。
