@@ -1,8 +1,11 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { glob } from "node:fs/promises";
 import { readFile } from "node:fs/promises";
+import { fileURLToPath } from "node:url";
 import { buildZh } from "../scripts/build-zh.mjs";
 import { buildSitemap, canReadGitLastmod, hreflangHtml, SITEMAP_PAGES } from "../scripts/sitemap.mjs";
+import { breadcrumbListNode, breadcrumbRef } from "../scripts/breadcrumb-jsonld.mjs";
 import { allFaqIds, faqItems, faqPageEntities, homeFaqIds } from "../scripts/faq-data.mjs";
 
 const read = (path) => readFile(new URL(`../${path}`, import.meta.url), "utf8");
@@ -226,4 +229,62 @@ test("topic, legal, blog and contact pages expose hreflang for their language va
     assert.ok(page.includes(hreflangHtml(canonical, "zh-only")), path);
     assert.doesNotMatch(page, /\?lang=en"/);
   }
+});
+
+const breadcrumbPages = {
+  "chatgpt-table-of-contents/index.html": {
+    canonical: "https://polaris-ai.work/chatgpt-table-of-contents/",
+    crumbs: [
+      { name: "Polaris", item: "https://polaris-ai.work/" },
+      { name: "ChatGPT Table of Contents", item: "https://polaris-ai.work/chatgpt-table-of-contents/" }
+    ]
+  },
+  "claude-conversation-navigator/index.html": {
+    canonical: "https://polaris-ai.work/claude-conversation-navigator/",
+    crumbs: [
+      { name: "Polaris", item: "https://polaris-ai.work/" },
+      { name: "Claude Conversation Navigator", item: "https://polaris-ai.work/claude-conversation-navigator/" }
+    ]
+  },
+  "faq/index.html": {
+    canonical: "https://polaris-ai.work/faq/",
+    crumbs: [
+      { name: "Polaris", item: "https://polaris-ai.work/" },
+      { name: "FAQ", item: "https://polaris-ai.work/faq/" }
+    ]
+  }
+};
+
+test("every BreadcrumbList is named and linked from WebPage so path rich results are not unnamed", async () => {
+  const root = fileURLToPath(new URL("..", import.meta.url));
+  const found = [];
+  for await (const path of glob("**/*.html", { cwd: root })) {
+    if (path.startsWith("vendor/") || path.startsWith("node_modules/")) continue;
+    const html = await read(path);
+    const match = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
+    if (!match) continue;
+    const data = JSON.parse(match[1]);
+    const graph = data["@graph"] || [data];
+    const lists = graph.filter((node) => node["@type"] === "BreadcrumbList");
+    if (!lists.length) continue;
+    found.push(path);
+
+    const spec = breadcrumbPages[path];
+    assert.ok(spec, `${path} has BreadcrumbList; add it to breadcrumbPages or drop the trail`);
+    assert.equal(lists.length, 1, `${path} should declare one BreadcrumbList`);
+    assert.deepEqual(lists[0], breadcrumbListNode(spec.canonical, spec.crumbs), path);
+    const page = graph.find((node) => [].concat(node["@type"]).includes("WebPage"));
+    assert.ok(page, `${path} WebPage`);
+    assert.deepEqual(page.breadcrumb, breadcrumbRef(spec.canonical), `${path} WebPage.breadcrumb`);
+  }
+  assert.deepEqual(found.sort(), Object.keys(breadcrumbPages).sort());
+});
+
+test("breadcrumb helper names the last crumb and returns a WebPage ref", () => {
+  const url = "https://polaris-ai.work/chatgpt-table-of-contents/";
+  const node = breadcrumbListNode(url, breadcrumbPages["chatgpt-table-of-contents/index.html"].crumbs);
+  assert.equal(node["@id"], "https://polaris-ai.work/chatgpt-table-of-contents/#breadcrumb");
+  assert.equal(node.name, "ChatGPT Table of Contents");
+  assert.deepEqual(breadcrumbRef(url), { "@id": node["@id"] });
+  assert.throws(() => breadcrumbListNode(url, [{ name: "Polaris", item: "https://polaris-ai.work/" }]));
 });
