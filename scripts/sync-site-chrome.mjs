@@ -9,23 +9,26 @@ import { fileURLToPath } from "node:url";
 import { applyChrome } from "./site-chrome.mjs";
 
 const site = resolve(dirname(fileURLToPath(import.meta.url)), "..");
-const pages = {
-  "privacy.html": "",
-  "terms.html": "",
-  "refund.html": "",
-  "safety.html": "",
-  "support/index.html": "../",
-  "checkout-return/index.html": "../",
-  "contact/index.html": "../",
-  "faq/index.html": "../",
-  "blog/index.html": "../",
-  "chatgpt-table-of-contents/index.html": "../",
-  "claude-conversation-navigator/index.html": "../",
-  "blog/why-i-built-polaris/index.html": "../../"
-};
+const pages = [
+  ["privacy.html", "", "en"],
+  ["terms.html", "", "en"],
+  ["refund.html", "", "en"],
+  ["safety.html", "", "en"],
+  ["support/index.html", "../", "en"],
+  ["checkout-return/index.html", "../", "en"],
+  ["contact/index.html", "../", "en"],
+  ["faq/index.html", "../", "en"],
+  ["zh/faq/index.html", "../../", "zh-CN"],
+  ["blog/index.html", "../", "en"],
+  ["chatgpt-table-of-contents/index.html", "../", "en"],
+  ["zh/chatgpt-table-of-contents/index.html", "../../", "zh-CN"],
+  ["claude-conversation-navigator/index.html", "../", "en"],
+  ["zh/claude-conversation-navigator/index.html", "../../", "zh-CN"],
+  ["blog/why-i-built-polaris/index.html", "../../", "en"]
+];
 
-for (const [page, prefix] of Object.entries(pages)) {
+for (const [page, prefix, locale] of pages) {
   const path = join(site, page);
-  writeFileSync(path, applyChrome(readFileSync(path, "utf8"), prefix));
+  writeFileSync(path, applyChrome(readFileSync(path, "utf8"), prefix, locale));
   console.log(`site chrome → ${page}`);
 }

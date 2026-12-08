@@ -67,10 +67,12 @@ function setMeta(html, selector, value) {
   return html.replace(pattern, `$1${attr(value)}$2`);
 }
 
-// /zh/index.html sits one level down, so every site-relative URL becomes root-absolute.
+// /zh/index.html sits one level down, so every site-relative URL becomes root-absolute,
+// and the three inner pages with dedicated Chinese URLs point to their /zh/ counterparts.
 function absolutizeUrls(html) {
   return html
-    .replace(/(["'`(])(?:\.\/)?((?:icons|assets|fonts|vendor|blog|contact|faq|release-notes|support|entry|checkout-return|chatgpt-table-of-contents|claude-conversation-navigator)\/|(?:privacy|terms|safety|refund)\.html|support-config\.js)/g, "$1/$2")
+    .replace(/href="(?:\.\/)?(faq|chatgpt-table-of-contents|claude-conversation-navigator)\/"/g, 'href="/zh/$1/"')
+    .replace(/(["'`(])(?:\.\/)?((?:icons|assets|fonts|vendor|blog|contact|release-notes|support|entry|checkout-return)\/|(?:privacy|terms|safety|refund)\.html|support-config\.js)/g, "$1/$2")
     .replace(/href="\.\/"/g, 'href="/"');
 }
 

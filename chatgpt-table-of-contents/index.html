@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-page-locale="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -7,11 +7,13 @@
   <meta name="description" content="Add a ChatGPT table of contents in the sidebar. Click a heading to jump, filter headings in the current chat, or export a section as Markdown or HTML. Local, free to start.">
   <link rel="canonical" href="https://polaris-ai.work/chatgpt-table-of-contents/">
   <link rel="alternate" hreflang="en" href="https://polaris-ai.work/chatgpt-table-of-contents/">
-  <link rel="alternate" hreflang="zh-CN" href="https://polaris-ai.work/chatgpt-table-of-contents/?lang=zh-CN">
+  <link rel="alternate" hreflang="zh-CN" href="https://polaris-ai.work/zh/chatgpt-table-of-contents/">
   <link rel="alternate" hreflang="x-default" href="https://polaris-ai.work/chatgpt-table-of-contents/">
   <link rel="icon" type="image/png" sizes="32x32" href="../icons/polaris-icon-32.png?v=73794ca8">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Polaris: AI Chat Navigator">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="zh_CN">
   <meta property="og:title" content="ChatGPT Table of Contents for Long Chats · Polaris">
   <meta property="og:description" content="Add a ChatGPT table of contents in the sidebar. Click a heading to jump, filter headings in the current chat, or export a section as Markdown or HTML. Local, free to start.">
   <meta property="og:url" content="https://polaris-ai.work/chatgpt-table-of-contents/">
@@ -58,8 +60,8 @@
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "The conversation navigator / table of contents on the right of ChatGPT disappeared. What can I do?",
-          "acceptedAnswer": { "@type": "Answer", "text": "On very long chats, the ChatGPT webpage loads messages on demand, so the official right-hand navigator sometimes does not appear or is incomplete. Polaris: AI Chat Navigator is a separate browser extension that builds its own table of contents in the sidebar (questions, headings, and sections). Click an item to jump to the original text. It does not depend on whether the official navigator is showing. It works in Chrome, Edge, and Firefox." }
+          "name": "ChatGPT conversation navigator disappeared or missing on the right — what can I do?",
+          "acceptedAnswer": { "@type": "Answer", "text": "On long or older chats, ChatGPT loads messages on demand and rolls out UI changes, so the built-in right-side conversation navigator / table of contents often disappears, goes missing, or shows only recent turns — clearing cache or reloading rarely brings it back. Polaris: AI Chat Navigator is a separate browser extension that builds its own sidebar table of contents (questions, headings, and sections) without relying on ChatGPT's built-in navigator. Click any item to jump directly to the original text; with Polaris Pro Long conversation mode, earlier messages are also kept available in page memory. Works in Chrome, Edge, and Firefox." }
         },
         {
           "@type": "Question",
@@ -132,7 +134,7 @@
 </header>
 <!-- site-header:end -->
 <main class="lp-main" id="main-content">
-  <article class="lp" lang="en" data-legal-locale="en" data-title="ChatGPT Table of Contents for Long Chats · Polaris" data-description="Add a ChatGPT table of contents in the sidebar. Click a heading to jump, filter headings in the current chat, or export a section as Markdown or HTML. Local, free to start.">
+  <article class="lp" lang="en">
     <header>
       <p class="lp-kicker">For ChatGPT</p>
       <h1>A table of contents for long ChatGPT conversations</h1>
@@ -152,6 +154,12 @@
       <h2 id="problem-en">Why long ChatGPT answers are hard to navigate</h2>
       <p>A research or planning chat in ChatGPT quickly grows to thousands of words, split across many headings and several replies. Checking one figure means scrolling up and up, and Ctrl+F jumps between matches that are not the one you want. ChatGPT has no outline of its own answers. On very long chats, ChatGPT’s own right-hand navigator can also disappear or stay incomplete because the page loads messages on demand.</p>
       <p>Polaris reads the headings, lists and tables in each answer and turns them into a sidebar table of contents you can click, independently of whether the official navigator is showing. Conversation content is processed locally in your browser.</p>
+    </section>
+
+    <section aria-labelledby="missing-nav-en">
+      <h2 id="missing-nav-en">ChatGPT conversation navigator disappeared or missing?</h2>
+      <p>Many users notice that ChatGPT’s built-in right-side conversation navigator disappears on long or older threads — sometimes showing only on brand-new chats while vanishing from longer histories. Because chatgpt.com renders long threads progressively from the bottom up, refreshing, clearing cache, or logging back in usually does not bring the native navigator back.</p>
+      <p>Polaris does not rely on ChatGPT’s built-in navigator. It generates an independent sidebar Table of Contents directly from your prompts and answer headings, so one-click navigation stays available even when the official navigator is missing. When earlier turns are unloaded by the page, Polaris Pro’s Long conversation mode keeps more earlier messages in current-page memory so you can still jump to them.</p>
     </section>
 
     <section aria-labelledby="how-en">
@@ -206,7 +214,7 @@
 
     <section class="lp-faq" aria-labelledby="faq-en">
       <h2 id="faq-en">Questions</h2>
-      <details><summary>The conversation navigator / table of contents on the right of ChatGPT disappeared. What can I do?</summary><p>On very long chats, the ChatGPT webpage loads messages on demand, so the official right-hand navigator sometimes does not appear or is incomplete. Polaris: AI Chat Navigator is a separate browser extension that builds its own table of contents in the sidebar (questions, headings, and sections). Click an item to jump to the original text. It does not depend on whether the official navigator is showing. It works in Chrome, Edge, and Firefox.</p></details>
+      <details><summary>ChatGPT conversation navigator disappeared or missing on the right — what can I do?</summary><p>On long or older chats, ChatGPT loads messages on demand and rolls out UI changes, so the built-in right-side conversation navigator / table of contents often disappears, goes missing, or shows only recent turns — clearing cache or reloading rarely brings it back. Polaris: AI Chat Navigator is a separate browser extension that builds its own sidebar table of contents (questions, headings, and sections) without relying on ChatGPT's built-in navigator. Click any item to jump directly to the original text; with Polaris Pro Long conversation mode, earlier messages are also kept available in page memory. Works in Chrome, Edge, and Firefox.</p></details>
       <details><summary>Is there an extension that adds a table of contents / TOC to ChatGPT?</summary><p>Yes. Polaris automatically generates a table of contents beside the conversation on chatgpt.com; click an item to jump to it. The same extension also works on Claude, Gemini, Grok, Doubao, Kimi, Qwen, Yuanbao, Diandian AI, Manus, and DeepSeek — 11 platforms in total. The free plan can use 2 platforms at a time.</p></details>
       <details><summary>Does ChatGPT have a built-in table of contents for long answers?</summary><p>No. ChatGPT shows answers as one long page. Polaris: AI Chat Navigator adds a Table of Contents beside the chat that lists every heading, so one click lands on the section you need.</p></details>
       <details><summary>Is Polaris free to use on ChatGPT?</summary><p>Yes. The free version works on two supported platforms at a time, and ChatGPT can be one of them. Its Table of Contents covers the messages already loaded on the page. Pro adds every supported platform and Long conversation mode.</p></details>
@@ -215,91 +223,6 @@
     </section>
 
     <p class="lp-related">Polaris also works on Claude, Gemini, Grok, DeepSeek and more. See the <a href="../claude-conversation-navigator/">Claude conversation navigator</a>, the <a href="../faq/">FAQ</a>, or the <a href="../#platforms">full list of supported sites</a>.</p>
-  </article>
-
-  <article class="lp" lang="zh-CN" data-legal-locale="zh-CN" data-title="ChatGPT 长对话目录，点标题即跳转 · Polaris" data-description="在 chatgpt.com 侧边栏生成 ChatGPT 目录。点标题跳转，按标题筛选当前对话，或把某一节导出为 Markdown / HTML。本地处理，免费开始使用。">
-    <header>
-      <p class="lp-kicker">用于 ChatGPT</p>
-      <h1>给 ChatGPT 长对话加一份目录</h1>
-      <p class="lp-lead">Polaris: AI Chat Navigator 是一款浏览器扩展，在 chatgpt.com 的对话旁列出每条回答的标题。点一下标题就落到那一节，不用来回滚动。免费开始使用，支持 Chrome、Edge 和 Firefox，对话内容在本地处理。</p>
-      <div class="lp-actions">
-        <a class="lp-button lp-button--primary" href="https://chromewebstore.google.com/detail/polaris-ai-chat-navigator/lkdbbnpcfkjdfnopecpbdaeegncdmajb" target="_blank" rel="noopener"><img src="../icons/browsers/chrome.svg" alt="" width="18" height="18">添加至 Chrome</a>
-        <a class="lp-button" href="https://microsoftedge.microsoft.com/addons/detail/fiaclpfiiiphgijkinloimjidelcfhgi" target="_blank" rel="noopener"><img src="../icons/browsers/edge.svg" alt="" width="18" height="18">Edge</a>
-        <a class="lp-button" href="https://addons.mozilla.org/zh-CN/firefox/addon/polaris-ai-chat-navigator/" target="_blank" rel="noopener"><img src="../icons/browsers/firefox.svg" alt="" width="18" height="18">Firefox</a>
-      </div>
-      <figure class="lp-figure">
-        <img src="../assets/landing/polaris-01-toc.jpg" alt="chatgpt.com 上 ChatGPT 回答旁的 Polaris 目录，选中了「Market sizing」一节" width="1280" height="800">
-        <figcaption>目录列出回答中的每个标题，当前所选标题会高亮。界面以示例对话展示。</figcaption>
-      </figure>
-    </header>
-
-    <section aria-labelledby="problem-zh">
-      <h2 id="problem-zh">为什么 ChatGPT 长回答难找</h2>
-      <p>用 ChatGPT 做调研或写方案，一段对话很快就有几千字，分散在多个标题和几轮回复里。想核对一个数字只能一直往上翻，Ctrl+F 又总跳到不是你要的那处。ChatGPT 本身没有回答的大纲。超长对话里，官方右侧导航也常因按需加载消息而不出现或不完整。</p>
-      <p>Polaris 识别每条回答里的标题、列表和表格，在侧边栏生成可点击目录，不依赖官方导航是否显示。对话内容在浏览器本地处理。</p>
-    </section>
-
-    <section aria-labelledby="how-zh">
-      <h2 id="how-zh">在 ChatGPT 上怎么用</h2>
-      <ol class="lp-steps">
-        <li>从 <a href="https://chromewebstore.google.com/detail/polaris-ai-chat-navigator/lkdbbnpcfkjdfnopecpbdaeegncdmajb" target="_blank" rel="noopener">Chrome 应用商店</a>、<a href="https://microsoftedge.microsoft.com/addons/detail/fiaclpfiiiphgijkinloimjidelcfhgi" target="_blank" rel="noopener">Edge 加载项</a>或 <a href="https://addons.mozilla.org/zh-CN/firefox/addon/polaris-ai-chat-navigator/" target="_blank" rel="noopener">Firefox 附加组件</a>安装 Polaris。</li>
-        <li>点击工具栏的拼图图标，把 Polaris 固定到工具栏。</li>
-        <li>打开或刷新 chatgpt.com 上的对话，侧边栏目录会列出提问、标题和小节。</li>
-        <li>点击一项即可跳到对应内容，也可以打开大纲和搜索。</li>
-      </ol>
-    </section>
-
-    <section aria-labelledby="features-zh">
-      <h2 id="features-zh">在 chatgpt.com 上能做什么</h2>
-      <ul class="lp-list">
-        <li><strong>目录。</strong>在侧边栏自动生成目录，列出提问、标题和小节。点击一项即可跳到对应内容。</li>
-        <li><strong>搜索。</strong>输入关键词筛选目录和大纲，直接跳到匹配位置。</li>
-        <li><strong>大纲。</strong>逐节阅读一条长回答，保留表格、任务列表、代码和图片；可复制某一节，或把回答导出为 Markdown 或 HTML。</li>
-        <li><strong>边生成边导航。</strong>回答刚写出第一节，目录就已出现；回答越写越长，列表也不会乱跳。</li>
-      </ul>
-      <figure class="lp-figure">
-        <img src="../assets/landing/polaris-04-search.jpg" alt="在 ChatGPT 回答上用 Polaris 搜索目录" width="1280" height="800" loading="lazy">
-        <figcaption>输入关键词即时筛选标题。界面以示例对话展示。</figcaption>
-      </figure>
-      <figure class="lp-figure">
-        <img src="../assets/landing/polaris-03-outline.jpg" alt="Polaris 大纲按小节展示一条 ChatGPT 长回答" width="1280" height="800" loading="lazy">
-        <figcaption>大纲把一条回答按小节摊开。界面以示例对话展示。</figcaption>
-      </figure>
-    </section>
-
-    <section aria-labelledby="plans-zh">
-      <h2 id="plans-zh">免费版与 Pro</h2>
-      <div class="lp-table-wrap">
-        <table class="lp-table">
-          <thead><tr><th scope="col"></th><th scope="col">免费版</th><th scope="col">Pro</th></tr></thead>
-          <tbody>
-            <tr><th scope="row">平台</th><td>同时 2 个（可以包括 ChatGPT）</td><td>全部 11 个已支持平台</td></tr>
-            <tr><th scope="row">目录</th><td>页面已加载的消息</td><td>另含长对话模式保留的更早消息</td></tr>
-            <tr><th scope="row">目录、大纲、搜索</th><td>包含</td><td>包含</td></tr>
-            <tr><th scope="row">Markdown / HTML 导出</th><td>每天最多成功导出 3 次</td><td>不限次数</td></tr>
-            <tr><th scope="row">价格</th><td>免费，无需支付信息</td><td>Pro 一次买断，中国大陆地区为人民币 42 元，其他地区为 US$7.99。</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <p class="lp-related" style="margin-top:14px">长对话模式会为导航保留更多早先的消息，但不保证每条都在。详见<a href="../zh/#pricing">价格</a>。</p>
-    </section>
-
-    <section aria-labelledby="privacy-zh">
-      <h2 id="privacy-zh">ChatGPT 对话只留在你的浏览器里</h2>
-      <p>Polaris 只读取你当前打开页面上的回答，并在本地生成导航，对话内容不会发送给开发者或任何第三方。长对话模式保留的消息只在当前页面内存中，刷新或切换会话即清除。Polaris 不会索要你的 ChatGPT 密码。详见<a href="../privacy.html">隐私政策</a>。</p>
-    </section>
-
-    <section class="lp-faq" aria-labelledby="faq-zh">
-      <h2 id="faq-zh">常见问题</h2>
-      <details><summary>ChatGPT 右侧的对话导航 / 目录不见了，怎么办？</summary><p>ChatGPT 网页在超长对话里会按需加载消息，官方右侧导航有时不出现或不完整。Polaris: AI Chat Navigator 是独立浏览器扩展，会在侧边栏自己生成目录（提问、标题、小节），点一下跳到原文；不依赖官方导航是否显示。支持 Chrome、Edge、Firefox。</p></details>
-      <details><summary>有没有给 ChatGPT 加目录 / TOC 的插件？</summary><p>有。Polaris 会在 chatgpt.com 对话旁自动生成目录，点击即可跳转；同一扩展也支持 Claude、Gemini、Grok、豆包、Kimi、通义千问、元宝、点点 AI、Manus 和 DeepSeek，共 11 个平台。免费版可同时用 2 个平台。</p></details>
-      <details><summary>ChatGPT 自带长回答目录吗？</summary><p>没有。ChatGPT 把回答显示成一整页。Polaris: AI Chat Navigator 在对话旁加一份列出全部标题的目录，点一下就能到达需要的那一节。</p></details>
-      <details><summary>在 ChatGPT 上能免费用吗？</summary><p>可以。免费版可同时在 2 个已支持平台上使用，ChatGPT 可以是其中之一，目录覆盖页面已加载的消息。Pro 解锁全部平台和长对话模式。</p></details>
-      <details><summary>Polaris 会上传我的 ChatGPT 对话吗？</summary><p>不会。Polaris 只读取你当前打开页面上的回答，并在浏览器本地生成导航，对话内容不会发送给开发者或第三方服务器。</p></details>
-      <details><summary>能按小节导出 ChatGPT 回答吗？</summary><p>可以。在大纲里可以复制单独一节或整条回答，也可以导出为 Markdown 或 HTML。</p></details>
-    </section>
-
-    <p class="lp-related">Polaris 同样支持 Claude、Gemini、Grok、DeepSeek 等平台。查看 <a href="../claude-conversation-navigator/">Claude 对话导航</a>、<a href="../faq/">常见问题</a>或<a href="../zh/#platforms">完整支持列表</a>。</p>
   </article>
 </main>
 <!-- site-footer:start -->

@@ -161,10 +161,10 @@
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "The conversation navigator / table of contents on the right of ChatGPT disappeared. What can I do?",
+          "name": "ChatGPT conversation navigator disappeared or missing on the right — what can I do?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "On very long chats, the ChatGPT webpage loads messages on demand, so the official right-hand navigator sometimes does not appear or is incomplete. Polaris: AI Chat Navigator is a separate browser extension that builds its own table of contents in the sidebar (questions, headings, and sections). Click an item to jump to the original text. It does not depend on whether the official navigator is showing. It works in Chrome, Edge, and Firefox."
+            "text": "On long or older chats, ChatGPT loads messages on demand and rolls out UI changes, so the built-in right-side conversation navigator / table of contents often disappears, goes missing, or shows only recent turns — clearing cache or reloading rarely brings it back. Polaris: AI Chat Navigator is a separate browser extension that builds its own sidebar table of contents (questions, headings, and sections) without relying on ChatGPT's built-in navigator. Click any item to jump directly to the original text; with Polaris Pro Long conversation mode, earlier messages are also kept available in page memory. Works in Chrome, Edge, and Firefox."
           }
         },
         {
@@ -5171,24 +5171,93 @@
       .install-local {
         scroll-margin-top: 24px;
         border-radius: 14px;
+        transition: background-color 160ms ease;
+      }
+
+      .install-local[open] {
+        background: var(--polaris-bg-subtle);
       }
 
       .install-local > summary {
+        position: relative;
+        display: block;
+        list-style: none;
         cursor: pointer;
-        padding: 14px 6px;
-        color: var(--polaris-text-secondary);
-        font-size: 15px;
+        padding: 18px 52px 18px 18px;
+        border-radius: 14px;
+        color: var(--polaris-text);
+        font-size: 16px;
         font-weight: 600;
-        line-height: 1.4;
+        line-height: 1.45;
         letter-spacing: -0.01em;
+        transition: background-color 160ms ease, color 160ms ease;
       }
 
-      .install-local[open] > summary {
-        color: var(--polaris-text);
+      .install-local > summary::-webkit-details-marker {
+        display: none;
+      }
+
+      .install-local > summary::before,
+      .install-local > summary::after {
+        content: "";
+        position: absolute;
+        top: 50%;
+        right: 18px;
+        width: 14px;
+        height: 1.5px;
+        border-radius: 1px;
+        background: var(--polaris-text-tertiary);
+        transform: translateY(-50%);
+        transition: transform 200ms ease, opacity 200ms ease, background-color 160ms ease;
+      }
+
+      .install-local > summary::after {
+        transform: translateY(-50%) rotate(90deg);
+      }
+
+      .install-local > summary:hover {
+        background: var(--polaris-bg-subtle);
+      }
+
+      .install-local[open] > summary:hover {
+        background: transparent;
+      }
+
+      .install-local > summary:hover::before,
+      .install-local > summary:hover::after {
+        background: var(--polaris-accent-text);
+      }
+
+      .install-local[open] > summary::before {
+        background: var(--polaris-accent);
+      }
+
+      .install-local[open] > summary::after {
+        opacity: 0;
+        transform: translateY(-50%) rotate(180deg);
       }
 
       .install-local .install-card--local {
-        margin-top: 4px;
+        margin-top: 0;
+        padding: 4px 18px 22px;
+        border: 0;
+        border-radius: 0;
+        background: transparent;
+        box-shadow: none;
+        animation: faqReveal 180ms ease;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .install-local,
+        .install-local > summary,
+        .install-local > summary::before,
+        .install-local > summary::after {
+          transition: none;
+        }
+
+        .install-local .install-card--local {
+          animation: none;
+        }
       }
 
       /* Release notes: a compact list on the homepage; the full history lives at /release-notes/. */
@@ -5807,7 +5876,7 @@
     <main id="main-content">
       <section class="hero-stage">
         <div class="hero-copy">
-          <h1 id="hero-title" aria-label="Navigate long AI conversations." aria-describedby="hero-description"><span class="headline-line" data-hero-line>Navigate <span class="platform-slot" data-platform-slot aria-hidden="true"></span> long</span> <span class="headline-line" data-hero-line>AI <span class="platform-slot" data-platform-slot aria-hidden="true"></span> conversations.</span></h1>
+          <h1 id="hero-title" aria-label="Table of contents for long AI conversations." aria-describedby="hero-description"><span class="headline-line" data-hero-line>Table of contents <span class="platform-slot" data-platform-slot aria-hidden="true"></span> for</span> <span class="headline-line" data-hero-line>long AI <span class="platform-slot" data-platform-slot aria-hidden="true"></span> conversations.</span></h1>
           <p class="sr-only" id="hero-description" data-i18n="hero.description">Polaris is a Chrome extension with a free plan that automatically generates a table of contents showing questions, headings, and sections in the sidebar. Click an item to jump directly to the corresponding content. It works on ChatGPT, Claude, Gemini, DeepSeek and other popular AI chat sites.</p>
           <p class="hero-subtitle" data-i18n="hero.subtitle">A browser extension for long AI chats, on Chrome, Edge and Firefox.</p>
           <div class="hero-actions">
@@ -6222,7 +6291,7 @@
         <section class="faq-section" id="faq" aria-labelledby="faq-title">
           <h2 class="v2-heading" id="faq-title" data-i18n="faq.title">Frequently asked questions</h2>
           <div class="faq-list">
-            <details class="faq-item"><summary data-i18n="faq.n1.q">The conversation navigator / table of contents on the right of ChatGPT disappeared. What can I do?</summary><p data-i18n="faq.n1.a">On very long chats, the ChatGPT webpage loads messages on demand, so the official right-hand navigator sometimes does not appear or is incomplete. Polaris: AI Chat Navigator is a separate browser extension that builds its own table of contents in the sidebar (questions, headings, and sections). Click an item to jump to the original text. It does not depend on whether the official navigator is showing. It works in Chrome, Edge, and Firefox.</p></details>
+            <details class="faq-item"><summary data-i18n="faq.n1.q">ChatGPT conversation navigator disappeared or missing on the right — what can I do?</summary><p data-i18n="faq.n1.a">On long or older chats, ChatGPT loads messages on demand and rolls out UI changes, so the built-in right-side conversation navigator / table of contents often disappears, goes missing, or shows only recent turns — clearing cache or reloading rarely brings it back. Polaris: AI Chat Navigator is a separate browser extension that builds its own sidebar table of contents (questions, headings, and sections) without relying on ChatGPT's built-in navigator. Click any item to jump directly to the original text; with Polaris Pro Long conversation mode, earlier messages are also kept available in page memory. Works in Chrome, Edge, and Firefox.</p></details>
             <details class="faq-item" id="platforms"><summary data-i18n="faq.n2.q">Is there an extension that adds a table of contents / TOC to ChatGPT?</summary><p data-i18n="faq.n2.a">Yes. Polaris automatically generates a table of contents beside the conversation on chatgpt.com; click an item to jump to it. The same extension also works on Claude, Gemini, Grok, Doubao, Kimi, Qwen, Yuanbao, Diandian AI, Manus, and DeepSeek — 11 platforms in total. The free plan can use 2 platforms at a time.</p></details>
             <details class="faq-item"><summary data-i18n="faq.s1.q">Why doesn't Ctrl+F find anything in a long ChatGPT chat?</summary><p data-i18n="faq.s1.a">In very long chats the page often only mounts part of the messages, so the browser's find command searches only what is currently loaded. Use Polaris to filter headings and sections by keyword in the Table of Contents or Outline, then jump to a match.</p></details>
             <details class="faq-item"><summary data-i18n="faq.l1.q">Earlier messages in a very long chat do not appear in the table of contents. What can I do?</summary><p data-i18n="faq.l1.a">Polaris Free mainly covers messages already loaded on the page. Polaris Pro Long conversation mode keeps more earlier messages on the current page so you can jump to them. It does not enlarge the AI's context window. Retained messages live only in the current page's memory; they are cleared when you refresh or switch chats, and they are not written to disk, synced, or uploaded.</p></details>
@@ -6410,7 +6479,7 @@
       const translations = Object.freeze({
         en: Object.freeze({
           "install.store.versionNote": "The store and ZIP versions differ; features may vary.",
-          "hero.titleAria": "Navigate long AI conversations.",
+          "hero.titleAria": "Table of contents for long AI conversations.",
           "how.toc.kicker": "Table of Contents",
           "how.toc.fix": "The Table of Contents lists every heading beside the chat. One click lands on the right section. See the <a href=\"chatgpt-table-of-contents/\">ChatGPT table of contents</a> walkthrough.",
           "how.outline.kicker": "Outline",
@@ -6489,8 +6558,8 @@
           "footer.how": "How it works",
           "footer.platforms": "Supported platforms",
           "footer.faq": "FAQ",
-          "faq.n1.q": "The conversation navigator / table of contents on the right of ChatGPT disappeared. What can I do?",
-          "faq.n1.a": "On very long chats, the ChatGPT webpage loads messages on demand, so the official right-hand navigator sometimes does not appear or is incomplete. Polaris: AI Chat Navigator is a separate browser extension that builds its own table of contents in the sidebar (questions, headings, and sections). Click an item to jump to the original text. It does not depend on whether the official navigator is showing. It works in Chrome, Edge, and Firefox.",
+          "faq.n1.q": "ChatGPT conversation navigator disappeared or missing on the right — what can I do?",
+          "faq.n1.a": "On long or older chats, ChatGPT loads messages on demand and rolls out UI changes, so the built-in right-side conversation navigator / table of contents often disappears, goes missing, or shows only recent turns — clearing cache or reloading rarely brings it back. Polaris: AI Chat Navigator is a separate browser extension that builds its own sidebar table of contents (questions, headings, and sections) without relying on ChatGPT's built-in navigator. Click any item to jump directly to the original text; with Polaris Pro Long conversation mode, earlier messages are also kept available in page memory. Works in Chrome, Edge, and Firefox.",
           "faq.n2.q": "Is there an extension that adds a table of contents / TOC to ChatGPT?",
           "faq.n2.a": "Yes. Polaris automatically generates a table of contents beside the conversation on chatgpt.com; click an item to jump to it. The same extension also works on Claude, Gemini, Grok, Doubao, Kimi, Qwen, Yuanbao, Diandian AI, Manus, and DeepSeek — 11 platforms in total. The free plan can use 2 platforms at a time.",
           "faq.s1.q": "Why doesn't Ctrl+F find anything in a long ChatGPT chat?",
@@ -6716,7 +6785,7 @@
         }),
         "zh-CN": Object.freeze({
           "install.store.versionNote": "商店版和 ZIP 版版本不同，功能可能有差异。",
-          "hero.titleAria": "长篇 AI 对话，一键跳转。",
+          "hero.titleAria": "长篇 AI 对话目录，一键跳转。",
           "how.toc.kicker": "目录",
           "how.toc.fix": "目录把每个标题列在对话旁边，点一下就落到那一节。详见 <a href=\"chatgpt-table-of-contents/\">ChatGPT 长对话目录</a>。",
           "how.outline.kicker": "大纲",
@@ -6795,8 +6864,8 @@
           "footer.how": "工作原理",
           "footer.platforms": "支持平台",
           "footer.faq": "常见问题",
-          "faq.n1.q": "ChatGPT 右侧的对话导航 / 目录不见了，怎么办？",
-          "faq.n1.a": "ChatGPT 网页在超长对话里会按需加载消息，官方右侧导航有时不出现或不完整。Polaris: AI Chat Navigator 是独立浏览器扩展，会在侧边栏自己生成目录（提问、标题、小节），点一下跳到原文；不依赖官方导航是否显示。支持 Chrome、Edge、Firefox。",
+          "faq.n1.q": "ChatGPT 右侧的对话导航 / 目录消失或不见了，怎么办？",
+          "faq.n1.a": "在较长或较早的对话里，ChatGPT 网页会按需加载消息并调整界面，官方右侧对话导航 / 目录经常消失、不见或只显示最近几轮，清缓存或重新登录通常也无法恢复。Polaris: AI Chat Navigator 是独立浏览器扩展，不依赖官方导航，会在侧边栏自己生成目录（提问、标题、小节），点击即可直达原文；开启 Polaris Pro 长对话模式后，还能在当前页内存中保留更早的消息便于跳转。支持 Chrome、Edge、Firefox。",
           "faq.n2.q": "有没有给 ChatGPT 加目录 / TOC 的插件？",
           "faq.n2.a": "有。Polaris 会在 chatgpt.com 对话旁自动生成目录，点击即可跳转；同一扩展也支持 Claude、Gemini、Grok、豆包、Kimi、通义千问、元宝、点点 AI、Manus 和 DeepSeek，共 11 个平台。免费版可同时用 2 个平台。",
           "faq.s1.q": "为什么在长 ChatGPT 对话里 Ctrl+F 搜不到？",
@@ -7153,8 +7222,8 @@
       ]);
       const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
       const heroVisualLines = Object.freeze({
-        en: ["Navigate <span class='platform-slot' data-platform-slot aria-hidden='true'></span> long", "AI <span class='platform-slot' data-platform-slot aria-hidden='true'></span> conversations."],
-        "zh-CN": ["长篇 <span class='platform-slot' data-platform-slot aria-hidden='true'></span> 对话", "一键 <span class='platform-slot' data-platform-slot aria-hidden='true'></span> 跳转。"]
+        en: ["Table of contents <span class='platform-slot' data-platform-slot aria-hidden='true'></span> for", "long AI <span class='platform-slot' data-platform-slot aria-hidden='true'></span> conversations."],
+        "zh-CN": ["长篇 AI <span class='platform-slot' data-platform-slot aria-hidden='true'></span> 对话目录", "一键 <span class='platform-slot' data-platform-slot aria-hidden='true'></span> 跳转。"]
       });
       let headlinePlatformTimer = null;
       const headlineTimeouts = new Set();

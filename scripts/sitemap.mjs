@@ -42,6 +42,16 @@ export function bilingualAlternates(canonical) {
   ];
 }
 
+export function dedicatedAlternates(slug) {
+  const en = slug ? `${ORIGIN}/${slug}/` : `${ORIGIN}/`;
+  const zh = slug ? `${ORIGIN}/zh/${slug}/` : `${ORIGIN}/zh/`;
+  return [
+    { hreflang: "en", href: en },
+    { hreflang: "zh-CN", href: zh },
+    { hreflang: "x-default", href: en }
+  ];
+}
+
 export function chineseOnlyAlternates(canonical) {
   return [
     { hreflang: "zh-CN", href: canonical },
@@ -49,17 +59,18 @@ export function chineseOnlyAlternates(canonical) {
   ];
 }
 
-const homeAlternates = [
-  { hreflang: "en", href: `${ORIGIN}/` },
-  { hreflang: "zh-CN", href: `${ORIGIN}/zh/` },
-  { hreflang: "x-default", href: `${ORIGIN}/` }
-];
+const homeAlternates = dedicatedAlternates("");
+const chatgptAlternates = dedicatedAlternates("chatgpt-table-of-contents");
+const claudeAlternates = dedicatedAlternates("claude-conversation-navigator");
+const faqAlternates = dedicatedAlternates("faq");
 
 export const SITEMAP_PAGES = [
   { loc: `${ORIGIN}/`, files: ["index.html", "zh/index.html"], alternates: homeAlternates },
   { loc: `${ORIGIN}/zh/`, files: ["index.html", "zh/index.html"], alternates: homeAlternates },
-  { loc: `${ORIGIN}/chatgpt-table-of-contents/`, files: ["chatgpt-table-of-contents/index.html"], alternates: bilingualAlternates(`${ORIGIN}/chatgpt-table-of-contents/`) },
-  { loc: `${ORIGIN}/claude-conversation-navigator/`, files: ["claude-conversation-navigator/index.html"], alternates: bilingualAlternates(`${ORIGIN}/claude-conversation-navigator/`) },
+  { loc: `${ORIGIN}/chatgpt-table-of-contents/`, files: ["chatgpt-table-of-contents/index.html"], alternates: chatgptAlternates },
+  { loc: `${ORIGIN}/zh/chatgpt-table-of-contents/`, files: ["zh/chatgpt-table-of-contents/index.html"], alternates: chatgptAlternates },
+  { loc: `${ORIGIN}/claude-conversation-navigator/`, files: ["claude-conversation-navigator/index.html"], alternates: claudeAlternates },
+  { loc: `${ORIGIN}/zh/claude-conversation-navigator/`, files: ["zh/claude-conversation-navigator/index.html"], alternates: claudeAlternates },
   { loc: `${ORIGIN}/privacy.html`, files: ["privacy.html"], alternates: bilingualAlternates(`${ORIGIN}/privacy.html`) },
   { loc: `${ORIGIN}/terms.html`, files: ["terms.html"], alternates: bilingualAlternates(`${ORIGIN}/terms.html`) },
   { loc: `${ORIGIN}/safety.html`, files: ["safety.html"], alternates: bilingualAlternates(`${ORIGIN}/safety.html`) },
@@ -68,12 +79,21 @@ export const SITEMAP_PAGES = [
   { loc: `${ORIGIN}/blog/`, files: ["blog/index.html"], alternates: chineseOnlyAlternates(`${ORIGIN}/blog/`) },
   { loc: `${ORIGIN}/blog/why-i-built-polaris/`, files: ["blog/why-i-built-polaris/index.html"], alternates: chineseOnlyAlternates(`${ORIGIN}/blog/why-i-built-polaris/`) },
   { loc: `${ORIGIN}/contact/`, files: ["contact/index.html"], alternates: bilingualAlternates(`${ORIGIN}/contact/`) },
-  { loc: `${ORIGIN}/faq/`, files: ["faq/index.html", "scripts/faq-data.mjs"], alternates: bilingualAlternates(`${ORIGIN}/faq/`) },
+  { loc: `${ORIGIN}/faq/`, files: ["faq/index.html", "scripts/faq-data.mjs"], alternates: faqAlternates },
+  { loc: `${ORIGIN}/zh/faq/`, files: ["zh/faq/index.html", "scripts/faq-data.mjs"], alternates: faqAlternates },
   { loc: `${ORIGIN}/llms.txt`, files: ["llms.txt"] }
 ];
 
 export function hreflangHtml(canonical, mode = "bilingual") {
-  const alternates = mode === "zh-only" ? chineseOnlyAlternates(canonical) : bilingualAlternates(canonical);
+  let alternates;
+  if (mode === "zh-only") {
+    alternates = chineseOnlyAlternates(canonical);
+  } else if (mode === "dedicated") {
+    const slug = canonical.replace(`${ORIGIN}/`, "").replace(/^zh\//, "").replace(/\/$/, "");
+    alternates = dedicatedAlternates(slug);
+  } else {
+    alternates = bilingualAlternates(canonical);
+  }
   return alternates.map((link) => `<link rel="alternate" hreflang="${link.hreflang}" href="${link.href}">`).join("\n  ");
 }
 

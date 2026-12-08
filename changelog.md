@@ -2,6 +2,11 @@
 
 ## 2026-12-08
 
+- SEO / 独立中文内页：将 `/chatgpt-table-of-contents/`、`/claude-conversation-navigator/`、`/faq/` 拆分为独立英文与中文网址（新增 `/zh/chatgpt-table-of-contents/`、`/zh/claude-conversation-navigator/`、`/zh/faq/`），不再通过 JS 隐藏 DOM 或 `?lang=zh-CN` 切换语言；同步双向 `hreflang`、`canonical`、中文 `WebPage`/`BreadcrumbList`/`FAQPage` JSON-LD、`sitemap.xml` 与 `/zh/` 站内链接；`assets/site.js` 对带 `data-page-locale` 的页面改为按 `hreflang` 跳转并兼容旧 `?lang=` 链接。
+- SEO / 首页 H1 与痛点承接：首页英文 H1 更新为 `Table of contents for long AI conversations.`，中文 H1 更新为 `长篇 AI 对话目录，一键跳转。`；在现有 ChatGPT 专题页（中英文）与 FAQ（`n1`）中加强「ChatGPT conversation navigator disappeared / missing」场景说明，不新建独立页，暂缓 Gemini/DeepSeek 专题页。
+- UI / 安装折叠区：首页 `#install-zip`（「Local installation / 本地安装」）移除原生三角 marker，统一为全站最新的圆角无框折叠风格（右侧极简 `+` / `−` 细线条图标、`var(--polaris-bg-subtle)` 悬停与展开态、平滑淡入）。
+- 运营文档：`SEARCH_CONSOLE.md` 新增每周复盘表（含非品牌出词观察与外链进展两栏）；`Doc/store-listings.md` 按 Linear `POL-16` 骨架同步 Chrome/Edge/Firefox 商店描述（补齐 11 个平台范围、免费版/Pro 区别与导航消失/隐私 FAQ）；新增 `Doc/backlink-outreach.md` 记录竞品外链来源表与两个专题页分发文案草稿。
+- 验证：执行 `node scripts/sync-faq.mjs && node scripts/sync-site-chrome.mjs && node scripts/build-zh.mjs && node scripts/sync-sitemap.mjs` 并运行 `node --test test/*.test.js`。
 - 转化：首页（`/` 与 `/zh/`）首屏主按钮改为直达 Chrome 网上应用店，文案仍用现有「Install free / 免费安装」；`#install` 把商店卡放在第一位，ZIP 本地安装收入 `<details>`（摘要复用「Local installation / 本地安装（ZIP）」），版本差异说明移入折叠区。Firefox / Edge 商店切换保留在商店卡上。页脚与收尾处的「本地安装」链到 `#install-zip`。未改定价、功能、结构化数据含义，无视频。
 - 验证：`node --test test/*.test.js`（Node 20）。
 - SEO / CTR：按现有关键词（ChatGPT table of contents / TOC、Claude navigator、首页）重写标题与 meta，不改目标词。首页英/中：`Polaris: AI Chat Navigator — ChatGPT Table of Contents` / `— ChatGPT 长对话目录`，描述改成可点击目录、一键跳转、本地处理、免费三浏览器；`/chatgpt-table-of-contents/` 去掉标题里的 Export 堆砌；`/claude-conversation-navigator/` 改为 Long Chats 利益点；`/faq/` 标题与描述去掉「in-chat search」，Search 分组改为 Heading search / 标题筛选。og / twitter / `data-title` / `data-description` 同步；语言切换会改 description。

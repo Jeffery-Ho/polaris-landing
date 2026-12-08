@@ -16,12 +16,12 @@ export const faqSections = [
 export const faqItems = {
   n1: {
     en: {
-      q: "The conversation navigator / table of contents on the right of ChatGPT disappeared. What can I do?",
-      a: "On very long chats, the ChatGPT webpage loads messages on demand, so the official right-hand navigator sometimes does not appear or is incomplete. Polaris: AI Chat Navigator is a separate browser extension that builds its own table of contents in the sidebar (questions, headings, and sections). Click an item to jump to the original text. It does not depend on whether the official navigator is showing. It works in Chrome, Edge, and Firefox."
+      q: "ChatGPT conversation navigator disappeared or missing on the right — what can I do?",
+      a: "On long or older chats, ChatGPT loads messages on demand and rolls out UI changes, so the built-in right-side conversation navigator / table of contents often disappears, goes missing, or shows only recent turns — clearing cache or reloading rarely brings it back. Polaris: AI Chat Navigator is a separate browser extension that builds its own sidebar table of contents (questions, headings, and sections) without relying on ChatGPT's built-in navigator. Click any item to jump directly to the original text; with Polaris Pro Long conversation mode, earlier messages are also kept available in page memory. Works in Chrome, Edge, and Firefox."
     },
     zh: {
-      q: "ChatGPT 右侧的对话导航 / 目录不见了，怎么办？",
-      a: "ChatGPT 网页在超长对话里会按需加载消息，官方右侧导航有时不出现或不完整。Polaris: AI Chat Navigator 是独立浏览器扩展，会在侧边栏自己生成目录（提问、标题、小节），点一下跳到原文；不依赖官方导航是否显示。支持 Chrome、Edge、Firefox。"
+      q: "ChatGPT 右侧的对话导航 / 目录消失或不见了，怎么办？",
+      a: "在较长或较早的对话里，ChatGPT 网页会按需加载消息并调整界面，官方右侧对话导航 / 目录经常消失、不见或只显示最近几轮，清缓存或重新登录通常也无法恢复。Polaris: AI Chat Navigator 是独立浏览器扩展，不依赖官方导航，会在侧边栏自己生成目录（提问、标题、小节），点击即可直达原文；开启 Polaris Pro 长对话模式后，还能在当前页内存中保留更早的消息便于跳转。支持 Chrome、Edge、Firefox。"
     }
   },
   n2: {
@@ -219,13 +219,13 @@ export const faqItems = {
 export const faqPageMeta = {
   en: {
     title: "FAQ: ChatGPT Table of Contents · Polaris",
-    description: "How Polaris adds a ChatGPT table of contents, filters headings in the current chat, outlines long answers, and keeps chats local. Install, Pro, and privacy answers.",
+    description: "How Polaris adds a ChatGPT table of contents when the built-in navigator disappears, filters headings in the current chat, outlines long answers, and keeps chats local. Install, Pro, and privacy answers.",
     h1: "Frequently asked questions",
     lead: "How Polaris navigates long AI chats, filters headings in the current conversation, outlines answers, and exports — and what stays in your browser."
   },
   zh: {
     title: "常见问题：ChatGPT 长对话目录 · Polaris",
-    description: "Polaris 如何为 ChatGPT 加上目录、在当前对话里按标题筛选、用大纲阅读长回答，以及对话如何留在本地。含安装、Pro 与隐私说明。",
+    description: "Polaris 如何在 ChatGPT 右侧导航消失时生成目录、在当前对话里按标题筛选、用大纲阅读长回答，以及对话如何留在本地。含安装、Pro 与隐私说明。",
     h1: "常见问题",
     lead: "Polaris 如何为长对话做导航、按标题筛选、大纲和导出，以及哪些内容只留在你的浏览器里。"
   }
@@ -233,18 +233,18 @@ export const faqPageMeta = {
 
 export const faqRelatedHtml = {
   en: `    <p class="faq-related">Using ChatGPT? See the <a href="../chatgpt-table-of-contents/">ChatGPT table of contents</a> page. Using Claude? See the <a href="../claude-conversation-navigator/">Claude conversation navigator</a>. Product overview and install are on the <a href="../">homepage</a>.</p>`,
-  zh: `    <p class="faq-related">在用 ChatGPT？查看 <a href="../chatgpt-table-of-contents/">ChatGPT 长对话目录</a>。在用 Claude？查看 <a href="../claude-conversation-navigator/">Claude 对话导航</a>。产品介绍和安装见<a href="../zh/">首页</a>。</p>`
+  zh: `    <p class="faq-related">在用 ChatGPT？查看 <a href="../chatgpt-table-of-contents/">ChatGPT 长对话目录</a>。在用 Claude？查看 <a href="../claude-conversation-navigator/">Claude 对话导航</a>。产品介绍和安装见<a href="../">首页</a>。</p>`
 };
 
 export function allFaqIds() {
   return faqSections.flatMap((section) => section.items);
 }
 
-export function faqPageEntities() {
+export function faqPageEntities(locale = "en") {
   return allFaqIds().map((id) => ({
     "@type": "Question",
-    name: faqItems[id].en.q,
-    acceptedAnswer: { "@type": "Answer", text: faqItems[id].en.a }
+    name: faqItems[id][locale].q,
+    acceptedAnswer: { "@type": "Answer", text: faqItems[id][locale].a }
   }));
 }
 

@@ -44,7 +44,7 @@ test("homepage exposes the definition, platforms, FAQ and alt text as crawlable 
   assert.doesNotMatch(home, /<img[^>]*alt=""/);
   assert.doesNotMatch(home, /gpt-voyager/);
   const h1 = home.match(/<h1[^>]*>([\s\S]*?)<\/h1>/)[1];
-  assert.equal(h1.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim(), "Navigate long AI conversations.", "one crawlable copy of the H1");
+  assert.equal(h1.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim(), "Table of contents for long AI conversations.", "one crawlable copy of the H1");
   const heroDescription = home.match(/<p class="sr-only" id="hero-description"[^>]*>([^<]*)<\/p>/);
   assert.ok(heroDescription, "hero description for the platform marks");
   assert.ok(heroDescription[1].startsWith(definition), "hero description opens with the definition");
@@ -150,6 +150,11 @@ test("zh/index.html is the up-to-date Chinese rendering of the homepage", async 
   assert.match(zh, /hreflang="en" href="https:\/\/polaris-ai\.work\/"/);
   assert.match(zh, /hreflang="zh-CN" href="https:\/\/polaris-ai\.work\/zh\/"/);
   assert.match(zh, /<title>[^<]*[\u4e00-\u9fff][^<]*<\/title>/);
+  const zhH1 = zh.match(/<h1[^>]*>([\s\S]*?)<\/h1>/)[1];
+  assert.equal(zhH1.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim(), "长篇 AI 对话目录 一键 跳转。", "Chinese homepage H1 includes keyword");
+  assert.match(zh, /href="\/zh\/faq\/"/);
+  assert.match(zh, /href="\/zh\/chatgpt-table-of-contents\/"/);
+  assert.match(zh, /href="\/zh\/claude-conversation-navigator\/"/);
   assert.match(zh, /<details class="faq-item" id="platforms"><summary[^>]*>[^<]*[\u4e00-\u9fff]/);
   assert.doesNotMatch(zh, /(?:src|href)="(?!https?:|\/|#|mailto:)[^"]+"/, "site URLs are root-absolute one level down");
   const data = JSON.parse(zh.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
@@ -167,82 +172,117 @@ test("zh/index.html is the up-to-date Chinese rendering of the homepage", async 
   assert.doesNotMatch(zh, /页面边缘的标记/, "zh homepage does not describe page-edge markers");
 });
 
-test("use-case landing pages are indexable, bilingual and linked", async () => {
+test("use-case landing pages have dedicated EN and ZH URLs, JSON-LD, and links", async () => {
   const sitemap = await read("sitemap.xml");
   const home = await read("index.html");
+  const zhHome = await read("zh/index.html");
   for (const slug of ["chatgpt-table-of-contents", "claude-conversation-navigator"]) {
-    const page = await read(`${slug}/index.html`);
-    assert.match(page, new RegExp(`<link rel="canonical" href="https://polaris-ai\\.work/${slug}/">`));
-    assert.doesNotMatch(page, /noindex/);
-    assert.match(page, /Polaris: AI Chat Navigator/);
-    if (slug === "chatgpt-table-of-contents") {
-      assert.match(page, /<title>ChatGPT Table of Contents for Long Chats · Polaris<\/title>/);
-      assert.doesNotMatch(page, /ChatGPT Export and ChatGPT Table of Contents/);
+    const enUrl = `https://polaris-ai.work/${slug}/`;
+    const zhUrl = `https://polaris-ai.work/zh/${slug}/`;
+    for (const [path, locale, canonical] of [
+      [`${slug}/index.html`, "en", enUrl],
+      [`zh/${slug}/index.html`, "zh-CN", zhUrl]
+    ]) {
+      const page = await read(path);
+      assert.match(page, new RegExp(`<html lang="${locale}" data-page-locale="${locale}">`), path);
+      assert.match(page, new RegExp(`<link rel="canonical" href="${canonical.replace(/[./]/g, "\\$&")}">`), path);
+      assert.ok(page.includes(hreflangHtml(canonical, "dedicated")), `${path} hreflang`);
+      assert.doesNotMatch(page, /\?lang=zh-CN/, `${path} does not use query-param hreflang`);
+      assert.doesNotMatch(page, /data-legal-locale=/, `${path} does not toggle language via JS DOM hiding`);
+      assert.doesNotMatch(page, /noindex/, path);
+      assert.match(page, /Polaris: AI Chat Navigator/, path);
+      if (path === "chatgpt-table-of-contents/index.html") {
+        assert.match(page, /<title>ChatGPT Table of Contents for Long Chats · Polaris<\/title>/);
+        assert.doesNotMatch(page, /ChatGPT Export and ChatGPT Table of Contents/);
+      }
+      if (path === "claude-conversation-navigator/index.html") {
+        assert.match(page, /<title>Claude Conversation Navigator for Long Chats · Polaris<\/title>/);
+      }
+      assert.match(page, /<!-- site-header:start -->/, path);
+      assert.doesNotMatch(page, /<img[^>]*alt=""[^>]*src="(?:\.\.\/)+assets/, path);
+      assert.ok(page.includes('href="../faq/"'), `${path} links to the FAQ`);
+      const data = JSON.parse(page.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
+      const faq = byType(data["@graph"], "FAQPage");
+      const webpage = byType(data["@graph"], "WebPage");
+      assert.equal(faq.inLanguage, locale, path);
+      assert.equal(faq.url, canonical, path);
+      assert.deepEqual(webpage.mainEntity, faqRef(canonical), path);
+      for (const item of faq.mainEntity) {
+        assert.ok(page.includes(`<summary>${item.name}</summary>`), `${path}: ${item.name}`);
+        assert.ok(page.includes(item.acceptedAnswer.text), `${path}: ${item.name}`);
+      }
+      assert.ok(sitemap.includes(`<loc>${canonical}</loc>`), `${canonical} in sitemap`);
+      assert.doesNotMatch(page, /edge markers/i, `${path} does not describe page-edge markers`);
+      assert.doesNotMatch(page, /hover to preview/i, `${path} does not describe a hover preview`);
+      assert.doesNotMatch(page, /标题标记/, `${path} does not name 标题标记`);
     }
-    if (slug === "claude-conversation-navigator") {
-      assert.match(page, /<title>Claude Conversation Navigator for Long Chats · Polaris<\/title>/);
-    }
-    assert.match(page, /data-legal-locale="en"/);
-    assert.match(page, /data-legal-locale="zh-CN"/);
-    assert.match(page, /<!-- site-header:start -->/);
-    assert.doesNotMatch(page, /<img[^>]*alt=""[^>]*src="\.\.\/assets/);
-    const data = JSON.parse(page.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
-    const faq = byType(data["@graph"], "FAQPage");
-    const webpage = byType(data["@graph"], "WebPage");
-    assert.equal(faq.url, `https://polaris-ai.work/${slug}/`);
-    assert.deepEqual(webpage.mainEntity, faqRef(`https://polaris-ai.work/${slug}/`));
-    const visible = page.slice(page.indexOf('data-legal-locale="en"'), page.indexOf('data-legal-locale="zh-CN"'));
-    for (const item of faq.mainEntity) {
-      assert.ok(visible.includes(`<summary>${item.name}</summary>`), item.name);
-      assert.ok(visible.includes(item.acceptedAnswer.text), item.name);
-    }
-    assert.ok(sitemap.includes(`<loc>https://polaris-ai.work/${slug}/</loc>`), `${slug} in sitemap`);
     assert.ok(home.includes(`href="${slug}/"`), `${slug} linked from the homepage`);
-    assert.ok(page.includes('href="../faq/"'), `${slug} links to the FAQ`);
-    assert.doesNotMatch(page, /edge markers/i, `${slug} does not describe page-edge markers`);
-    assert.doesNotMatch(page, /hover to preview/i, `${slug} does not describe a hover preview`);
-    assert.doesNotMatch(page, /标题标记/, `${slug} does not name 标题标记`);
+    assert.ok(zhHome.includes(`href="/zh/${slug}/"`), `/zh/${slug}/ linked from zh homepage`);
   }
+  const chatgptEn = await read("chatgpt-table-of-contents/index.html");
+  const chatgptZh = await read("zh/chatgpt-table-of-contents/index.html");
+  assert.match(chatgptEn, /ChatGPT conversation navigator disappeared or missing\?/);
+  assert.match(chatgptZh, /ChatGPT 右侧对话导航消失或不见了？/);
   assert.ok(sitemap.includes("<loc>https://polaris-ai.work/zh/</loc>"));
 });
 
-test("the FAQ page hosts the full Q&A set with matching FAQPage JSON-LD", async () => {
-  const page = await read("faq/index.html");
-  assert.match(page, /<link rel="canonical" href="https:\/\/polaris-ai\.work\/faq\/">/);
-  assert.ok(page.includes(hreflangHtml("https://polaris-ai.work/faq/")));
-  const data = JSON.parse(page.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
-  const faq = byType(data["@graph"], "FAQPage");
-  const webpage = byType(data["@graph"], "WebPage");
-  assert.equal(faq.url, "https://polaris-ai.work/faq/");
-  assert.deepEqual(webpage.mainEntity, faqRef("https://polaris-ai.work/faq/"));
-  assert.deepEqual(faq.mainEntity, faqPageEntities());
-  const visible = page.slice(page.indexOf('data-legal-locale="en"'), page.indexOf('data-legal-locale="zh-CN"'));
-  const chinese = page.slice(page.indexOf('data-legal-locale="zh-CN"'));
-  for (const id of allFaqIds()) {
-    assert.ok(visible.includes(`<summary>${faqItems[id].en.q}</summary>`), faqItems[id].en.q);
-    assert.ok(visible.includes(faqItems[id].en.a), faqItems[id].en.q);
-    assert.ok(chinese.includes(`<summary>${faqItems[id].zh.q}</summary>`), faqItems[id].zh.q);
-    assert.ok(chinese.includes(faqItems[id].zh.a), faqItems[id].zh.q);
+test("the FAQ pages host dedicated EN and ZH URLs with matching FAQPage JSON-LD", async () => {
+  for (const [path, locale, htmlLang, canonical] of [
+    ["faq/index.html", "en", "en", "https://polaris-ai.work/faq/"],
+    ["zh/faq/index.html", "zh", "zh-CN", "https://polaris-ai.work/zh/faq/"]
+  ]) {
+    const page = await read(path);
+    assert.match(page, new RegExp(`<html lang="${htmlLang}" data-page-locale="${htmlLang}">`), path);
+    assert.match(page, new RegExp(`<link rel="canonical" href="${canonical.replace(/[./]/g, "\\$&")}">`), path);
+    assert.ok(page.includes(hreflangHtml(canonical, "dedicated")), path);
+    assert.doesNotMatch(page, /\?lang=zh-CN/, path);
+    assert.doesNotMatch(page, /data-legal-locale=/, path);
+    const data = JSON.parse(page.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
+    const faq = byType(data["@graph"], "FAQPage");
+    const webpage = byType(data["@graph"], "WebPage");
+    assert.equal(faq.inLanguage, htmlLang, path);
+    assert.equal(faq.url, canonical, path);
+    assert.deepEqual(webpage.mainEntity, faqRef(canonical), path);
+    assert.deepEqual(faq.mainEntity, faqPageEntities(locale));
+    for (const id of allFaqIds()) {
+      assert.ok(page.includes(`<summary>${faqItems[id][locale].q}</summary>`), `${path}: ${faqItems[id][locale].q}`);
+      assert.ok(page.includes(faqItems[id][locale].a), `${path}: ${faqItems[id][locale].q}`);
+    }
+    assert.doesNotMatch(page, /Polaris AI(?!-Chat-Navigator)/, path);
+    assert.doesNotMatch(page, /<video/, path);
+    if (locale === "en") {
+      assert.match(page, /<title>FAQ: ChatGPT Table of Contents · Polaris<\/title>/);
+      assert.match(page, /<h2 id="search-en">Heading search<\/h2>/);
+      assert.match(page, /href="\.\.\/chatgpt-table-of-contents\/">ChatGPT table of contents<\/a>/);
+      assert.match(page, /href="\.\.\/claude-conversation-navigator\/">Claude conversation navigator<\/a>/);
+      assert.doesNotMatch(page, /in-chat search/i);
+    } else {
+      assert.match(page, /<title>常见问题：ChatGPT 长对话目录 · Polaris<\/title>/);
+      assert.match(page, /<h2 id="search-zh">标题筛选<\/h2>/);
+    }
   }
-  assert.doesNotMatch(page, /Polaris AI(?!-Chat-Navigator)/);
-  assert.doesNotMatch(page, /<video/);
-  assert.match(page, /<title>FAQ: ChatGPT Table of Contents · Polaris<\/title>/);
-  assert.match(page, /<h2 id="search-en">Heading search<\/h2>/);
-  assert.match(page, /href="\.\.\/chatgpt-table-of-contents\/">ChatGPT table of contents<\/a>/);
-  assert.match(page, /href="\.\.\/claude-conversation-navigator\/">Claude conversation navigator<\/a>/);
-  assert.doesNotMatch(page, /in-chat search/i);
 });
 
 test("topic, legal, blog and contact pages expose hreflang for their language variants", async () => {
-  const bilingual = [
+  const dedicated = [
     ["chatgpt-table-of-contents/index.html", "https://polaris-ai.work/chatgpt-table-of-contents/"],
+    ["zh/chatgpt-table-of-contents/index.html", "https://polaris-ai.work/zh/chatgpt-table-of-contents/"],
     ["claude-conversation-navigator/index.html", "https://polaris-ai.work/claude-conversation-navigator/"],
+    ["zh/claude-conversation-navigator/index.html", "https://polaris-ai.work/zh/claude-conversation-navigator/"],
+    ["faq/index.html", "https://polaris-ai.work/faq/"],
+    ["zh/faq/index.html", "https://polaris-ai.work/zh/faq/"]
+  ];
+  for (const [path, canonical] of dedicated) {
+    const page = await read(path);
+    assert.ok(page.includes(hreflangHtml(canonical, "dedicated")), path);
+    assert.doesNotMatch(page, /\?lang=zh-CN/, path);
+  }
+  const bilingual = [
     ["privacy.html", "https://polaris-ai.work/privacy.html"],
     ["terms.html", "https://polaris-ai.work/terms.html"],
     ["safety.html", "https://polaris-ai.work/safety.html"],
     ["refund.html", "https://polaris-ai.work/refund.html"],
     ["contact/index.html", "https://polaris-ai.work/contact/"],
-    ["faq/index.html", "https://polaris-ai.work/faq/"],
     ["release-notes/index.html", "https://polaris-ai.work/release-notes/"]
   ];
   for (const [path, canonical] of bilingual) {
@@ -268,6 +308,13 @@ const breadcrumbPages = {
       { name: "ChatGPT Table of Contents", item: "https://polaris-ai.work/chatgpt-table-of-contents/" }
     ]
   },
+  "zh/chatgpt-table-of-contents/index.html": {
+    canonical: "https://polaris-ai.work/zh/chatgpt-table-of-contents/",
+    crumbs: [
+      { name: "Polaris", item: "https://polaris-ai.work/zh/" },
+      { name: "ChatGPT 长对话目录", item: "https://polaris-ai.work/zh/chatgpt-table-of-contents/" }
+    ]
+  },
   "claude-conversation-navigator/index.html": {
     canonical: "https://polaris-ai.work/claude-conversation-navigator/",
     crumbs: [
@@ -275,11 +322,25 @@ const breadcrumbPages = {
       { name: "Claude Conversation Navigator", item: "https://polaris-ai.work/claude-conversation-navigator/" }
     ]
   },
+  "zh/claude-conversation-navigator/index.html": {
+    canonical: "https://polaris-ai.work/zh/claude-conversation-navigator/",
+    crumbs: [
+      { name: "Polaris", item: "https://polaris-ai.work/zh/" },
+      { name: "Claude 对话导航", item: "https://polaris-ai.work/zh/claude-conversation-navigator/" }
+    ]
+  },
   "faq/index.html": {
     canonical: "https://polaris-ai.work/faq/",
     crumbs: [
       { name: "Polaris", item: "https://polaris-ai.work/" },
       { name: "FAQ", item: "https://polaris-ai.work/faq/" }
+    ]
+  },
+  "zh/faq/index.html": {
+    canonical: "https://polaris-ai.work/zh/faq/",
+    crumbs: [
+      { name: "Polaris", item: "https://polaris-ai.work/zh/" },
+      { name: "常见问题", item: "https://polaris-ai.work/zh/faq/" }
     ]
   }
 };
