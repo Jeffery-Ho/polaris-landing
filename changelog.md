@@ -3,6 +3,7 @@
 ## 2026-12-08
 
 - SEO：`BreadcrumbList` 补上 `@id`（canonical `#breadcrumb`）和 `name`（末项现有名称），`WebPage.breadcrumb` 指向该节点。覆盖 `/chatgpt-table-of-contents/`、`/claude-conversation-navigator/`、`/faq/`（FAQ 由 `scripts/sync-faq.mjs` 生成）。ListItem 名称与 URL 未改。站点无视频。
+- ECS：自托管 runner 是 Node 20，`test/seo.test.js` 扫 HTML 改用 `readdir({ recursive: true })`，不再用 Node 22 的 `fs.glob`，避免合入后 Verify landing 失败、站点发不出去。
 - AEO：新增独立 FAQ 页 `/faq/`（中文 `?lang=zh-CN`），收录完整问答（导航、搜索、大纲、长对话、导出，以及安装/Pro/隐私）。首页 `#faq` 只保留高意图条目（N1、N2、S1、L1、E1、隐私），并链到全文。首页与 FAQ 页的 FAQPage JSON-LD 各自只包含页面上实际展示的问题。页脚、联系页、sitemap 指向 `/faq/`。ChatGPT / Claude 专题页各补 1–2 条对应问答。无视频。
 - 验证：`node --test test/*.test.js`。扫描全部含 `BreadcrumbList` 的 HTML，并对照 `scripts/breadcrumb-jsonld.mjs`。
 
