@@ -176,7 +176,7 @@ test("use-case landing pages have dedicated EN and ZH URLs, JSON-LD, and links",
   const sitemap = await read("sitemap.xml");
   const home = await read("index.html");
   const zhHome = await read("zh/index.html");
-  for (const slug of ["chatgpt-table-of-contents", "claude-conversation-navigator"]) {
+  for (const slug of ["chatgpt-table-of-contents", "claude-conversation-navigator", "gemini-table-of-contents", "deepseek-table-of-contents"]) {
     const enUrl = `https://polaris-ai.work/${slug}/`;
     const zhUrl = `https://polaris-ai.work/zh/${slug}/`;
     for (const [path, locale, canonical] of [
@@ -192,11 +192,17 @@ test("use-case landing pages have dedicated EN and ZH URLs, JSON-LD, and links",
       assert.doesNotMatch(page, /noindex/, path);
       assert.match(page, /Polaris: AI Chat Navigator/, path);
       if (path === "chatgpt-table-of-contents/index.html") {
-        assert.match(page, /<title>ChatGPT Table of Contents for Long Chats · Polaris<\/title>/);
+        assert.match(page, /<title>ChatGPT Table of Contents \(TOC\) — Free Chrome Extension · Polaris<\/title>/);
         assert.doesNotMatch(page, /ChatGPT Export and ChatGPT Table of Contents/);
       }
       if (path === "claude-conversation-navigator/index.html") {
-        assert.match(page, /<title>Claude Conversation Navigator for Long Chats · Polaris<\/title>/);
+        assert.match(page, /<title>Claude Table of Contents &amp; Conversation Navigator — Free Extension · Polaris<\/title>/);
+      }
+      if (path === "gemini-table-of-contents/index.html") {
+        assert.match(page, /<title>Gemini Table of Contents \(TOC\) — Free Chrome Extension · Polaris<\/title>/);
+      }
+      if (path === "deepseek-table-of-contents/index.html") {
+        assert.match(page, /<title>DeepSeek Table of Contents \(TOC\) — Free Chrome Extension · Polaris<\/title>/);
       }
       assert.match(page, /<!-- site-header:start -->/, path);
       assert.doesNotMatch(page, /<img[^>]*alt=""[^>]*src="(?:\.\.\/)+assets/, path);
@@ -269,6 +275,10 @@ test("topic, legal, blog and contact pages expose hreflang for their language va
     ["zh/chatgpt-table-of-contents/index.html", "https://polaris-ai.work/zh/chatgpt-table-of-contents/"],
     ["claude-conversation-navigator/index.html", "https://polaris-ai.work/claude-conversation-navigator/"],
     ["zh/claude-conversation-navigator/index.html", "https://polaris-ai.work/zh/claude-conversation-navigator/"],
+    ["gemini-table-of-contents/index.html", "https://polaris-ai.work/gemini-table-of-contents/"],
+    ["zh/gemini-table-of-contents/index.html", "https://polaris-ai.work/zh/gemini-table-of-contents/"],
+    ["deepseek-table-of-contents/index.html", "https://polaris-ai.work/deepseek-table-of-contents/"],
+    ["zh/deepseek-table-of-contents/index.html", "https://polaris-ai.work/zh/deepseek-table-of-contents/"],
     ["faq/index.html", "https://polaris-ai.work/faq/"],
     ["zh/faq/index.html", "https://polaris-ai.work/zh/faq/"]
   ];
@@ -327,6 +337,34 @@ const breadcrumbPages = {
     crumbs: [
       { name: "Polaris", item: "https://polaris-ai.work/zh/" },
       { name: "Claude 对话导航", item: "https://polaris-ai.work/zh/claude-conversation-navigator/" }
+    ]
+  },
+  "gemini-table-of-contents/index.html": {
+    canonical: "https://polaris-ai.work/gemini-table-of-contents/",
+    crumbs: [
+      { name: "Polaris", item: "https://polaris-ai.work/" },
+      { name: "Gemini Table of Contents", item: "https://polaris-ai.work/gemini-table-of-contents/" }
+    ]
+  },
+  "zh/gemini-table-of-contents/index.html": {
+    canonical: "https://polaris-ai.work/zh/gemini-table-of-contents/",
+    crumbs: [
+      { name: "Polaris", item: "https://polaris-ai.work/zh/" },
+      { name: "Gemini 长对话目录", item: "https://polaris-ai.work/zh/gemini-table-of-contents/" }
+    ]
+  },
+  "deepseek-table-of-contents/index.html": {
+    canonical: "https://polaris-ai.work/deepseek-table-of-contents/",
+    crumbs: [
+      { name: "Polaris", item: "https://polaris-ai.work/" },
+      { name: "DeepSeek Table of Contents", item: "https://polaris-ai.work/deepseek-table-of-contents/" }
+    ]
+  },
+  "zh/deepseek-table-of-contents/index.html": {
+    canonical: "https://polaris-ai.work/zh/deepseek-table-of-contents/",
+    crumbs: [
+      { name: "Polaris", item: "https://polaris-ai.work/zh/" },
+      { name: "DeepSeek 长对话目录", item: "https://polaris-ai.work/zh/deepseek-table-of-contents/" }
     ]
   },
   "faq/index.html": {

@@ -62,6 +62,8 @@ export function chineseOnlyAlternates(canonical) {
 const homeAlternates = dedicatedAlternates("");
 const chatgptAlternates = dedicatedAlternates("chatgpt-table-of-contents");
 const claudeAlternates = dedicatedAlternates("claude-conversation-navigator");
+const geminiAlternates = dedicatedAlternates("gemini-table-of-contents");
+const deepseekAlternates = dedicatedAlternates("deepseek-table-of-contents");
 const faqAlternates = dedicatedAlternates("faq");
 
 export const SITEMAP_PAGES = [
@@ -71,6 +73,10 @@ export const SITEMAP_PAGES = [
   { loc: `${ORIGIN}/zh/chatgpt-table-of-contents/`, files: ["zh/chatgpt-table-of-contents/index.html"], alternates: chatgptAlternates },
   { loc: `${ORIGIN}/claude-conversation-navigator/`, files: ["claude-conversation-navigator/index.html"], alternates: claudeAlternates },
   { loc: `${ORIGIN}/zh/claude-conversation-navigator/`, files: ["zh/claude-conversation-navigator/index.html"], alternates: claudeAlternates },
+  { loc: `${ORIGIN}/gemini-table-of-contents/`, files: ["gemini-table-of-contents/index.html"], alternates: geminiAlternates },
+  { loc: `${ORIGIN}/zh/gemini-table-of-contents/`, files: ["zh/gemini-table-of-contents/index.html"], alternates: geminiAlternates },
+  { loc: `${ORIGIN}/deepseek-table-of-contents/`, files: ["deepseek-table-of-contents/index.html"], alternates: deepseekAlternates },
+  { loc: `${ORIGIN}/zh/deepseek-table-of-contents/`, files: ["zh/deepseek-table-of-contents/index.html"], alternates: deepseekAlternates },
   { loc: `${ORIGIN}/privacy.html`, files: ["privacy.html"], alternates: bilingualAlternates(`${ORIGIN}/privacy.html`) },
   { loc: `${ORIGIN}/terms.html`, files: ["terms.html"], alternates: bilingualAlternates(`${ORIGIN}/terms.html`) },
   { loc: `${ORIGIN}/safety.html`, files: ["safety.html"], alternates: bilingualAlternates(`${ORIGIN}/safety.html`) },

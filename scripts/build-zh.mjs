@@ -71,7 +71,7 @@ function setMeta(html, selector, value) {
 // and the three inner pages with dedicated Chinese URLs point to their /zh/ counterparts.
 function absolutizeUrls(html) {
   return html
-    .replace(/href="(?:\.\/)?(faq|chatgpt-table-of-contents|claude-conversation-navigator)\/"/g, 'href="/zh/$1/"')
+    .replace(/href="(?:\.\/)?(faq|chatgpt-table-of-contents|claude-conversation-navigator|gemini-table-of-contents|deepseek-table-of-contents)\/"/g, 'href="/zh/$1/"')
     .replace(/(["'`(])(?:\.\/)?((?:icons|assets|fonts|vendor|blog|contact|release-notes|support|entry|checkout-return)\/|(?:privacy|terms|safety|refund)\.html|support-config\.js)/g, "$1/$2")
     .replace(/href="\.\/"/g, 'href="/"');
 }

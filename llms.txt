@@ -39,6 +39,8 @@ Polaris also works on the other supported AI chat sites listed below, and is ava
 
 - [ChatGPT table of contents](https://polaris-ai.work/chatgpt-table-of-contents/): Navigating long ChatGPT conversations on chatgpt.com.
 - [Claude conversation navigator](https://polaris-ai.work/claude-conversation-navigator/): Navigating long Claude conversations on claude.ai.
+- [Gemini table of contents](https://polaris-ai.work/gemini-table-of-contents/): Navigating long Gemini conversations on gemini.google.com.
+- [DeepSeek table of contents](https://polaris-ai.work/deepseek-table-of-contents/): Navigating long DeepSeek conversations on chat.deepseek.com.
 
 ## Docs
 

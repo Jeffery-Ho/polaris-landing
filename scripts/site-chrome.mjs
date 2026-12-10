@@ -71,7 +71,7 @@ export function siteFooter(p = "", locale = "en") {
       </div>
       <nav class="footer-nav" aria-label="${zh ? "产品" : "Product"}"><h2>${t("Product", "产品")}</h2>
         <ul>
-          ${li(`${h}#capabilities`, "How it works", "工作原理")}${li(`${h}#features`, "Features", "功能介绍")}${li(`${h}#platforms`, "Supported platforms", "支持平台")}${li(innerHref(p, "chatgpt-table-of-contents", locale), "ChatGPT table of contents", "ChatGPT 长对话目录")}${li(innerHref(p, "claude-conversation-navigator", locale), "Claude conversation navigator", "Claude 对话导航")}${li(innerHref(p, "faq", locale), "FAQ", "常见问题")}${li(`${p}release-notes/`, "Release notes", "版本说明")}
+          ${li(`${h}#capabilities`, "How it works", "工作原理")}${li(`${h}#features`, "Features", "功能介绍")}${li(`${h}#platforms`, "Supported platforms", "支持平台")}${li(innerHref(p, "chatgpt-table-of-contents", locale), "ChatGPT table of contents", "ChatGPT 长对话目录")}${li(innerHref(p, "claude-conversation-navigator", locale), "Claude conversation navigator", "Claude 对话导航")}${li(innerHref(p, "gemini-table-of-contents", locale), "Gemini table of contents", "Gemini 长对话目录")}${li(innerHref(p, "deepseek-table-of-contents", locale), "DeepSeek table of contents", "DeepSeek 长对话目录")}${li(innerHref(p, "faq", locale), "FAQ", "常见问题")}${li(`${p}release-notes/`, "Release notes", "版本说明")}
         </ul>
       </nav>
       <nav class="footer-nav" aria-label="${zh ? "安装与帮助" : "Install &amp; help"}"><h2>${t("Install &amp; help", "安装与帮助")}</h2>

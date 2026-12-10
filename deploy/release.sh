@@ -63,6 +63,8 @@ public_entries=(
   checkout-return
   chatgpt-table-of-contents
   claude-conversation-navigator
+  gemini-table-of-contents
+  deepseek-table-of-contents
   contact
   faq
   release-notes

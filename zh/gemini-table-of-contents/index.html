@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="zh-CN" data-page-locale="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gemini 长对话目录（TOC）免费浏览器插件 · Polaris</title>
+  <meta name="description" content="在 gemini.google.com 侧边栏生成 Gemini 目录（TOC）。点标题一键跳转、按关键词筛选标题，或将长回答导出为 Markdown / HTML。支持 Chrome、Edge、Firefox，本地运行，免费开始。">
+  <link rel="canonical" href="https://polaris-ai.work/zh/gemini-table-of-contents/">
+  <link rel="alternate" hreflang="en" href="https://polaris-ai.work/gemini-table-of-contents/">
+  <link rel="alternate" hreflang="zh-CN" href="https://polaris-ai.work/zh/gemini-table-of-contents/">
+  <link rel="alternate" hreflang="x-default" href="https://polaris-ai.work/gemini-table-of-contents/">
+  <link rel="icon" type="image/png" sizes="32x32" href="../../icons/polaris-icon-32.png?v=73794ca8">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Polaris: AI Chat Navigator">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:title" content="Gemini 长对话目录（TOC）免费浏览器插件 · Polaris">
+  <meta property="og:description" content="在 gemini.google.com 侧边栏生成 Gemini 目录（TOC）。点标题一键跳转、按关键词筛选标题，或将长回答导出为 Markdown / HTML。支持 Chrome、Edge、Firefox，本地运行，免费开始。">
+  <meta property="og:url" content="https://polaris-ai.work/zh/gemini-table-of-contents/">
+  <meta property="og:image" content="https://polaris-ai.work/assets/landing/polaris-05-platforms.jpg">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="800">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../../assets/theme.css?v=ba69e01a">
+  <link rel="stylesheet" href="../../assets/site-chrome.css">
+  <script src="../../assets/site.js"></script>
+  <link rel="stylesheet" href="../../assets/landing.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://polaris-ai.work/zh/gemini-table-of-contents/#page",
+      "url": "https://polaris-ai.work/zh/gemini-table-of-contents/",
+      "name": "Gemini 长对话目录（TOC）免费浏览器插件 · Polaris",
+      "description": "在 gemini.google.com 侧边栏生成 Gemini 目录（TOC）。点标题一键跳转、按关键词筛选标题，或将长回答导出为 Markdown / HTML。支持 Chrome、Edge、Firefox，本地运行，免费开始。",
+      "inLanguage": "zh-CN",
+      "isPartOf": { "@id": "https://polaris-ai.work/#website" },
+      "about": { "@id": "https://polaris-ai.work/#application" },
+      "primaryImageOfPage": "https://polaris-ai.work/assets/landing/polaris-05-platforms.jpg",
+      "breadcrumb": { "@id": "https://polaris-ai.work/zh/gemini-table-of-contents/#breadcrumb" },
+      "mainEntity": { "@id": "https://polaris-ai.work/zh/gemini-table-of-contents/#faq" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://polaris-ai.work/zh/gemini-table-of-contents/#breadcrumb",
+      "name": "Gemini 长对话目录",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Polaris", "item": "https://polaris-ai.work/zh/" },
+        { "@type": "ListItem", "position": 2, "name": "Gemini 长对话目录", "item": "https://polaris-ai.work/zh/gemini-table-of-contents/" }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://polaris-ai.work/zh/gemini-table-of-contents/#faq",
+      "url": "https://polaris-ai.work/zh/gemini-table-of-contents/",
+      "inLanguage": "zh-CN",
+      "name": "Gemini 长对话目录（TOC）免费浏览器插件 · Polaris",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "有没有给 Gemini 加目录 / TOC 的插件？",
+          "acceptedAnswer": { "@type": "Answer", "text": "有。Polaris: AI Chat Navigator 会在 gemini.google.com 侧边栏生成目录（提问、标题、小节），点击一项即可跳到对应内容。同一扩展也支持 ChatGPT、Claude、DeepSeek 等共 11 个平台，免费版可同时使用 2 个平台。" }
+        },
+        {
+          "@type": "Question",
+          "name": "怎样在 Gemini 长对话里快速跳到前面的某一节？",
+          "acceptedAnswer": { "@type": "Answer", "text": "安装 Polaris: AI Chat Navigator 后打开 gemini.google.com 对话，侧边栏目录会自动列出全部提问和回答标题，点击标题或输入关键词筛选即可直达对应小节。" }
+        },
+        {
+          "@type": "Question",
+          "name": "在 Gemini 上可以免费用吗？",
+          "acceptedAnswer": { "@type": "Answer", "text": "可以。免费版支持同时在 2 个已支持平台上使用，Gemini 可以是其中之一。Pro 一次买断，解锁全部 11 个平台和长对话模式。" }
+        },
+        {
+          "@type": "Question",
+          "name": "Polaris 会上传我的 Gemini 对话内容吗？",
+          "acceptedAnswer": { "@type": "Answer", "text": "不会。Polaris 只在浏览器本地读取当前打开的页面来生成目录和大纲，对话内容不会发送给开发者或任何第三方服务器。" }
+        },
+        {
+          "@type": "Question",
+          "name": "能把 Gemini 的回答导出为 Markdown 或 HTML 吗？",
+          "acceptedAnswer": { "@type": "Answer", "text": "可以。在大纲页可以复制单独一节，也可以把整条 Gemini 回答导出为 Markdown 或 HTML。" }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+<!-- site-header:start -->
+<header class="site-header">
+  <div class="nav-pill">
+    <a class="brand" href="../../zh/" aria-label="Polaris 首页">
+      <img class="brand-icon" src="../../icons/polaris-icon-96.png?v=e79cc968" alt="Polaris logo">
+      <span class="brand-name">Polaris</span>
+    </a>
+    <nav id="primary-navigation" class="header-links" data-menu-panel aria-label="Polaris 链接">
+      <a class="header-link" href="../../zh/#features">功能</a>
+      <a class="header-link" href="../../zh/#pricing">价格</a>
+      <a class="header-link" href="../../zh/faq/">常见问题</a>
+      <a class="header-link" href="../../blog/">博客</a>
+      <a class="header-link" href="../../contact/">联系我们</a>
+      <a class="header-link header-link--drawer" href="../../zh/#install">免费安装</a>
+    </nav>
+  </div>
+  <div class="header-utilities">
+    <div class="header-preferences">
+      <div class="theme-toggle" data-theme-toggle role="group" aria-label="主题" data-zh-label="主题">
+        <button class="theme-option" data-theme-option="dark" type="button" aria-label="深色" data-zh-label="深色" aria-pressed="true">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 15.2A8.4 8.4 0 0 1 8.8 4 8.5 8.5 0 1 0 20 15.2Z" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"></path></svg>
+        </button>
+        <button class="theme-option" data-theme-option="light" type="button" aria-label="浅色" data-zh-label="浅色" aria-pressed="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="3.4" fill="none" stroke="currentColor" stroke-width="1.7"></circle><path d="M12 2.5v2M12 19.5v2M4.6 4.6 6 6M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.7"></path></svg>
+        </button>
+      </div>
+    </div>
+    <a class="header-cta" href="../../zh/#install">免费安装</a>
+    <button class="header-menu-toggle" data-menu-toggle type="button" aria-controls="primary-navigation" aria-expanded="false" aria-label="打开菜单" data-zh-label="打开菜单">
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <path class="menu-line menu-line--top" d="M4 6.5h16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.75"></path>
+        <path class="menu-line menu-line--middle" d="M4 12h16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.75"></path>
+        <path class="menu-line menu-line--bottom" d="M4 17.5h16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.75"></path>
+      </svg>
+    </button>
+  </div>
+</header>
+<!-- site-header:end -->
+<main class="lp-main" id="main-content">
+  <article class="lp" lang="zh-CN">
+    <header>
+      <p class="lp-kicker">适用于 Gemini</p>
+      <h1>给 Gemini 长对话加上可点击目录</h1>
+      <p class="lp-lead">Polaris: AI Chat Navigator 是一款浏览器扩展，在 gemini.google.com 对话旁自动列出每次提问与回答标题。点一下直达对应小节，告别来回翻找。支持 Chrome、Edge、Firefox，纯本地处理，免费开始使用。</p>
+      <div class="lp-actions">
+        <a class="lp-button lp-button--primary" href="https://chromewebstore.google.com/detail/polaris-ai-chat-navigator/lkdbbnpcfkjdfnopecpbdaeegncdmajb" target="_blank" rel="noopener"><img src="../../icons/browsers/chrome.svg" alt="" width="18" height="18">添加到 Chrome</a>
+        <a class="lp-button" href="https://microsoftedge.microsoft.com/addons/detail/fiaclpfiiiphgijkinloimjidelcfhgi" target="_blank" rel="noopener"><img src="../../icons/browsers/edge.svg" alt="" width="18" height="18">Edge</a>
+        <a class="lp-button" href="https://addons.mozilla.org/zh-CN/firefox/addon/polaris-ai-chat-navigator/" target="_blank" rel="noopener"><img src="../../icons/browsers/firefox.svg" alt="" width="18" height="18">Firefox</a>
+      </div>
+      <figure class="lp-figure">
+        <img src="../../assets/landing/polaris-05-platforms.jpg" alt="Polaris 在 Gemini 等多平台侧边栏展示长对话目录" width="1280" height="800" fetchpriority="high">
+        <figcaption>Polaris 在对话旁生成可点击目录。界面以示例对话展示。</figcaption>
+      </figure>
+    </header>
+
+    <section aria-labelledby="problem-zh">
+      <h2 id="problem-zh">为什么 Gemini 长对话很难翻找</h2>
+      <p>用 Gemini 做深度调研、写方案或连续追问代码，很快就会积累几十个带标题的小节。回头查某个对比表或前面得出的结论，只能一屏屏往上滑，浏览器 Ctrl+F 又会在无关词句间乱跳。gemini.google.com 本身没有当前对话的侧边栏目录。</p>
+      <p>Polaris 直接在浏览器本地读取当前页面上的提问与标题，生成独立的侧边栏目录，点一下就能落到对应小节。</p>
+    </section>
+
+    <section aria-labelledby="features-zh">
+      <h2 id="features-zh">Gemini 目录扩展的核心能力</h2>
+      <ul class="lp-list">
+        <li><strong>Gemini 侧边栏目录（TOC）。</strong>在 gemini.google.com 侧边栏自动列出提问、标题和小节，点击即可跳到原文对应位置。</li>
+        <li><strong>标题筛选搜索。</strong>输入关键词即时过滤目录与大纲标题，快速定位目标段落。</li>
+        <li><strong>逐节大纲与导出。</strong>按小节展开阅读长回答，完整保留表格、列表、代码和图片；支持复制单节或导出为 Markdown / HTML。</li>
+        <li><strong>流式输出实时更新。</strong>Gemini 开始生成第一节时目录即刻出现，边生成边导航不丢失位置。</li>
+      </ul>
+      <figure class="lp-figure">
+        <img src="../../assets/landing/polaris-04-search.jpg" alt="在 Polaris 侧边栏目录中按关键词搜索标题" width="1280" height="800" loading="lazy">
+        <figcaption>输入关键词即时筛选标题并跳转。界面以示例对话展示。</figcaption>
+      </figure>
+      <figure class="lp-figure">
+        <img src="../../assets/landing/polaris-03-outline.jpg" alt="Polaris 大纲按小节展示长回答并支持导出" width="1280" height="800" loading="lazy">
+        <figcaption>在大纲视图按小节阅读、复制和导出。界面以示例对话展示。</figcaption>
+      </figure>
+    </section>
+
+    <section aria-labelledby="how-zh">
+      <h2 id="how-zh">一分钟在 Gemini 上用起来</h2>
+      <ol class="lp-steps">
+        <li>从 <a href="https://chromewebstore.google.com/detail/polaris-ai-chat-navigator/lkdbbnpcfkjdfnopecpbdaeegncdmajb" target="_blank" rel="noopener">Chrome 应用商店</a>、<a href="https://microsoftedge.microsoft.com/addons/detail/fiaclpfiiiphgijkinloimjidelcfhgi" target="_blank" rel="noopener">Edge 加载项</a>或 <a href="https://addons.mozilla.org/zh-CN/firefox/addon/polaris-ai-chat-navigator/" target="_blank" rel="noopener">Firefox 附加组件</a>安装 Polaris。</li>
+        <li>点击浏览器工具栏的拼图图标，将 Polaris 固定到工具栏。</li>
+        <li>打开或刷新 gemini.google.com 上的对话，侧边栏目录会自动列出提问与标题。</li>
+        <li>点击任意标题跳转，或切换到大纲逐节复制与导出。</li>
+      </ol>
+    </section>
+
+    <section aria-labelledby="plans-zh">
+      <h2 id="plans-zh">免费版与 Pro</h2>
+      <div class="lp-table-wrap">
+        <table class="lp-table">
+          <thead><tr><th scope="col"></th><th scope="col">免费版</th><th scope="col">Pro</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">平台</th><td>同时 2 个（可以包括 Gemini）</td><td>全部 11 个已支持平台</td></tr>
+            <tr><th scope="row">目录</th><td>页面已加载的消息</td><td>另含长对话模式保留的更早消息</td></tr>
+            <tr><th scope="row">目录、大纲、搜索</th><td>包含</td><td>包含</td></tr>
+            <tr><th scope="row">Markdown / HTML 导出</th><td>每天最多成功导出 3 次</td><td>不限次数</td></tr>
+            <tr><th scope="row">价格</th><td>免费，无需支付信息</td><td>Pro 一次买断，中国大陆地区为人民币 42 元，其他地区为 US$7.99。</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section aria-labelledby="privacy-zh">
+      <h2 id="privacy-zh">Gemini 对话留在本地浏览器</h2>
+      <p>Polaris 仅在浏览器本地根据你当前打开的页面生成目录和大纲，不会把你的 Gemini 对话上传给开发者或任何第三方，也不会索要你的 Google 账号密码。详见<a href="../../privacy.html">隐私政策</a>。</p>
+    </section>
+
+    <section class="lp-faq" aria-labelledby="faq-zh">
+      <h2 id="faq-zh">常见问题</h2>
+      <details><summary>有没有给 Gemini 加目录 / TOC 的插件？</summary><p>有。Polaris: AI Chat Navigator 会在 gemini.google.com 侧边栏生成目录（提问、标题、小节），点击一项即可跳到对应内容。同一扩展也支持 ChatGPT、Claude、DeepSeek 等共 11 个平台，免费版可同时使用 2 个平台。</p></details>
+      <details><summary>怎样在 Gemini 长对话里快速跳到前面的某一节？</summary><p>安装 Polaris: AI Chat Navigator 后打开 gemini.google.com 对话，侧边栏目录会自动列出全部提问和回答标题，点击标题或输入关键词筛选即可直达对应小节。</p></details>
+      <details><summary>在 Gemini 上可以免费用吗？</summary><p>可以。免费版支持同时在 2 个已支持平台上使用，Gemini 可以是其中之一。Pro 一次买断，解锁全部 11 个平台和长对话模式。</p></details>
+      <details><summary>Polaris 会上传我的 Gemini 对话内容吗？</summary><p>不会。Polaris 只在浏览器本地读取当前打开的页面来生成目录和大纲，对话内容不会发送给开发者或任何第三方服务器。</p></details>
+      <details><summary>能把 Gemini 的回答导出为 Markdown 或 HTML 吗？</summary><p>可以。在大纲页可以复制单独一节，也可以把整条 Gemini 回答导出为 Markdown 或 HTML。</p></details>
+    </section>
+
+    <p class="lp-related">也在用其他平台？查看 <a href="../chatgpt-table-of-contents/">ChatGPT 长对话目录</a>、<a href="../claude-conversation-navigator/">Claude 对话导航</a>、<a href="../deepseek-table-of-contents/">DeepSeek 长对话目录</a>、<a href="../faq/">常见问题</a>或<a href="../#platforms">完整支持列表</a>。</p>
+  </article>
+</main>
+<!-- site-footer:start -->
+<footer class="site-footer" id="footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="footer-brand-link" href="../../zh/" aria-label="Polaris 首页"><img src="../../icons/polaris-icon-96.png?v=e79cc968" width="36" height="36" alt="Polaris logo"><span>Polaris</span></a>
+        <p class="footer-description">长篇 AI 对话，一键跳转。</p>
+        <a class="footer-email" href="mailto:support@polaris-ai.work">support@polaris-ai.work</a>
+      </div>
+      <nav class="footer-nav" aria-label="产品"><h2>产品</h2>
+        <ul>
+          <li><a href="../../zh/#capabilities">工作原理</a></li><li><a href="../../zh/#features">功能介绍</a></li><li><a href="../../zh/#platforms">支持平台</a></li><li><a href="../../zh/chatgpt-table-of-contents/">ChatGPT 长对话目录</a></li><li><a href="../../zh/claude-conversation-navigator/">Claude 对话导航</a></li><li><a href="../../zh/gemini-table-of-contents/">Gemini 长对话目录</a></li><li><a href="../../zh/deepseek-table-of-contents/">DeepSeek 长对话目录</a></li><li><a href="../../zh/faq/">常见问题</a></li><li><a href="../../release-notes/">版本说明</a></li>
+        </ul>
+      </nav>
+      <nav class="footer-nav" aria-label="安装与帮助"><h2>安装与帮助</h2>
+        <ul>
+          <li><a href="https://chromewebstore.google.com/detail/polaris-ai-chat-navigator/lkdbbnpcfkjdfnopecpbdaeegncdmajb" target="_blank" rel="noreferrer">安装 Chrome 版</a></li>
+          <li><a href="https://microsoftedge.microsoft.com/addons/detail/fiaclpfiiiphgijkinloimjidelcfhgi" target="_blank" rel="noreferrer">安装 Edge 版</a></li>
+          <li><a href="https://addons.mozilla.org/en-US/firefox/addon/polaris-ai-chat-navigator/" target="_blank" rel="noreferrer">安装 Firefox 版</a></li>
+          <li><a href="../../zh/#install">本地安装</a></li>
+          <li><a href="https://github.com/Jeffery-Ho/Polaris-AI-Chat-Navigator/issues" target="_blank" rel="noreferrer">GitHub Issues</a></li>
+          <li><a href="../../contact/">联系我们</a></li>
+        </ul>
+      </nav>
+      <nav class="footer-nav" aria-label="法律信息"><h2>法律信息</h2>
+        <ul>
+          <li><a href="../../privacy.html">隐私政策</a></li>
+          <li><a href="../../safety.html">安全说明</a></li>
+          <li><a href="../../terms.html">使用条款</a></li>
+          <li><a href="../../refund.html">退款政策</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-bottom-start">
+        <p>© 2026 Polaris</p>
+        <p><a class="footer-icp" href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">粤ICP备2026142293号</a></p>
+        <div class="language-control" data-language-control>
+          <button class="language-toggle" data-language-toggle type="button" aria-expanded="false" aria-haspopup="listbox" aria-label="语言" data-zh-label="语言">
+            <svg class="language-toggle-icon" viewBox="0 0 1024 1024" aria-hidden="true" focusable="false"><path d="M938.666667 981.333333c-17.066667 0-29.866667-8.533333-38.4-25.6l-59.733334-119.466666h-277.333333l-59.733333 119.466666c-8.533333 21.333333-34.133333 29.866667-55.466667 17.066667-25.6-8.533333-34.133333-34.133333-21.333333-51.2l72.533333-140.8 145.066667-290.133333c12.8-21.333333 34.133333-38.4 59.733333-38.4s46.933333 12.8 59.733333 38.4l145.066667 290.133333 72.533333 140.8c8.533333 21.333333 0 46.933333-17.066666 55.466667-12.8 4.266667-17.066667 4.266667-25.6 4.266666z m-332.8-226.133333h192l-98.133334-192-93.866666 192zM85.333333 844.8c-17.066667 0-29.866667-8.533333-38.4-25.6-8.533333-21.333333 0-46.933333 21.333334-55.466667 93.866667-46.933333 179.2-110.933333 247.466666-187.733333-46.933333-64-85.333333-128-110.933333-192-8.533333-21.333333 4.266667-46.933333 25.6-55.466667 21.333333-8.533333 46.933333 4.266667 55.466667 25.6 21.333333 51.2 46.933333 102.4 81.066666 149.333334 59.733333-85.333333 102.4-179.2 128-281.6H85.333333c-25.6 0-42.666667-17.066667-42.666666-42.666667s17.066667-42.666667 42.666666-42.666667h243.2V85.333333c0-25.6 17.066667-42.666667 42.666667-42.666666s42.666667 17.066667 42.666667 42.666666v51.2h238.933333c25.6 0 42.666667 17.066667 42.666667 42.666667s-17.066667 42.666667-42.666667 42.666667h-68.266667c-25.6 128-85.333333 247.466667-162.133333 349.866666l25.6 25.6c17.066667 17.066667 17.066667 42.666667 0 59.733334-17.066667 17.066667-42.666667 17.066667-59.733333 0l-17.066667-17.066667c-72.533333 81.066667-162.133333 149.333333-264.533333 200.533333-8.533333 0-17.066667 4.266667-21.333334 4.266667z" fill="currentColor"></path></svg>
+            <span data-language-current>简体中文</span>
+            <svg class="language-toggle-chevron" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"></path></svg>
+          </button>
+          <div class="language-menu" data-language-menu role="listbox" aria-label="语言">
+            <button class="language-option" data-language-option="en" type="button" role="option" aria-selected="false">English</button>
+            <button class="language-option" data-language-option="zh-CN" type="button" role="option" aria-selected="true">简体中文</button>
+          </div>
+        </div>
+      </div>
+      <p>Made with <svg class="footer-heart" viewBox="0 0 24 24" width="13" height="13" aria-hidden="true" focusable="false"><path d="M12 21 3.5 12.5a5.3 5.3 0 0 1 7.5-7.5L12 6l1-1a5.3 5.3 0 0 1 7.5 7.5Z"></path></svg><span class="sr-only">love</span> <a href="https://x.com/JefferyHo_" target="_blank" rel="noreferrer">Jeffery Ho</a></p>
+    </div>
+  </div>
+</footer>
+<!-- site-footer:end -->
+</body>
+</html>

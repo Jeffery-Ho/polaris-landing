@@ -2,116 +2,144 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://polaris-ai.work/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://polaris-ai.work/"/>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://polaris-ai.work/zh/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://polaris-ai.work/"/>
   </url>
   <url>
     <loc>https://polaris-ai.work/zh/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://polaris-ai.work/"/>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://polaris-ai.work/zh/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://polaris-ai.work/"/>
   </url>
   <url>
     <loc>https://polaris-ai.work/chatgpt-table-of-contents/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://polaris-ai.work/chatgpt-table-of-contents/"/>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://polaris-ai.work/zh/chatgpt-table-of-contents/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://polaris-ai.work/chatgpt-table-of-contents/"/>
   </url>
   <url>
     <loc>https://polaris-ai.work/zh/chatgpt-table-of-contents/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://polaris-ai.work/chatgpt-table-of-contents/"/>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://polaris-ai.work/zh/chatgpt-table-of-contents/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://polaris-ai.work/chatgpt-table-of-contents/"/>
   </url>
   <url>
     <loc>https://polaris-ai.work/claude-conversation-navigator/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://polaris-ai.work/claude-conversation-navigator/"/>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://polaris-ai.work/zh/claude-conversation-navigator/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://polaris-ai.work/claude-conversation-navigator/"/>
   </url>
   <url>
     <loc>https://polaris-ai.work/zh/claude-conversation-navigator/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://polaris-ai.work/claude-conversation-navigator/"/>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://polaris-ai.work/zh/claude-conversation-navigator/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://polaris-ai.work/claude-conversation-navigator/"/>
   </url>
   <url>
+    <loc>https://polaris-ai.work/gemini-table-of-contents/</loc>
+    <lastmod>2026-12-10</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://polaris-ai.work/gemini-table-of-contents/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://polaris-ai.work/zh/gemini-table-of-contents/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://polaris-ai.work/gemini-table-of-contents/"/>
+  </url>
+  <url>
+    <loc>https://polaris-ai.work/zh/gemini-table-of-contents/</loc>
+    <lastmod>2026-12-10</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://polaris-ai.work/gemini-table-of-contents/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://polaris-ai.work/zh/gemini-table-of-contents/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://polaris-ai.work/gemini-table-of-contents/"/>
+  </url>
+  <url>
+    <loc>https://polaris-ai.work/deepseek-table-of-contents/</loc>
+    <lastmod>2026-12-10</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://polaris-ai.work/deepseek-table-of-contents/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://polaris-ai.work/zh/deepseek-table-of-contents/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://polaris-ai.work/deepseek-table-of-contents/"/>
+  </url>
+  <url>
+    <loc>https://polaris-ai.work/zh/deepseek-table-of-contents/</loc>
+    <lastmod>2026-12-10</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://polaris-ai.work/deepseek-table-of-contents/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://polaris-ai.work/zh/deepseek-table-of-contents/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://polaris-ai.work/deepseek-table-of-contents/"/>
+  </url>
+  <url>
     <loc>https://polaris-ai.work/privacy.html</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://polaris-ai.work/privacy.html"/>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://polaris-ai.work/privacy.html?lang=zh-CN"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://polaris-ai.work/privacy.html"/>
   </url>
   <url>
     <loc>https://polaris-ai.work/terms.html</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://polaris-ai.work/terms.html"/>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://polaris-ai.work/terms.html?lang=zh-CN"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://polaris-ai.work/terms.html"/>
   </url>
   <url>
     <loc>https://polaris-ai.work/safety.html</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://polaris-ai.work/safety.html"/>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://polaris-ai.work/safety.html?lang=zh-CN"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://polaris-ai.work/safety.html"/>
   </url>
   <url>
     <loc>https://polaris-ai.work/refund.html</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://polaris-ai.work/refund.html"/>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://polaris-ai.work/refund.html?lang=zh-CN"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://polaris-ai.work/refund.html"/>
   </url>
   <url>
     <loc>https://polaris-ai.work/release-notes/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://polaris-ai.work/release-notes/"/>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://polaris-ai.work/release-notes/?lang=zh-CN"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://polaris-ai.work/release-notes/"/>
   </url>
   <url>
     <loc>https://polaris-ai.work/blog/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://polaris-ai.work/blog/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://polaris-ai.work/blog/"/>
   </url>
   <url>
     <loc>https://polaris-ai.work/blog/why-i-built-polaris/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://polaris-ai.work/blog/why-i-built-polaris/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://polaris-ai.work/blog/why-i-built-polaris/"/>
   </url>
   <url>
     <loc>https://polaris-ai.work/contact/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://polaris-ai.work/contact/"/>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://polaris-ai.work/contact/?lang=zh-CN"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://polaris-ai.work/contact/"/>
   </url>
   <url>
     <loc>https://polaris-ai.work/faq/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://polaris-ai.work/faq/"/>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://polaris-ai.work/zh/faq/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://polaris-ai.work/faq/"/>
   </url>
   <url>
     <loc>https://polaris-ai.work/zh/faq/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://polaris-ai.work/faq/"/>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://polaris-ai.work/zh/faq/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://polaris-ai.work/faq/"/>
   </url>
   <url>
     <loc>https://polaris-ai.work/llms.txt</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-10</lastmod>
   </url>
 </urlset>

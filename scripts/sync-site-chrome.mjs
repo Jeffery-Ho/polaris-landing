@@ -24,6 +24,10 @@ const pages = [
   ["zh/chatgpt-table-of-contents/index.html", "../../", "zh-CN"],
   ["claude-conversation-navigator/index.html", "../", "en"],
   ["zh/claude-conversation-navigator/index.html", "../../", "zh-CN"],
+  ["gemini-table-of-contents/index.html", "../", "en"],
+  ["zh/gemini-table-of-contents/index.html", "../../", "zh-CN"],
+  ["deepseek-table-of-contents/index.html", "../", "en"],
+  ["zh/deepseek-table-of-contents/index.html", "../../", "zh-CN"],
   ["blog/why-i-built-polaris/index.html", "../../", "en"]
 ];
 

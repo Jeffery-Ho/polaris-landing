@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-10
+
+- SEO / 专题页 CTR 优化：更新 `/chatgpt-table-of-contents/`、`/zh/chatgpt-table-of-contents/`、`/claude-conversation-navigator/`、`/zh/claude-conversation-navigator/` 的 `<title>`、`meta description`、Open Graph 与 JSON-LD（`WebPage` / `FAQPage`），将 `TOC` 与 `Free Chrome Extension / 免费浏览器插件` 等高意图关键词前置，提升搜索结果点击率。
+- SEO / 新增 Gemini 与 DeepSeek 专题页：按现有独立双语 URL 结构新增 `/gemini-table-of-contents/`、`/zh/gemini-table-of-contents/`、`/deepseek-table-of-contents/`、`/zh/deepseek-table-of-contents/`（含双向 `hreflang`、`canonical`、`WebPage` / `BreadcrumbList` / `FAQPage` JSON-LD、三浏览器安装入口与 FAQ）；同步接入 `sitemap.xml`、全站页脚（`scripts/site-chrome.mjs` / `index.html` / `zh/index.html`）、专题页互链、`llms.txt`、部署白名单（`deploy/release.sh` / `deploy/preview.sh`）及 `test/seo.test.js` / `test/ecs-deployment.test.js`。
+- 验证：执行 `node scripts/sync-site-chrome.mjs && node scripts/sync-release-notes.mjs && node scripts/build-zh.mjs && node scripts/sync-sitemap.mjs` 并运行 `node --test test/*.test.js`（27/27 通过）。
+
 ## 2026-12-08
 
 - SEO / 独立中文内页：将 `/chatgpt-table-of-contents/`、`/claude-conversation-navigator/`、`/faq/` 拆分为独立英文与中文网址（新增 `/zh/chatgpt-table-of-contents/`、`/zh/claude-conversation-navigator/`、`/zh/faq/`），不再通过 JS 隐藏 DOM 或 `?lang=zh-CN` 切换语言；同步双向 `hreflang`、`canonical`、中文 `WebPage`/`BreadcrumbList`/`FAQPage` JSON-LD、`sitemap.xml` 与 `/zh/` 站内链接；`assets/site.js` 对带 `data-page-locale` 的页面改为按 `hreflang` 跳转并兼容旧 `?lang=` 链接。
