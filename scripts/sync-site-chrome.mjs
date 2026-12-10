@@ -28,6 +28,8 @@ const pages = [
   ["zh/gemini-table-of-contents/index.html", "../../", "zh-CN"],
   ["deepseek-table-of-contents/index.html", "../", "en"],
   ["zh/deepseek-table-of-contents/index.html", "../../", "zh-CN"],
+  ["blog/chatgpt-navigator-disappeared/index.html", "../../", "en"],
+  ["zh/blog/chatgpt-navigator-disappeared/index.html", "../../../", "zh-CN"],
   ["blog/why-i-built-polaris/index.html", "../../", "en"]
 ];
 

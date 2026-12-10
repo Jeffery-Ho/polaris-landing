@@ -59,11 +59,19 @@ export function chineseOnlyAlternates(canonical) {
   ];
 }
 
+export function englishOnlyAlternates(canonical) {
+  return [
+    { hreflang: "en", href: canonical },
+    { hreflang: "x-default", href: canonical }
+  ];
+}
+
 const homeAlternates = dedicatedAlternates("");
 const chatgptAlternates = dedicatedAlternates("chatgpt-table-of-contents");
 const claudeAlternates = dedicatedAlternates("claude-conversation-navigator");
 const geminiAlternates = dedicatedAlternates("gemini-table-of-contents");
 const deepseekAlternates = dedicatedAlternates("deepseek-table-of-contents");
+const blogNavigatorAlternates = dedicatedAlternates("blog/chatgpt-navigator-disappeared");
 const faqAlternates = dedicatedAlternates("faq");
 
 export const SITEMAP_PAGES = [
@@ -83,6 +91,8 @@ export const SITEMAP_PAGES = [
   { loc: `${ORIGIN}/refund.html`, files: ["refund.html"], alternates: bilingualAlternates(`${ORIGIN}/refund.html`) },
   { loc: `${ORIGIN}/release-notes/`, files: ["release-notes/index.html", "assets/release-notes.js"], alternates: bilingualAlternates(`${ORIGIN}/release-notes/`) },
   { loc: `${ORIGIN}/blog/`, files: ["blog/index.html"], alternates: chineseOnlyAlternates(`${ORIGIN}/blog/`) },
+  { loc: `${ORIGIN}/blog/chatgpt-navigator-disappeared/`, files: ["blog/chatgpt-navigator-disappeared/index.html"], alternates: blogNavigatorAlternates },
+  { loc: `${ORIGIN}/zh/blog/chatgpt-navigator-disappeared/`, files: ["zh/blog/chatgpt-navigator-disappeared/index.html"], alternates: blogNavigatorAlternates },
   { loc: `${ORIGIN}/blog/why-i-built-polaris/`, files: ["blog/why-i-built-polaris/index.html"], alternates: chineseOnlyAlternates(`${ORIGIN}/blog/why-i-built-polaris/`) },
   { loc: `${ORIGIN}/contact/`, files: ["contact/index.html"], alternates: bilingualAlternates(`${ORIGIN}/contact/`) },
   { loc: `${ORIGIN}/faq/`, files: ["faq/index.html", "scripts/faq-data.mjs"], alternates: faqAlternates },
@@ -94,6 +104,8 @@ export function hreflangHtml(canonical, mode = "bilingual") {
   let alternates;
   if (mode === "zh-only") {
     alternates = chineseOnlyAlternates(canonical);
+  } else if (mode === "en-only") {
+    alternates = englishOnlyAlternates(canonical);
   } else if (mode === "dedicated") {
     const slug = canonical.replace(`${ORIGIN}/`, "").replace(/^zh\//, "").replace(/\/$/, "");
     alternates = dedicatedAlternates(slug);

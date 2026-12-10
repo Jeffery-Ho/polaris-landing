@@ -2,6 +2,8 @@
 
 ## 2026-12-10
 
+- Blog / GEO：新增面向长尾排错词的中英文双语文章 `/blog/chatgpt-navigator-disappeared/` 与 `/zh/blog/chatgpt-navigator-disappeared/`（`Why the ChatGPT Conversation Navigator Disappears on Long Chats` / `ChatGPT 长对话右侧导航消失怎么办？原因与解决办法`），篇首加入 GEO 友好摘要卡片（`.blog-summary`），聚焦右侧导航消失与长对话 `Ctrl+F` 失效场景并与主专题页互补；同步更新 `blog/index.html`、`assets/blog.css`、`scripts/sitemap.mjs`、`sitemap.xml`、`scripts/sync-site-chrome.mjs`、`llms.txt` 与 `test/seo.test.js`。
+- 验证：执行 `node scripts/sync-site-chrome.mjs && node scripts/sync-sitemap.mjs` 并运行 `node --test test/*.test.js`（27/27 通过）。
 - SEO / 专题页 CTR 优化：更新 `/chatgpt-table-of-contents/`、`/zh/chatgpt-table-of-contents/`、`/claude-conversation-navigator/`、`/zh/claude-conversation-navigator/` 的 `<title>`、`meta description`、Open Graph 与 JSON-LD（`WebPage` / `FAQPage`），将 `TOC` 与 `Free Chrome Extension / 免费浏览器插件` 等高意图关键词前置，提升搜索结果点击率。
 - SEO / 新增 Gemini 与 DeepSeek 专题页：按现有独立双语 URL 结构新增 `/gemini-table-of-contents/`、`/zh/gemini-table-of-contents/`、`/deepseek-table-of-contents/`、`/zh/deepseek-table-of-contents/`（含双向 `hreflang`、`canonical`、`WebPage` / `BreadcrumbList` / `FAQPage` JSON-LD、三浏览器安装入口与 FAQ）；同步接入 `sitemap.xml`、全站页脚（`scripts/site-chrome.mjs` / `index.html` / `zh/index.html`）、专题页互链、`llms.txt`、部署白名单（`deploy/release.sh` / `deploy/preview.sh`）及 `test/seo.test.js` / `test/ecs-deployment.test.js`。
 - 验证：执行 `node scripts/sync-site-chrome.mjs && node scripts/sync-release-notes.mjs && node scripts/build-zh.mjs && node scripts/sync-sitemap.mjs` 并运行 `node --test test/*.test.js`（27/27 通过）。

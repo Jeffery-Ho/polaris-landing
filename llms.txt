@@ -51,4 +51,5 @@ Polaris also works on the other supported AI chat sites listed below, and is ava
 - [Security](https://polaris-ai.work/safety.html): Permissions and security practices.
 - [Refund policy](https://polaris-ai.work/refund.html): Voluntary 14-day refund for unactivated licenses.
 - [Contact](https://polaris-ai.work/contact/): Support channels.
-- [Founder's blog](https://polaris-ai.work/blog/): The story behind Polaris.
+- [Founder's blog](https://polaris-ai.work/blog/): The story behind Polaris and guides for long AI chats.
+- [ChatGPT navigator disappeared guide](https://polaris-ai.work/blog/chatgpt-navigator-disappeared/): Why ChatGPT's built-in right-side navigator disappears on long chats and how to restore one-click navigation locally.
