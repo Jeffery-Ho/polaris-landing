@@ -2,6 +2,7 @@
 
 ## 2026-12-10
 
+- 英文首页的 Open Graph 分享图改为完整首屏截图，为 Notion 等近方形卡片留出裁切余量。验证：`node --test test/*.test.js`（27 项通过），并核对卡片尺寸下的画面。
 - Blog / GEO：新增面向长尾排错词的中英文双语文章 `/blog/chatgpt-navigator-disappeared/` 与 `/zh/blog/chatgpt-navigator-disappeared/`（`Why the ChatGPT Conversation Navigator Disappears on Long Chats` / `ChatGPT 长对话右侧导航消失怎么办？原因与解决办法`），篇首加入 GEO 友好摘要卡片（`.blog-summary`），聚焦右侧导航消失与长对话 `Ctrl+F` 失效场景并与主专题页互补；同步更新 `blog/index.html`、`assets/blog.css`、`scripts/sitemap.mjs`、`sitemap.xml`、`scripts/sync-site-chrome.mjs`、`llms.txt` 与 `test/seo.test.js`。
 - 验证：执行 `node scripts/sync-site-chrome.mjs && node scripts/sync-sitemap.mjs` 并运行 `node --test test/*.test.js`（27/27 通过）。
 - SEO / 专题页 CTR 优化：更新 `/chatgpt-table-of-contents/`、`/zh/chatgpt-table-of-contents/`、`/claude-conversation-navigator/`、`/zh/claude-conversation-navigator/` 的 `<title>`、`meta description`、Open Graph 与 JSON-LD（`WebPage` / `FAQPage`），将 `TOC` 与 `Free Chrome Extension / 免费浏览器插件` 等高意图关键词前置，提升搜索结果点击率。
