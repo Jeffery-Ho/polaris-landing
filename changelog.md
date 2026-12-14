@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-12-14
+
+- 同步扩展 `1.10.0` 版本与最新 Free/Pro 付费卡点及功能描述：
+  - 更新 `site-version.json`（`1.10.0`）与 `index.html` / `zh/index.html`、`llms.txt` 的 JSON-LD `softwareVersion`、`featureList` 与 `Offer` 描述。
+  - 更新首页 `#pricing` Free 与 Pro 对比卡片：Free 标注自动绑定前 2 个平台、可拖拽页内入口、搜索范围筛选、每日 1 次长对话模式免费体验、每对话 3 个星标、每日 1 次续聊上下文/PDF 体验与每日 3 次文件导出；Pro 标注全部 11 个平台、无限长对话、无限星标与「仅星标」局部精选导出及不限次数续聊/PDF/文件导出。
+  - 更新 `scripts/faq-data.mjs` 并运行 `scripts/sync-faq.mjs`、`scripts/sync-release-notes.mjs`、`scripts/build-zh.mjs` 与 `scripts/sync-sitemap.mjs` 同步生成 `/faq/`、`/zh/faq/`、`/release-notes/`、`assets/release-notes.js`、`zh/index.html` 与 `sitemap.xml`。
+  - 更新 `index.html` 与 `zh/index.html` 的「从你已经在用的对话开始 / Start with the chat you already use」板块：改为 1120px 宽度的 2×2 卡片网格，展示 ChatGPT、Claude、Gemini、DeepSeek 四大主力平台图标、域名徽标与交互引导入口（匹配全站 Polaris Clay 卡片视觉语言）。
+  - 验证：运行 `node --test test/*.test.js` 全部通过。
+
 ## 2026-12-10
 
 - 英文首页的 Open Graph 分享图改为完整首屏截图，为 Notion 等近方形卡片留出裁切余量。验证：`node --test test/*.test.js`（27 项通过），并核对卡片尺寸下的画面。

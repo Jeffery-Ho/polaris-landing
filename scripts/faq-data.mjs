@@ -47,11 +47,11 @@ export const faqItems = {
   s1: {
     en: {
       q: "Why doesn't Ctrl+F find anything in a long ChatGPT chat?",
-      a: "In very long chats the page often only mounts part of the messages, so the browser's find command searches only what is currently loaded. Use Polaris to filter headings and sections by keyword in the Table of Contents or Outline, then jump to a match."
+      a: "In very long chats the page often only mounts part of the messages, so the browser's find command searches only what is currently loaded. Use Polaris to filter by questions, replies, body text, or pinned items in the Table of Contents and Outline, step through matches one by one, and try Long conversation mode to search retained earlier messages."
     },
     zh: {
       q: "为什么在长 ChatGPT 对话里 Ctrl+F 搜不到？",
-      a: "超长对话里页面往往只挂载一部分消息；浏览器查找只搜当前已加载内容。用 Polaris 在目录/大纲里按关键词筛选标题和小节再跳转。"
+      a: "超长对话里页面往往只挂载一部分消息，浏览器查找只搜当前已加载内容。用 Polaris 可按提问、回答、正文或星标筛选并逐条步进跳转；开启长对话模式后还能搜索保留下来的更早消息。"
     }
   },
   s2: {
@@ -87,11 +87,11 @@ export const faqItems = {
   l1: {
     en: {
       q: "Earlier messages in a very long chat do not appear in the table of contents. What can I do?",
-      a: "Polaris Free mainly covers messages already loaded on the page. Polaris Pro Long conversation mode keeps more earlier messages on the current page so you can jump to them. It does not enlarge the AI's context window. Retained messages live only in the current page's memory; they are cleared when you refresh or switch chats, and they are not written to disk, synced, or uploaded."
+      a: "Polaris Free covers messages already loaded on the page and includes a free Long conversation mode trial on 1 long chat per day. Polaris Pro unlocks unlimited Long conversation mode to keep earlier messages across all chats. It does not enlarge the AI's context window. Retained messages live only in the current page's memory; they are cleared when you refresh or switch chats, and they are not written to disk, synced, or uploaded."
     },
     zh: {
       q: "超长对话里更早的消息进不了目录怎么办？",
-      a: "Polaris 免费版主要覆盖页面已加载的消息；开启 Polaris Pro 长对话模式后，可在当前页保留更多早先消息便于目录跳转（不扩大 AI 上下文）。保留的消息仅存于当前页内存，刷新或切换会话即清除，不写磁盘、不同步、不上传。"
+      a: "Polaris 免费版覆盖页面已加载消息，并每日提供 1 次长对话模式免费体验；购买 Polaris Pro 可在所有超长对话中不限次数开启（不扩大 AI 上下文）。保留的消息仅存于当前页内存，刷新或切换会话即清除，不写磁盘、不同步、不上传。"
     }
   },
   l2: {
@@ -117,11 +117,11 @@ export const faqItems = {
   e1: {
     en: {
       q: "How do I export a ChatGPT conversation as Markdown or HTML?",
-      a: "In the Polaris Outline you can copy a single section or export the loaded conversation as Markdown or HTML. The free plan allows up to 3 successful exports per day; Pro is unlimited. Export runs locally in your browser and is not uploaded."
+      a: "In the Polaris Outline you can copy a single section, print/save to PDF, generate a Context Handoff bundle, or export as Markdown or HTML. The free plan includes up to 3 Markdown or HTML exports per day plus 1 daily Handoff or PDF trial; Pro unlocks unlimited exports, PDF print views, Handoff, and Pinned-only exports. Everything runs locally in your browser."
     },
     zh: {
       q: "怎么把 ChatGPT 对话导出成 Markdown 或 HTML？",
-      a: "在 Polaris 的大纲中可复制单节，或将已加载的对话内容导出为 Markdown 或 HTML。Polaris 免费版每天最多成功导出 3 次，Pro 不限次数；导出全程在浏览器本地完成，不会上传。"
+      a: "在 Polaris 的大纲中可复制单节、打印另存为 PDF、一键生成续聊上下文，或导出为 Markdown / HTML。免费版每日可导出 3 次文件并共享 1 次续聊或 PDF 体验；Pro 解锁无限次全部导出、PDF 与「仅星标」局部精选导出，全程本地完成不上传。"
     }
   },
   e2: {
@@ -137,11 +137,11 @@ export const faqItems = {
   e3: {
     en: {
       q: "How do I continue the conversation in another AI after exporting?",
-      a: "The Polaris export dialog includes a continuation prompt you can copy. Paste the exported Markdown into a new AI chat or a notes app to continue."
+      a: "Click Handoff in the Polaris Outline toolbar (or copy the continuation prompt in the export dialog) to package the conversation context with a ready-to-paste recap prompt for a new AI chat."
     },
     zh: {
       q: "导出后怎么在另一个 AI 里接着聊？",
-      a: "Polaris 的导出对话框内置可复制的续聊提示词，将导出的 Markdown 粘贴进新的 AI 对话或笔记工具即可接着聊。"
+      a: "点击 Polaris 大纲顶栏的「续聊上下文」（或在导出弹窗复制续聊提示词），即可连同精简 Markdown 上下文与开场指令一键复制，直接粘贴进新对话接着聊。"
     }
   },
   what: {
@@ -187,11 +187,11 @@ export const faqItems = {
   free: {
     en: {
       q: "Is Polaris free?",
-      a: "Yes. Polaris is free to use on two platforms at a time, with up to 3 successful exports per day. Polaris Pro is a one-time purchase that unlocks every supported platform, unlimited exports, and Long conversation mode, which keeps earlier messages of very long chats in the table of contents. Pro costs US$7.99, or CN¥42 in mainland China."
+      a: "Yes. Polaris Free automatically enables your first 2 platforms, includes 1 free Long conversation mode trial per day, up to 3 pins per chat, 1 daily Handoff or PDF trial, and up to 3 Markdown or HTML exports per day. Polaris Pro is a one-time purchase (US$7.99 worldwide, or CN¥42 in mainland China) that unlocks all 11 platforms, unlimited Long chats, unlimited pins with Pinned-only exports, and unlimited Handoff, PDF, and exports."
     },
     zh: {
       q: "Polaris 免费吗？",
-      a: "可以免费使用。Polaris 免费版可同时在 2 个平台上使用，每天最多成功导出 3 次。Polaris Pro 一次买断，解锁全部已支持平台、不限次数导出和长对话模式，在超长对话里保留更早的消息、用目录跳转。中国大陆地区为人民币 42 元，其他地区为 US$7.99。"
+      a: "可以免费使用。Polaris 免费版自动启用前 2 个常用平台，每日提供 1 次长对话模式体验、每对话 3 个星标、每日 1 次续聊上下文或 PDF 体验及 3 次文件导出。Polaris Pro 一次买断（中国大陆 ¥42，其他地区 US$7.99），解锁全部 11 个平台、无限长对话、无限星标与「仅星标」局部导出及不限次数续聊/PDF/文件导出。"
     }
   },
   devices: {
