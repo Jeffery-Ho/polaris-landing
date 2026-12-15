@@ -47,11 +47,11 @@ export const faqItems = {
   s1: {
     en: {
       q: "Why doesn't Ctrl+F find anything in a long ChatGPT chat?",
-      a: "In very long chats the page often only mounts part of the messages, so the browser's find command searches only what is currently loaded. Use Polaris to filter by questions, replies, body text, or pinned items in the Table of Contents and Outline, step through matches one by one, and try Long conversation mode to search retained earlier messages."
+      a: "In very long chats the page often only mounts part of the messages, so the browser's find command searches only what is currently loaded. Use Polaris to filter by questions, AI replies, or pinned items while searching loaded page text in the Table of Contents and Outline, step through matches one by one, and try Long conversation mode to search retained earlier messages."
     },
     zh: {
       q: "为什么在长 ChatGPT 对话里 Ctrl+F 搜不到？",
-      a: "超长对话里页面往往只挂载一部分消息，浏览器查找只搜当前已加载内容。用 Polaris 可按提问、回答、正文或星标筛选并逐条步进跳转；开启长对话模式后还能搜索保留下来的更早消息。"
+      a: "超长对话里页面往往只挂载一部分消息，浏览器查找只搜当前已加载内容。用 Polaris 可直接检索页面正文，并按提问、回答或星标筛选并逐条步进跳转；开启长对话模式后还能搜索保留下来的更早消息。"
     }
   },
   s2: {

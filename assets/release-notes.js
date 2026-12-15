@@ -2,12 +2,12 @@
 export const RELEASE_NOTES = Object.freeze([
   {
     "version": "1.10.0",
-    "date": "2026-12-14",
+    "date": "2026-12-15",
     "en": {
       "title": "Quick in-page launcher, scoped search, and pinned handoff",
       "changes": [
         "Added a draggable Polaris pill on supported chats showing live turn, section, and memory metrics, plus a Preferences toggle.",
-        "Added scope filters (You / AI / Body / Pinned) and occurrence navigation (< 1 / N >), paragraph-anchored Outline scrolling, and Free daily 1-chat long conversation trial.",
+        "Added scope filters (You / AI / Pinned) and occurrence navigation (< 1 / N >), paragraph-anchored Outline scrolling, and Free daily 1-chat long conversation trial.",
         "Added per-chat pinning (up to 3/chat on Free) with Pro pinned-only exports, daily Handoff/PDF trial with unlimited Pro unlock, and printable PDF layout."
       ]
     },
@@ -15,7 +15,7 @@ export const RELEASE_NOTES = Object.freeze([
       "title": "页内快捷入口、范围检索与星标续聊上线",
       "changes": [
         "支持在长对话右下角显示可拖拽的 Polaris 悬浮入口，实时呈现问答、小节与长对话优化数据，可在偏好设置中开关。",
-        "新增提问/回答/正文/星标筛选、逐条匹配步进（< 1 / N >）、大纲段落锚点稳固防跳动，以及 Free 每日 1 次长对话模式免费体验。",
+        "新增提问/回答/星标筛选（均支持搜页面正文）、逐条匹配步进（< 1 / N >）、大纲段落锚点稳固防跳动，以及 Free 每日 1 次长对话模式免费体验。",
         "支持按对话星标（Free 每对话限 3 个，Pro 无限）、每日 1 次一键续聊上下文或打印另存为 PDF 体验，买断 Pro 解锁无限使用与「★ 仅星标」局部导出。"
       ]
     }
