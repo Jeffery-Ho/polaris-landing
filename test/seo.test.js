@@ -193,8 +193,13 @@ test("use-case landing pages have dedicated EN and ZH URLs, JSON-LD, and links",
       assert.doesNotMatch(page, /noindex/, path);
       assert.match(page, /Polaris: AI Chat Navigator/, path);
       if (path === "chatgpt-table-of-contents/index.html") {
-        assert.match(page, /<title>ChatGPT Table of Contents \(TOC\) — Free Chrome Extension · Polaris<\/title>/);
+        assert.match(page, /<title>ChatGPT Table of Contents \(TOC\): Sidebar for Long Chats · Polaris<\/title>/);
+        assert.match(page, /<meta name="description" content="Add a ChatGPT table of contents \(TOC\) sidebar to long chats\. Click a heading or question to jump there, and filter headings as you type\. Free to start on Chrome, Edge and Firefox\.">/);
         assert.doesNotMatch(page, /ChatGPT Export and ChatGPT Table of Contents/);
+      }
+      if (path === "zh/chatgpt-table-of-contents/index.html") {
+        assert.match(page, /<title>ChatGPT 长对话目录（TOC）侧边栏导航 · Polaris<\/title>/);
+        assert.match(page, /<meta name="description" content="在 chatgpt.com 侧边栏生成 ChatGPT 目录（TOC）。列出问题和各级标题，点击即可跳到对应小节，也能输入关键词筛选标题。支持 Chrome、Edge、Firefox，本地运行，免费开始。">/);
       }
       if (path === "claude-conversation-navigator/index.html") {
         assert.match(page, /<title>Claude Table of Contents &amp; Conversation Navigator — Free Extension · Polaris<\/title>/);
