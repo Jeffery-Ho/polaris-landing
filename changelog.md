@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-16
+
+- SEO / TOC 页 CTR：按已批准文案更新 `/chatgpt-table-of-contents/` 与 `/zh/chatgpt-table-of-contents/` 的 `<title>`、meta description，并同步 `og:title` / `og:description` 与 JSON-LD `WebPage`（及同文案的 `FAQPage.name`）。不改 H1、正文、URL、canonical、hreflang、sitemap 与其他页面。
+- 验证：核对两页 HTML 中 title、description、og 与 JSON-LD 字段与批准文案逐字一致；运行 `node --test test/*.test.js`。
+
 ## 2026-12-14
 
 - 同步扩展 `1.10.0` 版本与最新 Free/Pro 付费卡点及功能描述：
