@@ -71,7 +71,19 @@ test("JSON-LD describes the app, FAQ and both install paths, matching visible te
   assert.equal(app.isAccessibleForFree, true);
   assert.ok(app.offers.some((offer) => offer.price === "0"));
   assert.equal(byType(graph, "Organization").contactPoint.email, "support@polaris-ai.work");
-  for (const node of graph) for (const link of node.sameAs || []) assert.doesNotMatch(link, /Polaris-for-Web/);
+  const productHunt = "https://www.producthunt.com/products/polaris-ai-chat-navigator";
+  const org = byType(graph, "Organization");
+  assert.ok(org.sameAs.includes(productHunt), "Organization sameAs includes canonical Product Hunt");
+  assert.ok(app.sameAs.includes(productHunt), "SoftwareApplication sameAs includes canonical Product Hunt");
+  for (const node of graph) for (const link of node.sameAs || []) {
+    assert.doesNotMatch(link, /Polaris-for-Web/);
+    assert.doesNotMatch(link, /[?&]launch=/);
+  }
+  const footer = home.slice(home.indexOf('id="footer"'));
+  assert.match(
+    footer,
+    /href="https:\/\/www\.producthunt\.com\/products\/polaris-ai-chat-navigator"[^>]*target="_blank"[^>]*rel="noopener noreferrer"[^>]*>Product Hunt<\/a>/
+  );
   assert.doesNotMatch(home.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1], /Polaris-for-Web/, "structured data links the current repository");
   assert.ok(!graph.some((node) => node.aggregateRating), "no unearned aggregateRating");
   const faq = byType(graph, "FAQPage");
@@ -137,6 +149,15 @@ test("llms.txt, robots and structured data follow the SEO spec", async () => {
   assert.doesNotMatch(home, /Polaris AI introduction/);
   const config = await read("support-config.js");
   assert.doesNotMatch(config, /videoSource|\.mp4/, "support-config does not point at a video file");
+});
+
+test("shared footer chrome links the canonical Product Hunt page", async () => {
+  const ph = /href="https:\/\/www\.producthunt\.com\/products\/polaris-ai-chat-navigator"[^>]*target="_blank"[^>]*rel="noopener noreferrer"[^>]*>Product Hunt<\/a>/;
+  for (const path of ["faq/index.html", "zh/faq/index.html", "contact/index.html", "release-notes/index.html", "zh/index.html"]) {
+    const html = await read(path);
+    assert.match(html.slice(html.indexOf('id="footer"')), ph, path);
+    assert.doesNotMatch(html, /producthunt\.com\/products\/polaris-ai-chat-navigator\?/);
+  }
 });
 
 test("zh/index.html is the up-to-date Chinese rendering of the homepage", async () => {
