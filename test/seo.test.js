@@ -17,7 +17,7 @@ const graphOf = (html) => JSON.parse(html.match(/<script type="application\/ld\+
 test("homepage meta follows the SEO spec", async () => {
   const home = await read("index.html");
   assert.match(home, /<title>Polaris: AI Chat Navigator — ChatGPT Table of Contents<\/title>/);
-  assert.match(home, /<meta name="description" content="Add a clickable table of contents beside long ChatGPT, Claude, and Gemini chats\. Jump to any question or heading\. Runs locally in your browser — free for Chrome, Edge, and Firefox\.">/);
+  assert.match(home, /<meta name="description" content="Add a clickable table of contents beside long ChatGPT, Claude and Gemini chats\. Jump to any question or heading\. Runs locally\. Free to start\.">/);
   assert.match(home, /<link rel="canonical" href="https:\/\/polaris-ai\.work\/">/);
   for (const tag of ["og:locale", "og:image:width", "og:image:height", "og:image:alt"]) assert.match(home, new RegExp(`property="${tag}"`));
   assert.match(home, /name="twitter:image:alt" content="Polaris homepage: Navigate long AI conversations, with the Table of Contents beside a ChatGPT answer"/);
@@ -202,7 +202,8 @@ test("use-case landing pages have dedicated EN and ZH URLs, JSON-LD, and links",
         assert.match(page, /<meta name="description" content="在 chatgpt.com 侧边栏生成 ChatGPT 目录（TOC）。列出问题和各级标题，点击即可跳到对应小节，也能输入关键词筛选标题。支持 Chrome、Edge、Firefox，本地运行，免费开始。">/);
       }
       if (path === "claude-conversation-navigator/index.html") {
-        assert.match(page, /<title>Claude Table of Contents &amp; Conversation Navigator — Free Extension · Polaris<\/title>/);
+        assert.match(page, /<title>Claude Conversation Navigator &amp; Table of Contents · Polaris<\/title>/);
+        assert.match(page, /<meta name="description" content="Add a Claude conversation navigator to claude\.ai: a sidebar table of contents of questions, headings and sections\. Click to jump\. Free on Chrome, Edge, Firefox\.">/);
       }
       if (path === "gemini-table-of-contents/index.html") {
         assert.match(page, /<title>Gemini Table of Contents \(TOC\) — Free Chrome Extension · Polaris<\/title>/);
@@ -263,7 +264,8 @@ test("the FAQ pages host dedicated EN and ZH URLs with matching FAQPage JSON-LD"
     assert.doesNotMatch(page, /Polaris AI(?!-Chat-Navigator)/, path);
     assert.doesNotMatch(page, /<video/, path);
     if (locale === "en") {
-      assert.match(page, /<title>FAQ: ChatGPT Table of Contents · Polaris<\/title>/);
+      assert.match(page, /<title>ChatGPT Navigator Missing or TOC Gone\? · Polaris FAQ<\/title>/);
+      assert.match(page, /<meta name="description" content="What to do when the ChatGPT navigator or table of contents goes missing, plus answers on heading filters, Pro, and how Polaris keeps chats local\.">/);
       assert.match(page, /<h2 id="search-en">Heading search<\/h2>/);
       assert.match(page, /href="\.\.\/chatgpt-table-of-contents\/">ChatGPT table of contents<\/a>/);
       assert.match(page, /href="\.\.\/claude-conversation-navigator\/">Claude conversation navigator<\/a>/);

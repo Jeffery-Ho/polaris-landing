@@ -218,8 +218,8 @@ export const faqItems = {
 
 export const faqPageMeta = {
   en: {
-    title: "FAQ: ChatGPT Table of Contents · Polaris",
-    description: "How Polaris adds a ChatGPT table of contents when the built-in navigator disappears, filters headings in the current chat, outlines long answers, and keeps chats local. Install, Pro, and privacy answers.",
+    title: "ChatGPT Navigator Missing or TOC Gone? · Polaris FAQ",
+    description: "What to do when the ChatGPT navigator or table of contents goes missing, plus answers on heading filters, Pro, and how Polaris keeps chats local.",
     h1: "Frequently asked questions",
     lead: "How Polaris navigates long AI chats, filters headings in the current conversation, outlines answers, and exports — and what stays in your browser."
   },
