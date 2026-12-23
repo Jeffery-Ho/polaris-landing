@@ -81,6 +81,7 @@ export function siteFooter(p = "", locale = "en") {
           ${li(FIREFOX, "Install for Firefox", "安装 Firefox 版", true)}
           ${li(`${h}#install`, "Local installation", "本地安装")}
           <li><a href="https://github.com/Jeffery-Ho/Polaris-AI-Chat-Navigator/issues" target="_blank" rel="noreferrer">GitHub Issues</a></li>
+          <li><a href="https://www.producthunt.com/products/polaris-ai-chat-navigator" target="_blank" rel="noopener noreferrer">Product Hunt</a></li>
           ${li(`${p}contact/`, "Contact", "联系我们")}
         </ul>
       </nav>

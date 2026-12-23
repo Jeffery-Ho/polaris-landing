@@ -2,6 +2,7 @@
 
 ## 2026-12-23
 
+- SEO / entity linking：在首页 `Organization` 与 `SoftwareApplication` JSON-LD 的 `sameAs` 中加入 Product Hunt 规范页 `https://www.producthunt.com/products/polaris-ai-chat-navigator`（不含 `?launch=`）；页脚「安装与帮助」在 GitHub Issues 旁增加同 URL 的 `Product Hunt` 外链（`target="_blank" rel="noopener noreferrer"`），不改主安装 CTA。联系页 `ContactPage` 的 `sameAs` 仍只收录联系渠道，未加入该目录页。同步 `scripts/site-chrome.mjs`、子页页脚与 `zh/index.html`。验证：`node --test test/*.test.js`。
 - SEO / CTR：按已批准文案更新英文 Claude 页、FAQ 页与首页的搜索摘要，并同步 `og` / `twitter`（若有）与 JSON-LD `WebPage`（及同文案的 `FAQPage.name`）。不改 H1、正文、URL、canonical、hreflang、sitemap，以及 `/chatgpt-table-of-contents/`、英文博客文和所有 `/zh/` 标题与描述。
   - `/claude-conversation-navigator/`：`<title>` 改为 `Claude Conversation Navigator & Table of Contents · Polaris`（59）；description 改为 160 字符。
   - `/faq/`：`<title>` 改为 `ChatGPT Navigator Missing or TOC Gone? · Polaris FAQ`（52）；description 改为 145 字符。源文件为 `scripts/faq-data.mjs`。
