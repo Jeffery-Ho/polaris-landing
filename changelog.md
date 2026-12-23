@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-12-23
+
+- SEO / CTR：按已批准文案更新英文 Claude 页、FAQ 页与首页的搜索摘要，并同步 `og` / `twitter`（若有）与 JSON-LD `WebPage`（及同文案的 `FAQPage.name`）。不改 H1、正文、URL、canonical、hreflang、sitemap，以及 `/chatgpt-table-of-contents/`、英文博客文和所有 `/zh/` 标题与描述。
+  - `/claude-conversation-navigator/`：`<title>` 改为 `Claude Conversation Navigator & Table of Contents · Polaris`（59）；description 改为 160 字符。
+  - `/faq/`：`<title>` 改为 `ChatGPT Navigator Missing or TOC Gone? · Polaris FAQ`（52）；description 改为 145 字符。源文件为 `scripts/faq-data.mjs`。
+  - `/`：标题保持 `Polaris: AI Chat Navigator — ChatGPT Table of Contents`；description 改为 141 字符。
+  - `/blog/` 仍为中文独立列表（`zh-only` hreflang），未把英文文混入中文卡片，避免破坏 canonical / 中文排版。
+- 验证：核对上述 HTML 中 title、description、og、twitter 与 JSON-LD 字段与批准文案逐字一致；canonical / hreflang 未改；运行 `node --test test/*.test.js`（27/27 通过）。
+
 ## 2026-12-16
 
 - SEO / TOC 页 CTR：按已批准文案更新 `/chatgpt-table-of-contents/` 与 `/zh/chatgpt-table-of-contents/` 的 `<title>`、meta description，并同步 `og:title` / `og:description` 与 JSON-LD `WebPage`（及同文案的 `FAQPage.name`）。不改 H1、正文、URL、canonical、hreflang、sitemap 与其他页面。
