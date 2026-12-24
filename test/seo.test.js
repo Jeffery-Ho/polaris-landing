@@ -338,6 +338,8 @@ test("topic, legal, blog and contact pages expose hreflang for their language va
     assert.doesNotMatch(page, /\?lang=en"/);
   }
   for (const [path, canonical] of [
+    ["blog/claude-long-chat-table-of-contents/index.html", "https://polaris-ai.work/blog/claude-long-chat-table-of-contents/"],
+    ["zh/blog/claude-long-chat-table-of-contents/index.html", "https://polaris-ai.work/zh/blog/claude-long-chat-table-of-contents/"],
     ["blog/chatgpt-navigator-disappeared/index.html", "https://polaris-ai.work/blog/chatgpt-navigator-disappeared/"],
     ["zh/blog/chatgpt-navigator-disappeared/index.html", "https://polaris-ai.work/zh/blog/chatgpt-navigator-disappeared/"]
   ]) {
